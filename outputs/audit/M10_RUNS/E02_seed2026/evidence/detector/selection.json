@@ -1,0 +1,54 @@
+{
+ "bank_seed": 2026,
+ "checkpoint_file": "checkpoint_epoch30.pt",
+ "checkpoint_file_sha256": "ad82c9a74aa4f268619b703162bccf510df634a453e927f3976cddcda315fe34",
+ "checkpoint_state_sha256": "1fbd9ce3d96f5e319ece575a3820a68b6cf815a14a680e14c77be169e1162670",
+ "detector_seed": 2026,
+ "frozen_val_threshold": 0.90815511537947,
+ "frozen_val_threshold_hex": "0x1.d0f9b5107ff6ep-1",
+ "label": "SCIENTIFIC",
+ "method_id": "E02",
+ "metric_implementation": {
+  "auc": "auc (exact Mann-Whitney, ties 1/2)",
+  "module": "gpatbench/downstream/metrics.py + gpatbench/downstream/m10_selection.py",
+  "rule": "SPOOF_IF_SCORE_GE_THRESHOLD",
+  "threshold": "m10_selection.select_threshold_o2 (spec 15 + O2 A_SMALLER_THRESHOLD)"
+ },
+ "selected_epoch": 30,
+ "selection_reasoning": {
+  "best_so_far_trajectory": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   17,
+   23,
+   28,
+   30
+  ],
+  "epochs_at_min_acer": [
+   28,
+   30,
+   32,
+   36,
+   38
+  ],
+  "epochs_at_min_acer_and_max_auc": [
+   30,
+   32
+  ],
+  "epochs_evaluated": 40,
+  "min_val_acer": "1/239"
+ },
+ "selection_rule": "D5 EPOCH_OWN_VAL_THRESHOLD: minimum VAL video ACER, then maximum VAL video AUC, then the earliest epoch (selection.checkpoint min_val_video_acer_then_max_auc)",
+ "selection_source": "VAL only (split_v1 VAL frames, video score = mean frame probability)",
+ "test_used": false,
+ "threshold_rule": "spec 15 + O2 A_SMALLER_THRESHOLD: minimum VAL video ACER over all unique video-score midpoints plus 0 and 1; then minimum abs(threshold - 0.5) (float, as the approved implementation); then the numerically smallest threshold; D4 spoof iff score >= threshold",
+ "threshold_tie_break": "NONE",
+ "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+ "val_acer": "1/239",
+ "val_auc": "36317/36328"
+}
