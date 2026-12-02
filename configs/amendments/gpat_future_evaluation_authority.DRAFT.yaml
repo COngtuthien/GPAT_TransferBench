@@ -1,0 +1,98 @@
+{
+ "activation_preconditions": [
+  "design freeze OWNER_APPROVED_ACTIVE and tools/m12_gpat_design_freeze_draft.py --check equivalent PASS on the active record",
+  "post_exposure_change_register complete; every entry TRAIN/VAL-justified",
+  "every GPAT run in evaluation_list completed, VAL-selected (spec 10.6 / 14) and independently audited",
+  "evaluation_list frozen in this authority (variants x seeds x evaluator x view) before any TEST access",
+  "evaluator qualified by a VAL replay bit-identical to the M10 records, as in M11",
+  "firewall audit: no forbidden path (design freeze development_firewall) opened by any GPAT milestone",
+  "P2 decision recorded (adopted with sealed identity, or declined with disclosure)",
+  "owner R-rulings OPEN-1..OPEN-6 resolved"
+ ],
+ "analysis_plan": {
+  "ci": "subject-level cluster bootstrap 10,000 resamples within dataset (units as M11 R2: CASIA/MSU subject_id_global; SiW-Mv2 content_group_id proxy)",
+  "effect_size": "absolute dACER percentage points and dAUC",
+  "multiplicity": "Holm-Bonferroni over the GPAT-B0-vs-baseline family",
+  "paired_comparison": "GPAT-B0 vs each track-A binary baseline on identical TEST videos; paired cluster bootstrap of dACER and dAUC",
+  "primary_metrics": [
+   "video ACER",
+   "video AUC",
+   "video EER"
+  ],
+  "seeds": "42/1337/2026; mean +- sample SD",
+  "source": "spec 18 (pre-exposure)",
+  "wording": "'better' only when the paired CI/test supports it; otherwise 'numerically lower/higher' (spec 18)"
+ },
+ "approved": false,
+ "authorizes": {
+  "checkpoint_or_seed_reselection": false,
+  "confirmatory_population_access": false,
+  "dinov3": false,
+  "gpat_bank_generation": false,
+  "gpat_training": false,
+  "previous_work_reinference": false,
+  "test_evaluation": false,
+  "test_inference": false,
+  "test_manifest_read": false,
+  "threshold_refit": false
+ },
+ "depends_on": {
+  "design_freeze_draft": {
+   "path": "configs/amendments/gpat_m12_design_freeze.DRAFT.yaml",
+   "required_status_before_activation": "OWNER_APPROVED_ACTIVE",
+   "sha256": "06845ac78bf99b8431b00499ef7287f638125695cef465a89c4f8e0554ab6958"
+  },
+  "frozen_spec_sha256": "f7d2371682ad9504f59f0c6984e4b1a741f855f1b1f60838f9d60b160281489e",
+  "previous_work_reference": {
+   "m11_backup_commit": "0c6df42fb54a850f4399ac7c92bf59f6a5d03698",
+   "m11_closure_commit": "01b2b982103fa1e59c6ca48b62ba8eee1f283aa0",
+   "m11_closure_sha256": "4d02b19748e29938459eb2417b229412d3c47266afc0b18aeb8bcd9c1ee20129",
+   "m11_test_output_inventory_sha256": "1b11a30f3e30d837093a49b1557978c8f180b58099e81dd733d3ec8c6487dda6",
+   "rule": "the 24 frozen previous-work TEST score files are the fixed comparison records; never retrained, re-inferred, re-thresholded or re-selected"
+  }
+ },
+ "disclosure_text": "The GPAT design, hypotheses and analysis plan were frozen before any TEST result existed (boundary 1af2c32). The previous-work TEST results on the same split were viewed before the remaining GPAT development decisions; those decisions are listed in the post-exposure change register.",
+ "evaluation_list": {
+  "minimum_primary": "E08 GPAT-B0 x seeds 42/1337/2026, ResNet-18, RAW-MATCHED",
+  "pre_exposure_required_by_spec": [
+   "E08-E11 (B0-B3) x 3 seeds",
+   "A0-A4 output-space ablations",
+   "G0-G3 + shuffle control (extension detector)",
+   "DINOv3 secondary for every condition",
+   "QUALITY-MATCHED view"
+  ],
+  "rule": "every listed run is evaluated exactly once and reported regardless of outcome; nothing may be added after the first TEST access",
+  "status": "TO_BE_FROZEN"
+ },
+ "execution_rules": [
+  "exactly one TEST inference per frozen GPAT detector; exactly-once ledger as in M11",
+  "no interim looks: no TEST metric displayed before every listed run and both independent audits pass",
+  "threshold = frozen VAL min-ACER threshold (spec 15); no refit",
+  "previous-work comparison uses the stored M11 predictions only"
+ ],
+ "human_document": "docs/spec/amendments/GPAT_TransferBench_v1_0_M12_GPAT_Future_Evaluation_Authority_DRAFT.md",
+ "open_owner_rulings": {
+  "OPEN-1": "seed handling in the paired comparison (per-seed pairs GPAT s vs baseline s, all 3x3 pairs, or seed-averaged video scores) -- spec 18 does not specify",
+  "OPEN-2": "definition of the bootstrap p-value used for Holm (e.g. two-sided proportion of replicates with delta crossing 0) -- spec 18 does not specify",
+  "OPEN-3": "Holm family membership: the six track-A baselines only (recommended), or also E00",
+  "OPEN-4": "DINOv3 secondary evaluator: run for previous work and GPAT, or scope amendment",
+  "OPEN-5": "P2 untouched confirmatory population: adopt (identify data) or decline (disclose)",
+  "OPEN-6": "scope/sequencing of the spec matrix given ~150 single-GPU-days (design freeze section 8)"
+ },
+ "populations": {
+  "P1_existing_TEST": {
+   "identity": "split_v1 TEST (sha fb9aeb36...), 379 videos / 3027 frames",
+   "label": "PREVIOUS_WORK_EXPOSED__GPAT_DESIGN_FROZEN_PRE_EXPOSURE",
+   "role": "primary GPAT evaluation population (pre-registered), with exposure disclosed in every report"
+  },
+  "P2_untouched_confirmatory": {
+   "decision_deadline": "before any GPAT bank generation",
+   "identity": "TO_BE_DECIDED_BY_OWNER (no untouched subjects remain in the v1 pool)",
+   "label": "UNTOUCHED_CONFIRMATORY",
+   "role": "optional confirmatory population; must be identified, preprocessed with the frozen pipeline and sealed before any GPAT bank is generated; separately named protocol (spec 3.5: v1 must not be altered)"
+  }
+ },
+ "record": "GPAT_FUTURE_EVALUATION_AUTHORITY",
+ "schema": "gpat_future_evaluation_authority_v1",
+ "status": "DRAFT_PENDING_OWNER_APPROVAL"
+}
