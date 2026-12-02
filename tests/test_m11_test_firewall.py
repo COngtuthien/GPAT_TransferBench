@@ -52,10 +52,19 @@ def active_record(repo: Path, **over) -> dict:
 
 
 class RealRepositoryIsSealed(unittest.TestCase):
-    def test_no_active_authority_exists(self):
-        self.assertFalse((ROOT / RUN.AUTHORITY_ACTIVE).exists())
-        with self.assertRaises(RUN.TestAuthorityError):
-            RUN.load_active_authority(ROOT)
+    def test_active_authority_absent_or_exactly_the_r9_activation_of_the_final_draft(self):
+        """Before R9: no ACTIVE file and the gate refuses. After R9: the ACTIVE file equals the qualified FINAL_DRAFT
+        except the permitted activation fields (tools/m11_activate_authority.py --check)."""
+        if not (ROOT / RUN.AUTHORITY_ACTIVE).exists():
+            with self.assertRaises(RUN.TestAuthorityError):
+                RUN.load_active_authority(ROOT)
+            return
+        out = subprocess.run([PY, str(ROOT / "tools/m11_activate_authority.py"), "--check"], capture_output=True,
+                             text=True)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        d = json.loads((ROOT / RUN.AUTHORITY_ACTIVE).read_text())
+        self.assertEqual({k for k, v in d["authorizes"].items() if v},
+                         {"test_evaluation", "test_manifest_read", "test_inference"})
 
     def test_draft_is_inactive(self):
         for p in (RUN.AUTHORITY_DRAFT, RUN.AUTHORITY_FINAL_DRAFT):
@@ -96,13 +105,17 @@ class RealRepositoryIsSealed(unittest.TestCase):
         return {"stdout": out.stdout, **json.loads(line[-1][2:])}
 
     def test_cli_test_mode_refuses_before_any_data_access(self):
+        # always against a config-only copy WITHOUT an active authority: this test must never be able to start a
+        # real TEST evaluation, even after R9 activation of the repository
+        cfg = make_repo_copy(Path(tempfile.mkdtemp()))
         for g, s in (("E00", 42), ("E06b", 2026)):
             r = self._audited("sys.argv = ['run_m11_test_eval.py']\n"
                               "import importlib.util\n"
                               f"spec = importlib.util.spec_from_file_location('t', {str(ROOT / 'tools/run_m11_test_eval.py')!r})\n"
                               "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
                               f"rc = m.main(['--mode', 'test', '--group', '{g}', '--seed', '{s}', "
-                              "'--runtime-root', '/home/student20261/workdir/GPAT_TransferBench_runtime'])")
+                              "'--runtime-root', '/home/student20261/workdir/GPAT_TransferBench_runtime'], "
+                              f"repo=__import__('pathlib').Path({str(cfg)!r}))")
             self.assertEqual(r["rc"], 3)
             self.assertIn('"status": "REFUSED"', r["stdout"])
             touched = [p for p in r["seen"] if any(k in p for k in SENSITIVE)]
@@ -111,10 +124,12 @@ class RealRepositoryIsSealed(unittest.TestCase):
 
     def test_report_test_mode_refuses_before_any_data_access(self):
         out = Path(tempfile.mkdtemp()) / "never_created"
+        cfg = make_repo_copy(Path(tempfile.mkdtemp()))
         r = self._audited("import importlib.util\n"
                           f"spec = importlib.util.spec_from_file_location('r', {str(ROOT / 'tools/m11_test_report.py')!r})\n"
                           "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n"
-                          f"rc = m.main(['--split', 'TEST', '--out', {str(out)!r}])")
+                          f"rc = m.main(['--split', 'TEST', '--out', {str(out)!r}], "
+                          f"repo=__import__('pathlib').Path({str(cfg)!r}))")
         self.assertEqual(r["rc"], 3)
         self.assertFalse(out.exists())
         self.assertEqual([p for p in r["seen"] if any(k in p for k in SENSITIVE)], [])
@@ -122,7 +137,9 @@ class RealRepositoryIsSealed(unittest.TestCase):
     def test_test_mode_rejects_out_dir_override_and_val_replay_needs_out_dir(self):
         sys.path.insert(0, str(ROOT / "tools"))
         import run_m11_test_eval as CLI
-        self.assertEqual(CLI.main(["--mode", "test", "--group", "E00", "--seed", "42", "--runtime-root", "/x"]), 3)
+        cfg = make_repo_copy(Path(tempfile.mkdtemp()))                      # never the (possibly active) repository
+        self.assertEqual(CLI.main(["--mode", "test", "--group", "E00", "--seed", "42", "--runtime-root", "/x"],
+                                  repo=cfg), 3)
         self.assertEqual(CLI.main(["--mode", "val-replay", "--group", "E00", "--seed", "42", "--runtime-root", "/x"]), 3)
         self.assertEqual(CLI.main(["--mode", "val-replay", "--group", "E07a", "--seed", "42", "--runtime-root", "/x",
                                    "--out-dir", str(Path(tempfile.mkdtemp()) / "o")]), 3)
