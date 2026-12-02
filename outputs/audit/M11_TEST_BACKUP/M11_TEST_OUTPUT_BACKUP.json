@@ -1,0 +1,121 @@
+{
+ "closure": {
+  "active_authority_sha256": "a273ace2b75cb2e6168d972f43c70bf6ad10352269ac56682aaf7a8283669e8a",
+  "closure_json_sha256": "4d02b19748e29938459eb2417b229412d3c47266afc0b18aeb8bcd9c1ee20129",
+  "closure_md_sha256": "3993bb416296e87edbc00bb93e249917b89057a31a9473de422f0a80a2168bfd",
+  "commit": "01b2b982103fa1e59c6ca48b62ba8eee1f283aa0",
+  "test_output_inventory_sha256": "1b11a30f3e30d837093a49b1557978c8f180b58099e81dd733d3ec8c6487dda6"
+ },
+ "copy": {
+  "checks": {
+   "V01_every_file_verified": true,
+   "V02_no_missing_files": true,
+   "V03_no_extra_files": true,
+   "V04_directory_structure_preserved": true,
+   "V05_file_count_equal": true,
+   "V06_total_bytes_equal": true,
+   "V07_source_unchanged": true,
+   "V08_mtimes_preserved": true,
+   "V09_private_permissions": true
+  },
+  "command": "python3 -I tools/m11_test_output_backup.py copy --host student20261@10.31.131.201 --dest /home/cong/GPAT_TransferBench_checkpoint_backup/m11_test_outputs --owner-authorization M11_TEST_OUTPUT_BACKUP",
+  "exit_code": 0,
+  "pre_copy_gates": {
+   "G01_absolute_no_traversal": true,
+   "G02_no_symlink_in_path": true,
+   "G03_not_project_or_m10_backup_root": true,
+   "G04_dest_does_not_exist": true,
+   "G05_parent_private_and_user_owned": true,
+   "G06_capacity": true,
+   "G07_physically_distinct_device": true,
+   "G08_closure_intact": true,
+   "G09_source_only_regular_files_and_dirs": true,
+   "G10_source_equals_committed_inventory": true
+  },
+  "timestamps_utc": {
+   "copy_end": "2026-12-02T08:01:54.690477Z",
+   "copy_start": "2026-12-02T08:01:40.253399Z",
+   "gates": "2026-12-02T08:01:37.203613Z",
+   "manifest": "2026-12-02T08:01:57.621816Z",
+   "verification": "2026-12-02T08:01:54.692294Z"
+  },
+  "tool": "tools/m11_test_output_backup.py",
+  "tool_sha256": "f7546629446431c3a8d0e60088cb44166db7471201d17ee9e763b07fe1c3a3ff"
+ },
+ "date_utc": "2026-12-02T08:01:57.621816Z",
+ "declarations": {
+  "gpat_or_dinov3_started": false,
+  "gpatbench_imported": false,
+  "notes": [
+   "source files were only read (sha256sum, stat, tar -c over ssh); reading may update atime under relatime (metadata only; size, mtime, ctime, inode, mode and nlink were compared before and after and are unchanged)",
+   "the committed evidence contains paths, sizes and SHA256 only; no TEST scores, predictions or report bytes are added to the repository",
+   "file mtimes are preserved; destination files are 0400 and directories 0700 (source files 0600, dirs 2700)"
+  ],
+  "previous_backup_overwritten": false,
+  "retraining": false,
+  "scientific_artifacts_modified": false,
+  "source_files_modified_deleted_or_moved": false,
+  "test_face_images_read": false,
+  "test_reinference": false,
+  "threshold_or_metric_recomputed": false
+ },
+ "destination": {
+  "dirs": 35,
+  "disk": "nvme0n1 WD PC SN740 SDDPMQD-1T00-1101 241034410500 nvme",
+  "files": 169,
+  "free_bytes_before": 22647308288,
+  "host": "cong-ThinkBook-16-G7-AHP",
+  "mount": {
+   "fstype": "ext4",
+   "source": "/dev/nvme0n1p7",
+   "target": "/home",
+   "uuid": "c8424159-6288-4427-a678-66df78f61bbb"
+  },
+  "root": "/home/cong/GPAT_TransferBench_checkpoint_backup/m11_test_outputs",
+  "total_bytes": 16253804,
+  "tree": "/home/cong/GPAT_TransferBench_checkpoint_backup/m11_test_outputs/student20261_gpat_m11_test_eval"
+ },
+ "independent_audits": {
+  "m10_checkpoint_backup_untouched": {
+   "command": "python3 -I tools/m11_backup_verifier.py --dest /home/cong/GPAT_TransferBench_checkpoint_backup/m10_selected_checkpoints --out <scratch>",
+   "equal_to_committed_R8_BACKUP_REVERIFICATION_except_time": true,
+   "exit_code": 0,
+   "status": "R8_BACKUP_VERIFIED"
+  },
+  "system_sha256sum_check": {
+   "command": "cd <dest>/student20261_gpat_m11_test_eval && sha256sum --strict -c outputs/audit/M11_TEST_BACKUP/committed_inventory_01b2b98.sha256 (= git show 01b2b98:outputs/audit/M11_TEST/TEST_OUTPUT_ROOT_SHA256.txt)",
+   "exit_code": 0,
+   "failed_lines": 0,
+   "ok_lines": 169
+  },
+  "tool_verify": {
+   "command": "python3 -I tools/m11_test_output_backup.py verify --dest <dest> --out outputs/audit/M11_TEST_BACKUP/M11_TEST_OUTPUT_BACKUP_REVERIFICATION.json",
+   "exit_code": 0,
+   "files": 169,
+   "status": "PASS",
+   "total_bytes": 16253804
+  }
+ },
+ "manifest": {
+  "dest_path": "/home/cong/GPAT_TransferBench_checkpoint_backup/m11_test_outputs/BACKUP_MANIFEST.json",
+  "repo_copy": "outputs/audit/M11_TEST_BACKUP/BACKUP_MANIFEST.json",
+  "sha256": "6aa065c2e9c5f90f0ec1e5dde25031ced9331852edd2f35b9f2a1b6e0c542914"
+ },
+ "owner_authorization": "M11 immutable TEST output backup and post-closure preservation audit (byte copy only)",
+ "record": "M11_TEST_OUTPUT_BACKUP",
+ "source": {
+  "dirs": 35,
+  "disk": "sda One Touch w/PW 00000000NT1E2FB3 usb",
+  "files": 169,
+  "host": "nd-System-Product-Name",
+  "mount": {
+   "fstype": "ext4",
+   "source": "/dev/sda2",
+   "target": "/media/ext_data",
+   "uuid": "608647d2-9cb0-45b0-b999-73c080ba909b"
+  },
+  "root": "/media/ext_data/student20261_gpat_m11_test_eval",
+  "total_bytes": 16253804
+ },
+ "status": "M11_TEST_OUTPUT_BACKUP_VERIFIED"
+}
