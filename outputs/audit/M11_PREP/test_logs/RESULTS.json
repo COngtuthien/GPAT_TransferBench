@@ -1,0 +1,56 @@
+{
+ "regression": {
+  "baseline": "outputs/audit/M10_SCIENTIFIC_LAUNCH_QUALIFICATION/fullsuite_7b1c9e4_failing_ids.txt (74; M10 Q16)",
+  "command": ".venv/bin/python -m unittest discover -s tests (laptop; /media/cong/Data not mounted, as for the M10 baseline)",
+  "errors": 55,
+  "failing_ids": 74,
+  "failures": 19,
+  "fixed_vs_baseline": [],
+  "log": "outputs/audit/M11_PREP/test_logs/full_suite_current.log",
+  "log_sha256": "7f9531ca2db6c5cdcdbb7511acf24a26e31f5dcc6da94285573e043993c93a9e",
+  "m11_tests_failing": [],
+  "new_failures": [],
+  "note": "a same-day git-worktree baseline at aba6909 was not comparable (it lacks the git-ignored third_party sources: 143 failing ids) and is not used",
+  "ran": 2762,
+  "skipped": 252,
+  "tree": "aba6909 + uncommitted M11 files (no tracked file modified)"
+ },
+ "suites": {
+  "closure_verifier": {
+   "command": ".venv/bin/python -m unittest -v tests.test_m11_closure_verifier",
+   "log": "outputs/audit/M11_PREP/test_logs/closure_verifier.log",
+   "log_sha256": "6f9bdb09dcd2b97831d333aa87c57c6eb0948b22ccbc5bc1ab2821876a6c9915",
+   "ran": 7,
+   "rc": 0,
+   "seconds": 4.5,
+   "skipped": 0
+  },
+  "inference_cpu": {
+   "command": "~/.venvs/gpat-m7-cpu/bin/python -m unittest -v tests.test_m11_inference_cpu",
+   "log": "outputs/audit/M11_PREP/test_logs/inference_cpu.log",
+   "log_sha256": "d27b5b52e97c54e35f16aa03f8e4d6bd313780ec8eda824db2e9ac2e185fb165",
+   "ran": 3,
+   "rc": 0,
+   "seconds": 4.3,
+   "skipped": 0
+  },
+  "metric_qualification": {
+   "command": ".venv/bin/python -m unittest -v tests.test_m11_metric_qualification",
+   "log": "outputs/audit/M11_PREP/test_logs/metric_qualification.log",
+   "log_sha256": "79303b86b72cbb7c9dad6e425267f3213e1a8db3a65be51933167e05e623942a",
+   "ran": 39,
+   "rc": 0,
+   "seconds": 0.5,
+   "skipped": 0
+  },
+  "test_firewall": {
+   "command": ".venv/bin/python -m unittest -v tests.test_m11_test_firewall",
+   "log": "outputs/audit/M11_PREP/test_logs/test_firewall.log",
+   "log_sha256": "9140af200c702ab27e19f7e61bb84ebd606138e3cf3bc952689baca5cdf61b57",
+   "ran": 15,
+   "rc": 0,
+   "seconds": 0.5,
+   "skipped": 0
+  }
+ }
+}
