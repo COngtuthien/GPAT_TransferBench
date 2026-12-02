@@ -1,0 +1,129 @@
+{
+ "R1": {
+  "evidence": "VAL replay through the TEST path bit-identical 24/24 (outputs/audit/M11_PREP/host/val_replay_compare.json)",
+  "forbidden": [
+   "FP32 or BF16 TEST inference",
+   "any change to preprocessing, score computation or thresholds"
+  ],
+  "rule": "TEST inference uses the exact O1 VAL inference: CUDA autocast float16 around the forward, logits.float(), p_frame = sigmoid in float64, deterministic settings (use_deterministic_algorithms, cudnn deterministic, benchmark off, TF32 off, CUBLAS_WORKSPACE_CONFIG=:4096:8); D2 preprocessing; frozen VAL thresholds"
+ },
+ "R2_bootstrap_protocol": {
+  "ci": "95% percentile interval: numpy.quantile(valid replicate values, [0.025, 0.975], method='linear') (Hyndman-Fan type 7), values as float64 of the exact rational metric",
+  "cluster_id_unavailable": "if any video of the evaluated split lacks its dataset's cluster id, or the id varies within a video, or a cluster id occurs in two datasets, the CI is N/A CLUSTER_ID_UNAVAILABLE and the evaluation fails closed (no id is invented)",
+  "cluster_order": "clusters of each dataset sorted ascending by the UTF-8 string of the cluster id; datasets in the order casia_fasd, msu_mfsd, siwmv2",
+  "cluster_unit": {
+   "casia_fasd": "subject_id_global",
+   "msu_mfsd": "subject_id_global",
+   "siwmv2": "content_group_id -- explicitly a PROXY for subject: SiW-Mv2 subject identity is unavailable (owner Q-14); no subject id is invented"
+  },
+  "implementation_status": "the policy is recorded before any code change and before any TEST access; agent-chosen technical details within the approved principles (quantile method, draw order, cluster order, all-or-nothing undefined rule, CI scope = ACER and AUC per spec 18) are disclosed here",
+  "multiplicity": "a cluster drawn k times contributes every one of its videos k times (all videos of the cluster retained); the metric is recomputed from the resampled video observations, never from aggregated metric values",
+  "point_estimate": "the metric on the original (non-resampled) video set, identical to evaluation.json",
+  "reported_per_seed": [
+   "point estimate",
+   "lower 95% percentile bound",
+   "upper 95% percentile bound",
+   "bootstrap unit per dataset",
+   "number of resamples",
+   "RNG identity (domain and sha256)",
+   "clusters and videos per dataset",
+   "valid replicate count",
+   "min/max resampled video counts",
+   "numpy version"
+  ],
+  "resamples": 10000,
+  "rng": {
+   "domain": "gpatbench.m11.bootstrap.v1|<group>|<seed>|<metric>  (metric in {ACER, AUC}; group e.g. E06b; seed 42/1337/2026)",
+   "draw_order": "for b in 0..9999: for each dataset in the fixed order: idx = rng.integers(0, n_d, size=n_d) (int64, upper bound exclusive)",
+   "library": "numpy only (no scipy); the numpy version is recorded with every CI; draws are checked identical across numpy 2.4.6 (host science env) and 2.5.3 (laptop)",
+   "seed_conversion": "seed_int = int.from_bytes(hashlib.sha256(domain.encode('utf-8')).digest(), 'big'); rng = numpy.random.Generator(numpy.random.PCG64(seed_int)) (numpy wraps seed_int in SeedSequence(entropy=seed_int)); same convention as the M8 sampler rng_scheme"
+  },
+  "schema_findings_non_test": "VAL: CASIA-FASD 8 subjects, MSU-MFSD 5 subjects, every one holding both classes and several attack macros; SiW-Mv2 249 content groups (1-2 videos), each single-class and single-attack; cluster ids constant within videos and disjoint across datasets; TRAIN shows the same structure (bootstrap_schema_probe). Consequence: stratified replicates on VAL always contain both classes; on TEST this is not assumed -- the undefined-replicate rule above applies",
+  "scope": "spec 18: subject-level bootstrap 95% CI of the primary video-level ACER (at the frozen VAL threshold, never refitted) and ROC-AUC, for each method and each detector seed separately, on that detector's own saved TEST scores; no CI for other metrics, subgroups, frame-level results or the cross-track diagnostic",
+  "stratification": "by dataset: in every replicate, for each dataset d with n_d clusters in the evaluated split, n_d clusters are drawn with replacement from that dataset's clusters; the metric is computed on the pooled resampled videos of all datasets (spec 18 'resamples of TEST subjects within each dataset')",
+  "three_seed_aggregation": "mean +/- sample SD (n - 1) of the three per-seed point estimates (spec 0, 18), reported separately from the per-seed CIs; seeds are never pooled into one pseudo-independent sample; seed variability and cluster-resampling uncertainty are not combined",
+  "undefined_replicates": "a replicate is undefined if its resampled videos lack live or spoof videos (ACER and AUC need both classes). Undefined replicates are never discarded or replaced and the number of resamples never changes: if any of the 10,000 replicates of a (group, seed, metric) is undefined, that CI is reported N/A with reason UNDEFINED_REPLICATES:<k>/10000 and the report fails closed for that cell (decided before TEST access)"
+ },
+ "R3": {
+  "frame_level_diagnostic": "the R4 frame-level EER uses the same rule; when undefined it is N/A with the same reason in the non-primary T08 cell (agent implementation, disclosed: it does not fail the primary video-level evaluation)",
+  "rule": "EER keeps the frozen D7 rule over the frozen section-15 candidate set. Where APCER - BPCER never changes sign: video-level EER = N/A with reason EER_UNDEFINED_NO_SIGN_CHANGE, raw scores preserved, the evaluation is FAIL_CLOSED_INCOMPLETE and the report is blocked; no re-inference, no candidate above 1, no approximation; any recovery reuses the immutable saved scores under a new owner decision"
+ },
+ "R4": {
+  "rule": "frame-level ROC-AUC (metrics.auc) and EER (metrics.eer_linear_interpolation) computed on frame scores with the frozen conventions; non-primary diagnostics in T08 labelled 'frames are correlated observations within videos and subjects, not independent samples'; never used for selection or thresholds; D9 frame rates unchanged"
+ },
+ "R5": {
+  "rule": "separate descriptive appendix table: per detector seed, E06b (B_NATIVE_FULL_SECONDARY) and E06c (A_FAIR_COMMON_IDENTITY_FREE) values of the shared video-level metrics and their numerical difference E06b - E06c; no significance test, no pooling, no causal or superiority wording; T06 primary tables unchanged"
+ },
+ "R6": {
+  "rule": "no paired bootstrap, no Holm-Bonferroni, no significance claims between previous works; descriptive comparisons only; those analyses belong to the future GPAT comparison"
+ },
+ "R7": {
+  "rule": "RAW-MATCHED is the only view in this stage; all valid synthetic outputs and the frozen method-to-seed mapping kept; no quality filter; no QUALITY-MATCHED detector result; E04 CONTROLLED_ADAPTATION and E05 near-collapse disclosures preserved"
+ },
+ "approval_date": "2026-12-02",
+ "approved": true,
+ "authorizes": {
+  "activate_r9": false,
+  "dinov3": false,
+  "evaluate_and_execute_r8_backup_if_gates_pass": true,
+  "gpat": false,
+  "implement_and_requalify_r1_r7": true,
+  "prepare_final_test_authority_draft": true,
+  "record_rulings": true,
+  "test_access": false,
+  "test_inference": false
+ },
+ "bindings": {
+  "bootstrap_schema_probe": {
+   "path": "outputs/audit/M11_PRETEST/BOOTSTRAP_SCHEMA_PROBE.json",
+   "sha256": "28b3b280b6000bced9353782a3cd6bac14a635693109a4c502d0c40cfdf73a3c"
+  },
+  "evaluation_inputs": {
+   "path": "configs/amendments/m11_previous_work_test_evaluation_inputs.yaml",
+   "sha256": "0fce8f6e4e5d334d2bd81692256ee5f208f24b0e7b0be9290fa4fe57ca8a31ce"
+  },
+  "evaluator_contract": {
+   "path": "configs/amendments/m8_downstream_evaluator_contract.yaml",
+   "sha256": "67e4b62ddc6b81b8b9a8657e71b3979f6e6a186827183b052ae3d29b587fcbe0"
+  },
+  "frozen_config": {
+   "path": "configs/frozen/downstream_resnet18.yaml",
+   "sha256": "f117c57380404bccfdc42370290c4bd2141b69346d3ee3f044d020f8b90a447b"
+  },
+  "frozen_metric_implementation": {
+   "path": "gpatbench/downstream/metrics.py",
+   "sha256": "c74c45c883fb452c3b78d7ff0b9d19211973944e989ed60b1086195792d96f0e"
+  },
+  "m10_closure": {
+   "commit": "aba69097b2dd8291263c48a1317767332c696fa6",
+   "path": "outputs/audit/M10_TRAIN_VAL_MATRIX_CLOSURE.json",
+   "sha256": "d7ee65f389e12b74b648a7eb922f24258a16711117f50ca37d7b27346d564351"
+  },
+  "m11_authority_draft_at_ruling": {
+   "path": "configs/amendments/m11_previous_work_test_evaluation_authority.DRAFT.yaml",
+   "sha256": "5fbd8599a2c0616b75cfdeee209cf6998f40e6574093655f85aa05530e0cc875",
+   "status": "DRAFT_NOT_ACTIVE (kept unchanged; superseded by a separately versioned FINAL_DRAFT)"
+  },
+  "owner_decisions_m10": {
+   "path": "configs/amendments/m10_resnet18_owner_decisions.yaml",
+   "sha256": "a93a3189aa031db408435675178da5537662bac46470420bf694034a5b1d7cfe"
+  }
+ },
+ "document": "docs/spec/amendments/GPAT_TransferBench_v1_0_M11_Owner_Rulings_R1_R7_Addendum.md",
+ "owner_ruling": "The owner approves R1-R7 as listed (R1 A_SAME_AS_VAL, R2 the bootstrap principles below, R3 A_NA_FAIL_CLOSED, R4 A_INCLUDE_AS_NON_PRIMARY_DIAGNOSTIC, R5 DESCRIPTIVE_CROSS_TRACK_DIAGNOSTIC_ONLY, R6 NOT_APPLICABLE_PREVIOUS_WORK_ONLY, R7 RAW_MATCHED_ONLY_CURRENT_STAGE), authorizes evaluating the laptop internal NVMe as the R8 checkpoint backup destination and executing the backup if every physical-storage gate passes, and does NOT activate R9: no TEST manifest read, TEST inference or TEST metric is authorized.",
+ "precedence": "frozen spec sections 15, 16, 18, configs/frozen/downstream_resnet18.yaml, the M8 evaluator contract and the M10 owner decisions win; these rulings fill only what they leave open",
+ "record": "M11_PREVIOUS_WORK_TEST_OWNER_RULINGS",
+ "rulings": {
+  "R1_test_inference_precision": "A_SAME_AS_VAL",
+  "R2_bootstrap_ci": "APPROVED_PRINCIPLES_PCG64_CLUSTER_PERCENTILE_PER_SEED",
+  "R3_eer_without_sign_change": "A_NA_FAIL_CLOSED",
+  "R4_frame_level_threshold_free": "A_INCLUDE_AS_NON_PRIMARY_DIAGNOSTIC",
+  "R5_e06b_vs_e06c": "DESCRIPTIVE_CROSS_TRACK_DIAGNOSTIC_ONLY",
+  "R6_pairwise_statistics": "NOT_APPLICABLE_PREVIOUS_WORK_ONLY",
+  "R7_views": "RAW_MATCHED_ONLY_CURRENT_STAGE",
+  "R8_backup": "DESTINATION_EVALUATION_AUTHORIZED_NOT_COMPLETE (laptop internal NVMe; completion only by an independently verified backup manifest, recorded separately)",
+  "R9_activation": "NOT_ACTIVE"
+ },
+ "schema_version": "m11_test_owner_rulings_v1",
+ "status": "OWNER_APPROVED"
+}
