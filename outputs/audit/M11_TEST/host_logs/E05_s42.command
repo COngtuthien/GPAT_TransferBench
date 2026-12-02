@@ -1,0 +1,1 @@
+cd /home/student20261/workdir/m11_test_exec && env -i HOME=$HOME PATH=/usr/bin:/bin LANG=C.UTF-8 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 ~/workdir/envs/gpat-m8-downstream/bin/python -B tools/run_m11_test_eval.py --mode test --group E05 --seed 42 --runtime-root ~/workdir/GPAT_TransferBench_runtime
