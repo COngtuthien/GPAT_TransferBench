@@ -54,6 +54,7 @@ class InferencePath(unittest.TestCase):
             frames.append({"sample_id": sid, "dataset": ds, "subject_id_global": None if ds == "siwmv2" else f"{ds}::1",
                            "video_id": f"v{i // 2}", "frame_index": i, "y_true": y, "attack_raw": None,
                            "attack_macro": "live" if y == 0 else "print", "face_rel_path": f"{ds}/{sid}.png",
+                           "content_group_id": f"cg{i}" if ds == "siwmv2" else None,
                            "face_sha256": hashlib.sha256(buf.getvalue()).hexdigest()})
         cls.frames = sorted(frames, key=lambda f: f["sample_id"])
         cls.policy = SR.POLICIES["CPU_FP32_DETERMINISTIC"]

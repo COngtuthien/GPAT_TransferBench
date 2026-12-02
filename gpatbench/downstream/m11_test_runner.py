@@ -36,6 +36,8 @@ from . import m11_evaluation as E
 
 AUTHORITY_ACTIVE = "configs/amendments/m11_previous_work_test_evaluation_authority.yaml"
 AUTHORITY_DRAFT = "configs/amendments/m11_previous_work_test_evaluation_authority.DRAFT.yaml"
+AUTHORITY_FINAL_DRAFT = "configs/amendments/m11_previous_work_test_evaluation_authority.FINAL_DRAFT.yaml"
+OWNER_RULINGS = "configs/amendments/m11_test_owner_rulings.yaml"
 INPUTS = "configs/amendments/m11_previous_work_test_evaluation_inputs.yaml"
 SPLIT_MANIFEST = "manifests/split_v1.parquet"
 M2_PATH = "manifests/m2_sample_accounting.parquet"
@@ -45,6 +47,7 @@ TEST_OUTPUT_ROOT = "/media/ext_data/student20261_gpat_m11_test_eval"
 EVALUATOR_CODE_FILES = (
     "gpatbench/downstream/m11_evaluation.py", "gpatbench/downstream/m11_reporting.py",
     "gpatbench/downstream/m11_plots.py", "gpatbench/downstream/m11_test_runner.py", "tools/run_m11_test_eval.py",
+    "gpatbench/downstream/m11_bootstrap.py",
     "tools/m11_test_report.py",
     "gpatbench/downstream/metrics.py", "gpatbench/downstream/plots.py", "gpatbench/downstream/resnet_runner.py",
     "gpatbench/downstream/science_runner.py", "gpatbench/downstream/m10_selection.py",
@@ -53,7 +56,7 @@ EVALUATOR_CODE_FILES = (
 MODE_TEST = "SCIENTIFIC_TEST"
 MODE_VAL_REPLAY = "VAL_REPLAY_QUALIFICATION"
 FRAME_COLUMNS = ("sample_id", "dataset", "subject_id_global", "video_id", "frame_index", "label_binary", "attack_raw",
-                 "attack_macro", "split")
+                 "attack_macro", "content_group_id", "split")
 _TOKEN = object()
 
 
@@ -113,6 +116,11 @@ def load_active_authority(repo) -> ActiveTestAuthority:
     if want != have:
         diff = sorted(k for k in set(want) | set(have) if want.get(k) != have.get(k))
         raise TestAuthorityError(f"evaluator source differs from the qualified source bound by the authority: {diff}")
+    rp = repo / OWNER_RULINGS
+    rul = json.loads(rp.read_text()) if rp.is_file() else {}
+    if (b.get("owner_rulings") or {}).get("sha256") != (sha_file(rp) if rp.is_file() else None) \
+            or rul.get("status") != "OWNER_APPROVED" or rul.get("approved") is not True:
+        raise TestAuthorityError("TEST authority does not bind the owner-approved M11 rulings on disk")
     inputs = json.loads(inp.read_text())
     if inputs.get("status") != "FROZEN_EVALUATION_INPUT_INVENTORY" or len(inputs.get("runs", [])) != 24:
         raise TestAuthorityError("evaluation-input inventory is not the frozen 24-run inventory")
@@ -182,6 +190,7 @@ def _frames_with_faces(repo, rows, m2_sha256: str) -> list[dict]:
         frames.append({"sample_id": r["sample_id"], "dataset": r["dataset"], "subject_id_global": r["subject_id_global"],
                        "video_id": r["video_id"], "frame_index": r["frame_index"], "y_true": int(r["label_binary"]),
                        "attack_raw": r["attack_raw"], "attack_macro": r["attack_macro"],
+                       "content_group_id": r["content_group_id"],
                        "face_rel_path": f"{r['dataset']}/{r['sample_id']}.png", "face_sha256": a["face_png_sha256"]})
     return frames
 
@@ -199,10 +208,14 @@ def read_test_population(repo, authority: ActiveTestAuthority) -> dict:
 
 def read_val_population(repo, inputs: dict) -> dict:
     """VAL only, through the frozen M10 population builder (TEST rows removed by its row filter)."""
-    from . import science_inputs as SI
+    from . import firewall, science_inputs as SI
     pops = SI.build_populations(repo)
     ds = inputs["dataset_split_authority"]
-    return {"frames": pops["pools"]["val"], "split": "VAL",
+    cg = {r["sample_id"]: r["content_group_id"] for r in firewall.read_permitted_rows(repo, ["sample_id",
+                                                                                           "content_group_id"])
+          if r["split"] == "VAL"}
+    frames = [dict(f, content_group_id=cg[f["sample_id"]]) for f in pops["pools"]["val"]]
+    return {"frames": frames, "split": "VAL",
             "expected_counts": expected_counts(repo, "VAL", ds["m3_split_counts"]["sha256"])}
 
 
@@ -289,7 +302,7 @@ def write_outputs(out_dir: Path, *, rows: list[dict], evaluation: dict, provenan
 
 
 SCORE_COLUMNS = ("sample_id", "dataset", "subject_id_global", "video_id", "frame_index", "y_true", "attack_raw",
-                 "attack_macro", "logit_hex", "p_frame")
+                 "attack_macro", "content_group_id", "logit_hex", "p_frame")
 
 
 def score_records(scored, run: dict, split: str) -> list[dict]:

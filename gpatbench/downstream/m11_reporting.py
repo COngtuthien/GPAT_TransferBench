@@ -10,8 +10,14 @@ Input: one evaluation per frozen detector (m11_evaluation.evaluate output plus i
   - track separation (O7): the primary table holds E00 (real-only lower bound) and the A_FAIR_COMMON_IDENTITY_FREE
     methods; E06b (B_NATIVE_FULL_SECONDARY) is written only to its own secondary table and is never ranked or pooled
     with track A. Every row carries track_id;
-  - RAW-MATCHED is the primary view (O6); the subject-bootstrap 95% CI column is PENDING_OWNER_RULING until the owner
-    fixes the bootstrap RNG and the SiW-Mv2 resampling unit (spec 18 leaves both open; SiW-Mv2 has no subject id).
+  - RAW-MATCHED is the only view in this stage (O6, owner ruling R7);
+  - spec 18 / owner ruling R2: each detector seed carries its own cluster-bootstrap 95% percentile CI of video ACER and
+    AUC (m11_bootstrap); CIs are reported per seed (T06 columns ci95_<metric>_seed<S>, full detail in T06e) and never
+    pooled across seeds; seed variability (mean +/- sample SD) and cluster-resampling uncertainty are reported
+    separately;
+  - R4: frame-level AUC/EER are non-primary diagnostics in T08 (correlated observations);
+  - R5: E06b vs E06c appears only in the descriptive appendix A01 (per-seed values and differences; no test, no
+    pooling, no causal reading); R6: no significance statistics anywhere.
 """
 from __future__ import annotations
 
@@ -26,8 +32,11 @@ from . import m11_evaluation as E
 PRIMARY_TRACKS = ("binary", "A_FAIR_COMMON_IDENTITY_FREE")
 SECONDARY_TRACK = "B_NATIVE_FULL_SECONDARY"
 SEEDS = (42, 1337, 2026)
-CI_PENDING = "PENDING_OWNER_RULING (spec 18 subject bootstrap: RNG scheme and SiW-Mv2 resampling unit not fixed)"
 VIEW = "RAW_MATCHED"
+CROSS_TRACK_CAVEAT = ("DESCRIPTIVE_CROSS_TRACK_DIAGNOSTIC_ONLY (owner ruling R5): E06b is B_NATIVE_FULL_SECONDARY "
+                      "(native, type-supervised DSDG), E06c is A_FAIR_COMMON_IDENTITY_FREE (binary identity-free DSDG); "
+                      "the methods differ in more than one factor, so the difference is not a controlled estimate of "
+                      "binary vs native training; no significance test; not part of any primary comparison")
 
 
 class ReportingError(ValueError):
@@ -59,6 +68,15 @@ def check_result_set(results: Sequence[dict], inventory_runs: Sequence[dict]) ->
         if r["evaluation"]["status"] != E.STATUS_COMPLETE:
             raise ReportingError(f"{r['group']} seed {r['seed']}: evaluation is {r['evaluation']['status']} "
                                  f"{r['evaluation']['fail_closed']} -- mandatory metrics failed closed")
+        bs = r.get("bootstrap")
+        if not bs or bs["group"] != r["group"] or bs["seed"] != r["seed"] \
+                or bs["threshold_hex"] != i["frozen_val_threshold_hex"] or sorted(bs["metrics"]) != ["ACER", "AUC"]:
+            raise ReportingError(f"{r['group']} seed {r['seed']}: the R2 bootstrap result is missing or not bound to "
+                                 "this detector")
+        for m in ("ACER", "AUC"):
+            if bs["metrics"][m]["point_estimate"] != float(r["evaluation"]["video_level"][m]):
+                raise ReportingError(f"{r['group']} seed {r['seed']}: bootstrap point estimate of {m} differs from "
+                                     "the evaluation")
 
 
 def seed_stat(values_by_seed: dict) -> dict:
@@ -111,6 +129,12 @@ def aggregate(results: Sequence[dict], inventory_runs: Sequence[dict]) -> dict:
     return agg
 
 
+def _ci_cell(x: dict) -> str:
+    if x["status"] != "VALID":
+        return f"N/A ({x['reason']})"
+    return f"[{x['lower']:.4f}, {x['upper']:.4f}]"
+
+
 def _fmt(st: dict) -> str:
     if st["status"] != "VALID":
         return f"N/A ({st['reason']})"
@@ -141,6 +165,7 @@ def _stat_cols(prefix: str, st: dict) -> dict:
 def build_tables(results: Sequence[dict], inventory_runs: Sequence[dict], *, label: str) -> dict[str, bytes]:
     """{filename: csv bytes}. `label` is written in every row (e.g. SCIENTIFIC_TEST or SYNTHETIC_FIXTURE)."""
     agg = aggregate(results, inventory_runs)
+    bsr = {(r["group"], r["seed"]): r["bootstrap"] for r in results}
     names = {r["group"]: r.get("method_name", r["group"]) for r in inventory_runs}
     main_cols = ["ACER", "AUC", "EER", "APCER", "BPCER"]
     sec_cols = ["accuracy", "balanced_accuracy", "F1_spoof", "TPR@FPR=1%", "TPR@FPR=5%"]
@@ -155,15 +180,16 @@ def build_tables(results: Sequence[dict], inventory_runs: Sequence[dict], *, lab
             for k in cols:
                 row.update(_stat_cols(k, a["video"][k]))
             if ci:
-                row["ci95_ACER"] = CI_PENDING
-                row["ci95_AUC"] = CI_PENDING
+                for m in ("ACER", "AUC"):
+                    for s_ in SEEDS:
+                        row[f"ci95_{m}_seed{s_}"] = _ci_cell(bsr[(g, s_)]["metrics"][m])
             rows.append(row)
         return _assert_tracks(rows, tracks)
 
     def cols_for(cols, ci):
         base = ["method_id", "method_name", "track_id", "evaluator_id", "view", "n_seeds"]
         stat = [c for k in cols for c in (f"{k}_mean", f"{k}_sd", f"{k}_display") + tuple(f"{k}_seed{s}" for s in SEEDS)]
-        return base + stat + (["ci95_ACER", "ci95_AUC"] if ci else []) + ["label"]
+        return base + stat + ([f"ci95_{m}_seed{s_}" for m in ("ACER", "AUC") for s_ in SEEDS] if ci else []) + ["label"]
 
     out = {
         "T06_downstream_resnet18_video_primary.csv": to_csv(video_rows(PRIMARY_TRACKS, main_cols, True),
@@ -179,13 +205,13 @@ def build_tables(results: Sequence[dict], inventory_runs: Sequence[dict], *, lab
     rows = []
     for g, a in agg.items():
         row = {"method_id": g, "track_id": a["track_id"], "threshold_source": "frozen VAL video threshold (D9)",
-               "label": label}
+               "note": E.FRAME_NOTE, "label": label}
         for k in E.FRAME_METRICS:
             row.update(_stat_cols(k, a["frame"][k]))
         rows.append(row)
     fcols = ["method_id", "track_id", "threshold_source"] + [c for k in E.FRAME_METRICS for c in
                                                             (f"{k}_mean", f"{k}_sd", f"{k}_display") +
-                                                            tuple(f"{k}_seed{s}" for s in SEEDS)] + ["label"]
+                                                            tuple(f"{k}_seed{s}" for s in SEEDS)] + ["note", "label"]
     out["T08_downstream_frame.csv"] = to_csv(rows, fcols)
     # T13 attack-wise
     rows, rows_raw = [], []
@@ -233,6 +259,47 @@ def build_tables(results: Sequence[dict], inventory_runs: Sequence[dict], *, lab
     out["T06_per_run_video_metrics_exact.csv"] = to_csv(rows, ["method_id", "track_id", "seed", "level", "metric",
                                                                "value", "exact", "threshold_hex",
                                                                "checkpoint_file_sha256", "label"])
+    # T06e: R2 per-seed bootstrap CIs with full provenance
+    rows = []
+    for r in sorted(results, key=lambda x: ([i["group"] for i in inventory_runs].index(x["group"]), x["seed"])):
+        bs = r["bootstrap"]
+        for m in ("ACER", "AUC"):
+            x = bs["metrics"][m]
+            rows.append({"method_id": r["group"], "track_id": r["track_id"], "seed": r["seed"], "metric": m,
+                         "point_estimate": x["point_estimate"], "point_exact": x["point_exact"],
+                         "ci95_lower": x["lower"], "ci95_upper": x["upper"], "status": x["status"],
+                         "reason": x["reason"] or "", "ci_type": f"percentile 95% (numpy.quantile method="
+                                                                f"{bs['quantile_method']})",
+                         "n_resamples": bs["n_resamples"], "valid_replicates": x["valid_replicates"],
+                         "undefined_replicates": x["undefined_replicates"],
+                         "resampled_videos_min": x["resampled_videos_min_max"][0],
+                         "resampled_videos_max": x["resampled_videos_min_max"][1],
+                         "units": "; ".join(f"{d}: {u}" for d, u in bs["units"].items()),
+                         "clusters_per_dataset": "; ".join(f"{d}={n}" for d, n in bs["clusters_per_dataset"].items()),
+                         "videos_per_dataset": "; ".join(f"{d}={n}" for d, n in bs["videos_per_dataset"].items()),
+                         "rng_domain": x["rng"]["domain"], "rng_sha256": x["rng"]["sha256"],
+                         "numpy_version": bs["numpy_version"], "threshold_hex": bs["threshold_hex"],
+                         "scope": "per detector seed; never pooled across seeds", "label": label})
+    out["T06e_bootstrap_ci_per_seed.csv"] = to_csv(rows, list(rows[0]) if rows else ["method_id"])
+    # A01: R5 descriptive cross-track appendix (E06b vs E06c), only when both are in the frozen inventory
+    groups = {r["group"] for r in inventory_runs}
+    if {"E06b", "E06c"} <= groups:
+        by = {(r["group"], r["seed"]): r for r in results}
+        rows = []
+        for s_ in SEEDS:
+            b_, c_ = by[("E06b", s_)], by[("E06c", s_)]
+            for k in E.VIDEO_METRICS:
+                vb, vc = b_["evaluation"]["video_level"][k], c_["evaluation"]["video_level"][k]
+                d = None if vb is None or vc is None else vb - vc
+                rows.append({"seed": s_, "metric": k, "E06b_track": b_["track_id"], "E06b_value": _f(vb),
+                             "E06c_track": c_["track_id"], "E06c_value": _f(vc),
+                             "difference_E06b_minus_E06c": _f(d),
+                             "difference_exact": "N/A" if d is None else (f"{d.numerator}/{d.denominator}"
+                                                                          if isinstance(d, Fraction) else repr(d)),
+                             "caveat": CROSS_TRACK_CAVEAT, "label": label})
+        out["A01_E06b_vs_E06c_descriptive_cross_track.csv"] = to_csv(
+            rows, ["seed", "metric", "E06b_track", "E06b_value", "E06c_track", "E06c_value",
+                   "difference_E06b_minus_E06c", "difference_exact", "caveat", "label"])
     out["curves_roc_det_points.csv"] = to_csv(curves, ["method_id", "track_id", "seed", "threshold", "APCER", "BPCER",
                                                        "FPR", "TPR", "label"])
     return out

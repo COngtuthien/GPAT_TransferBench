@@ -7,7 +7,9 @@ For every frozen detector <runs-root>/<G>/seed_<S>/ must hold scores.parquet, ev
 tools/run_m11_test_eval.py. The builder re-verifies each scores file against its provenance hash and the frozen
 inventory (group, seed, track, checkpoint hashes, split), re-computes the whole evaluation from the persisted scores at
 the frozen threshold and requires it to equal the stored evaluation.json exactly; then it aggregates over seeds
-(m11_reporting) and renders the figures from the written CSVs (m11_plots). The output directory is create-only.
+(m11_reporting), computes the owner-ruling R2 cluster bootstrap CIs per detector seed from the same saved scores
+(m11_bootstrap; all replicate values written to bootstrap_replicates.parquet for the independent audit) and renders the
+figures from the written CSVs (m11_plots). The output directory is create-only. No inference is ever re-run.
 Reading TEST predictions requires the ACTIVE TEST authority; without it the TEST mode refuses before opening anything.
 """
 import argparse
@@ -50,10 +52,10 @@ def main(argv=None, repo: Path = ROOT) -> int:
             print(json.dumps({"status": "REFUSED", "reason": "VAL reports never read the TEST output root"}))
             return 3
     import pyarrow.parquet as pq
-    from gpatbench.downstream import m11_evaluation as E, m11_reporting as REP
+    from gpatbench.downstream import m11_bootstrap as BS, m11_evaluation as E, m11_reporting as REP
     macros, siw = RUN.attack_vocabulary(repo, inputs)
     counts = RUN.expected_counts(repo, a.split, inputs["dataset_split_authority"]["m3_split_counts"]["sha256"])
-    results, per_run = [], []
+    results, per_run, replicate_rows, fail_closed_cells = [], [], [], []
     for run in inputs["runs"]:
         d = runs_root / run["group"] / f"seed_{run['detector_seed']}"
         prov = json.loads((d / "provenance.json").read_text())
@@ -78,9 +80,18 @@ def main(argv=None, repo: Path = ROOT) -> int:
                 or stored["population"].get("counts") != recomputed["population"]["counts"] \
                 or stored["population"].get("sample_ids") != "EQUAL":
             raise SystemExit(f"{d}: evaluation.json does not equal the evaluation recomputed from scores.parquet")
+        try:
+            bs = BS.bootstrap(rows, t, group=run["group"], seed=run["detector_seed"])
+        except BS.ClusterIdUnavailable as e:
+            raise SystemExit(f"{d}: CLUSTER_ID_UNAVAILABLE ({e}) -- R2 fail closed")
+        for m, vals in bs.pop("replicates").items():
+            replicate_rows += [{"method_id": run["group"], "seed": run["detector_seed"], "metric": m, "replicate": i,
+                                "value": v} for i, v in enumerate(vals)]
+            if bs["metrics"][m]["status"] != "VALID":
+                fail_closed_cells.append(f"{run['group']}|{run['detector_seed']}|{m}: {bs['metrics'][m]['reason']}")
         results.append({"group": run["group"], "seed": run["detector_seed"], "track_id": run["track_id"],
                         "checkpoint_file_sha256": run["checkpoint_file_sha256"],
-                        "threshold_hex": prov["frozen_val_threshold_hex"], "evaluation": ev})
+                        "threshold_hex": prov["frozen_val_threshold_hex"], "evaluation": ev, "bootstrap": bs})
         per_run.append({"group": run["group"], "seed": run["detector_seed"], "scores_sha256": prov["scores_sha256"],
                         "evaluation_sha256": sha_bytes((d / "evaluation.json").read_bytes()), "status": ev["status"]})
     tables = REP.build_tables(results, inputs["runs"], label=label)
@@ -90,6 +101,14 @@ def main(argv=None, repo: Path = ROOT) -> int:
     for name, data in tables.items():
         (out / name).write_bytes(data)
         shas[name] = sha_bytes(data)
+    import pyarrow as pa
+    pq.write_table(pa.Table.from_pylist(replicate_rows, schema=pa.schema([
+        ("method_id", pa.string()), ("seed", pa.int64()), ("metric", pa.string()), ("replicate", pa.int64()),
+        ("value", pa.float64())])), out / "bootstrap_replicates.parquet")
+    shas["bootstrap_replicates.parquet"] = sha_bytes((out / "bootstrap_replicates.parquet").read_bytes())
+    (out / "bootstrap_summary.json").write_text(json.dumps([{k: v for k, v in r["bootstrap"].items()}
+                                                            for r in results], indent=1, sort_keys=True) + "\n")
+    shas["bootstrap_summary.json"] = sha_bytes((out / "bootstrap_summary.json").read_bytes())
     figures, fig_note = [], None
     try:
         from gpatbench.downstream import m11_plots as PL
@@ -105,7 +124,9 @@ def main(argv=None, repo: Path = ROOT) -> int:
     manifest = {"record": "M11_REPORT", "split": a.split, "label": label, "runs_root": str(runs_root),
                 "inputs_sha256": RUN.sha_file(repo / RUN.INPUTS), "evaluator_code_sha256": RUN.code_sha256(repo),
                 "runs": per_run, "outputs_sha256": shas, "figures_note": fig_note,
-                "primary_view": "RAW_MATCHED", "ci95": REP.CI_PENDING}
+                "primary_view": "RAW_MATCHED", "ci95": "R2 cluster bootstrap per detector seed (T06e)",
+                "bootstrap_fail_closed_cells": fail_closed_cells,
+                "owner_rulings_sha256": RUN.sha_file(repo / RUN.OWNER_RULINGS), "numpy_version": __import__("numpy").__version__}
     (out / "REPORT_MANIFEST.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     print(json.dumps({"status": "OK", "tables": len(tables), "figures": len(figures), "out": str(out)}))
     return 0

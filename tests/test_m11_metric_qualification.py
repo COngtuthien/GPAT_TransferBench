@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from gpatbench.downstream import m11_bootstrap as BS  # noqa: E402
 from gpatbench.downstream import m11_evaluation as E  # noqa: E402
 from gpatbench.downstream import m11_reporting as REP  # noqa: E402
 
@@ -28,10 +29,10 @@ F = Fraction
 
 
 # ------------------------------------------------------------------------------------------------ fixtures
-def frame(sid, y, p, *, ds="casia_fasd", vid=None, fi=0, macro=None, raw=None, subj="s"):
+def frame(sid, y, p, *, ds="casia_fasd", vid=None, fi=0, macro=None, raw=None, subj="s", cg=None):
     return {"sample_id": sid, "dataset": ds, "subject_id_global": subj, "video_id": vid or f"v_{sid}",
             "frame_index": fi, "y_true": y, "attack_raw": raw, "attack_macro": ("live" if y == 0 else (macro or "print")),
-            "p_frame": float(p)}
+            "content_group_id": cg, "p_frame": float(p)}
 
 
 def one_frame_videos(live, spoof, ds="casia_fasd"):
@@ -145,6 +146,17 @@ class HandFixtures(unittest.TestCase):
         self.check(fr, 1.0, {"APCER": 0, "BPCER": 0, "AUC": 1, "EER": 0})
         self.check(fr, 0.0, {"APCER": 0, "BPCER": 1, "ACER": F(1, 2)})
 
+    def test_frame_eer_undefined_is_na_but_not_primary_failure(self):
+        # frames: live video frames {1.0, 1.0} spoof {1.0, .5}; video scores live 1.0, spoof .75 -> video EER also N/A
+        fr = [frame("l1", 0, 1.0, vid="L", fi=0), frame("l2", 0, 1.0, vid="L", fi=1),
+              frame("s1", 1, 1.0, vid="S", fi=0), frame("s2", 1, 0.5, vid="S", fi=1),
+              frame("l3", 0, 0.0, vid="L2"), frame("s3", 1, 1.0, vid="S2")]
+        r = ev(fr, 0.5)
+        fl = r["frame_level"]
+        self.assertEqual(fl["EER"], o_eer([f["y_true"] for f in fr], [f["p_frame"] for f in fr]))
+        if fl["EER"] is None:
+            self.assertTrue(fl["EER_reason"].startswith("EER_UNDEFINED_NO_SIGN_CHANGE"))
+
     def test_eer_undefined_without_sign_change_fails_closed(self):
         # live {1.0, 1.0}, spoof {1.0, 0.5}: at the largest candidate t = 1, APCER = 1/2 < BPCER = 1 -> no crossing
         r = ev(one_frame_videos([1.0, 1.0], [1.0, 0.5]), 0.75)
@@ -187,6 +199,13 @@ class HandFixtures(unittest.TestCase):
         self.assertEqual((r["video_level"]["APCER"], r["video_level"]["BPCER"]), (0, 0))
         # frame-level diagnostics at the video threshold (D9): spoof frames .25,.0 live -> 2/4; live .5 spoof -> 1/2
         self.assertEqual((r["frame_level"]["APCER"], r["frame_level"]["BPCER"]), (F(1, 2), F(1, 2)))
+        # R4 frame AUC: spoof {.25,.75,1,0} vs live {.5,.375}: pairs > : .75,1 beat both (4), .25 none, 0 none -> 4/8
+        self.assertEqual(r["frame_level"]["AUC"], F(1, 2))
+        fy = [f["y_true"] for f in fr]
+        fs = [f["p_frame"] for f in fr]
+        self.assertEqual(r["frame_level"]["AUC"], o_auc(fy, fs))
+        self.assertEqual(r["frame_level"]["EER"], o_eer(fy, fs))
+        self.assertIn("correlated observations", r["frame_level"]["note"])
         self.assertEqual(r["validation"], {"frames": 6, "videos": 2})
 
     def test_same_video_id_in_two_datasets_is_two_videos(self):
@@ -363,7 +382,8 @@ class OracleRandomized(unittest.TestCase):
             orc = o_all([0] * nl + [1] * ns, live + spoof, t)
             for k in E.VIDEO_METRICS:
                 self.assertEqual(r[k], orc[k], (trial, k, live, spoof, t))
-            del y
+            f = ev(one_frame_videos(live, spoof), t)["frame_level"]
+            self.assertEqual((f["AUC"], f["EER"]), (o_auc(y, live + spoof), o_eer(y, live + spoof)))
 
 
 class SeedAggregation(unittest.TestCase):
@@ -411,14 +431,19 @@ def synthetic_results(inv):
         fr = []
         for ds in E.DATASETS:
             for j in range(4):
-                fr.append(frame(f"{ds}L{j}", 0, rng.choice([i / 32 for i in range(20)]), ds=ds))
+                subj = None if ds == "siwmv2" else f"{ds}::{j % 2}"
+                fr.append(frame(f"{ds}L{j}", 0, rng.choice([i / 32 for i in range(20)]), ds=ds, subj=subj,
+                                cg=f"cgL{j}" if ds == "siwmv2" else None))
                 m = MACROS[j % len(MACROS)]
                 raw = next(k for k, v in SIW.items() if v == m) if ds == "siwmv2" else None
-                fr.append(frame(f"{ds}S{j}", 1, rng.choice([i / 32 for i in range(12, 33)]), ds=ds, macro=m, raw=raw))
+                fr.append(frame(f"{ds}S{j}", 1, rng.choice([i / 32 for i in range(12, 33)]), ds=ds, macro=m, raw=raw,
+                                subj=subj, cg=f"cgS{j}" if ds == "siwmv2" else None))
         t = float.fromhex(r["frozen_val_threshold_hex"])
+        bs = BS.bootstrap(fr, t, group=r["group"], seed=r["detector_seed"], n_rep=200)
+        bs.pop("replicates")
         out.append({"group": r["group"], "seed": r["detector_seed"], "track_id": r["track_id"],
                     "checkpoint_file_sha256": r["checkpoint_file_sha256"], "threshold_hex": t.hex(),
-                    "evaluation": ev(fr, t)})
+                    "evaluation": ev(fr, t), "bootstrap": bs})
     return out
 
 
@@ -440,7 +465,28 @@ class TrackSeparationAndProvenance(unittest.TestCase):
         self.assertEqual([r["method_id"] for r in sec], ["E06b"])
         self.assertEqual(sec[0]["track_id"], "B_NATIVE_FULL_SECONDARY")
         self.assertNotIn("E06b", [r["method_id"] for r in rows("T06c_downstream_resnet18_video_secondary_metrics_primary.csv")])
-        self.assertTrue(all(r["ci95_ACER"].startswith("PENDING_OWNER_RULING") for r in prim + sec))
+        bs = {(r["group"], r["seed"]): r["bootstrap"] for r in self.res}
+        for r in prim + sec:
+            for m in ("ACER", "AUC"):
+                for s_ in (42, 1337, 2026):
+                    x = bs[(r["method_id"], s_)]["metrics"][m]
+                    want = f"[{x['lower']:.4f}, {x['upper']:.4f}]" if x["status"] == "VALID" else f"N/A ({x['reason']})"
+                    self.assertEqual(r[f"ci95_{m}_seed{s_}"], want)
+        t6e = rows("T06e_bootstrap_ci_per_seed.csv")
+        self.assertEqual(len(t6e), 24 * 2)
+        self.assertTrue(all(r["scope"].startswith("per detector seed") and r["rng_domain"].startswith(
+            "gpatbench.m11.bootstrap.v1|") for r in t6e))
+        a01 = rows("A01_E06b_vs_E06c_descriptive_cross_track.csv")
+        self.assertEqual(len(a01), 3 * len(E.VIDEO_METRICS))
+        ev_ = {(r["group"], r["seed"]): r["evaluation"]["video_level"] for r in self.res}
+        for r in a01:
+            d = ev_[("E06b", int(r["seed"]))][r["metric"]] - ev_[("E06c", int(r["seed"]))][r["metric"]]
+            self.assertEqual(F(r["difference_exact"]), d)
+            self.assertEqual((r["E06b_track"], r["E06c_track"]), ("B_NATIVE_FULL_SECONDARY", "A_FAIR_COMMON_IDENTITY_FREE"))
+            self.assertIn("not a controlled estimate", r["caveat"])
+        t08 = rows("T08_downstream_frame.csv")
+        self.assertTrue(all("AUC_mean" in r and "EER_mean" in r and "correlated observations" in r["note"] for r in t08))
+        self.assertEqual(len(T), 12)
         self.assertTrue(all(r["view"] == "RAW_MATCHED" for r in prim))
         # mean/sd in the table equal an independent recomputation from the per-seed exact values
         e01 = prim[1]
@@ -467,6 +513,15 @@ class TrackSeparationAndProvenance(unittest.TestCase):
                        lambda r: r[0].update(checkpoint_file_sha256="f" * 64),
                        lambda r: r[0].update(threshold_hex=(0.5).hex()),
                        lambda r: r[0].update(seed=7)):
+            res = synthetic_results(self.inv)
+            mutate(res)
+            with self.assertRaises(REP.ReportingError):
+                REP.build_tables(res, self.inv, label="X")
+
+    def test_missing_or_foreign_bootstrap_refused(self):
+        for mutate in (lambda r: r[0].pop("bootstrap"),
+                       lambda r: r[0].update(bootstrap=r[1]["bootstrap"]),
+                       lambda r: r[0]["bootstrap"]["metrics"]["ACER"].update(point_estimate=0.123)):
             res = synthetic_results(self.inv)
             mutate(res)
             with self.assertRaises(REP.ReportingError):

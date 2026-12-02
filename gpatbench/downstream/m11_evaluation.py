@@ -35,10 +35,12 @@ FRAME_KEYS = ("sample_id", "dataset", "subject_id_global", "video_id", "frame_in
 TPR_TARGETS = ("0.01", "0.05")
 VIDEO_METRICS = ("APCER", "BPCER", "ACER", "AUC", "EER", "accuracy", "balanced_accuracy", "F1_spoof",
                  "TPR@FPR=1%", "TPR@FPR=5%")
-FRAME_METRICS = ("APCER", "BPCER", "ACER", "accuracy", "balanced_accuracy", "F1_spoof")
+FRAME_METRICS = ("APCER", "BPCER", "ACER", "accuracy", "balanced_accuracy", "F1_spoof", "AUC", "EER")
+FRAME_NOTE = ("non-primary diagnostic (R4): frames are correlated observations within videos and subjects, not "
+              "independent samples; never used for selection or thresholds")
 EER_NO_CROSSING = ("EER_UNDEFINED_NO_SIGN_CHANGE: D7 interpolates where APCER - BPCER changes sign over the section-15 "
                    "candidates; when live videos score exactly 1.0, APCER - BPCER can stay negative up to the largest "
-                   "candidate (1.0) and D7 defines no value (open owner ruling M11-R3)")
+                   "candidate (1.0) and D7 defines no value (owner ruling R3 A_NA_FAIL_CLOSED)")
 STATUS_COMPLETE = "COMPLETE"
 STATUS_FAIL_CLOSED = "FAIL_CLOSED_INCOMPLETE"
 
@@ -185,11 +187,22 @@ def attack_macro_apcer(videos: Sequence[dict], threshold: float, attack_macros: 
 
 
 def frame_diagnostics(frames: Sequence[dict], threshold: float) -> dict:
-    """T08 frame-level diagnostics at the frozen video threshold (D9). Threshold-free frame AUC/EER are not computed:
-    no authority defines them (proposed separately as a non-primary diagnostic awaiting an owner ruling)."""
+    """T08 frame-level diagnostics: D9 rates at the frozen VIDEO threshold, plus (owner ruling R4) threshold-free
+    frame ROC-AUC (metrics.auc) and EER (metrics.eer_linear_interpolation) on the frame scores with the frozen
+    conventions. A frame EER without a sign change is N/A with the R3 reason; as a non-primary diagnostic it does not
+    fail the primary video-level evaluation (disclosed in configs/amendments/m11_test_owner_rulings.yaml R3)."""
     r = M.frame_level_rates(list(frames), threshold, rule=RULE)
-    r["counts"] = M.confusion_counts([f["y_true"] for f in frames],
-                                     M.predict_spoof([f["p_frame"] for f in frames], threshold, rule=RULE))
+    y = [f["y_true"] for f in frames]
+    s = [f["p_frame"] for f in frames]
+    r["counts"] = M.confusion_counts(y, M.predict_spoof(s, threshold, rule=RULE))
+    r["AUC"] = M.auc(y, s)
+    try:
+        r["EER"], r["EER_reason"] = M.eer_linear_interpolation(y, s, rule=RULE), None
+    except M.MetricError as e:
+        if "do not cross" not in str(e):
+            raise
+        r["EER"], r["EER_reason"] = None, EER_NO_CROSSING
+    r["note"] = FRAME_NOTE
     return r
 
 
@@ -253,8 +266,8 @@ def prediction_records(scored: Sequence[dict], threshold: float, *, run: dict, s
         rows.append({
             "sample_id": f["sample_id"], "dataset": f["dataset"], "subject_id_global": f["subject_id_global"],
             "video_id": f["video_id"], "frame_index": f["frame_index"], "y_true": f["y_true"],
-            "attack_raw": f["attack_raw"], "attack_macro": f["attack_macro"], "p_frame": f["p_frame"],
-            "threshold": threshold, "pred_frame": M.predict_spoof([f["p_frame"]], threshold, rule=RULE)[0],
+            "attack_raw": f["attack_raw"], "attack_macro": f["attack_macro"],
+            "content_group_id": f.get("content_group_id"), "p_frame": f["p_frame"], "threshold": threshold, "pred_frame": M.predict_spoof([f["p_frame"]], threshold, rule=RULE)[0],
             "video_score": v["video_score"], "pred_video": M.predict_spoof([v["video_score"]], threshold, rule=RULE)[0],
             "method_id": run["group"], "track_id": run["track_id"], "evaluator_id": "resnet18",
             "seed": run["detector_seed"], "checkpoint_sha256": run["checkpoint_state_sha256"],

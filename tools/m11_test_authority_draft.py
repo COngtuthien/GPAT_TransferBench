@@ -1,8 +1,10 @@
-"""M11: build the previous-work TEST evaluation authority DRAFT (never the ACTIVE authority).
+"""M11: build the previous-work TEST evaluation authority FINAL_DRAFT (never the ACTIVE authority).
 
     python3 tools/m11_test_authority_draft.py [--check]
 
-Writes configs/amendments/m11_previous_work_test_evaluation_authority.DRAFT.yaml (JSON content; deterministic, so
+The first DRAFT (configs/amendments/m11_previous_work_test_evaluation_authority.DRAFT.yaml, ffe3aa6) is kept unchanged as
+history; after the owner rulings R1-R7 this tool writes the separately versioned
+configs/amendments/m11_previous_work_test_evaluation_authority.FINAL_DRAFT.yaml (JSON content; deterministic, so
 --check re-derives it byte for byte). It binds the frozen evaluation-input inventory, the qualified evaluator source
 (SHA256 of every file the ACTIVE gate re-checks), the qualification record, the frozen metric/preprocessing
 authorities and the open owner rulings. This tool can only write the DRAFT path; activation is an owner act: commit
@@ -20,10 +22,14 @@ sys.path.insert(0, str(ROOT))
 
 from gpatbench.downstream import m11_test_runner as RUN  # noqa: E402
 
-DRAFT = RUN.AUTHORITY_DRAFT
-QUAL = "outputs/audit/M11_PREP/M11_TEST_EVALUATOR_QUALIFICATION.json"
+DRAFT = RUN.AUTHORITY_FINAL_DRAFT
+QUAL = "outputs/audit/M11_PRETEST/M11_TEST_EVALUATOR_QUALIFICATION.json"
+R8_VERIFY = "outputs/audit/M11_PRETEST/R8_BACKUP_VERIFICATION.json"
 AUDIT_TOOLS = ("tools/m11_test_output_auditor.py", "tools/m11_m10_closure_verifier.py", "tools/m11_val_replay_compare.py",
-               "tools/m11_freeze_evaluation_inputs.py", "tools/m11_test_authority_draft.py")
+               "tools/m11_freeze_evaluation_inputs.py", "tools/m11_test_authority_draft.py",
+               "tools/m11_qualification_record.py", "tools/m11_bank_recheck.py", "tools/m11_checkpoint_backup.py",
+               "tools/m11_backup_verifier.py", "tools/m11_bootstrap_schema_probe.py")
+BOOTSTRAP = [False]
 RUN_ENV = ("env -i HOME=$HOME PATH=/usr/bin:/bin LANG=C.UTF-8 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONHASHSEED=0 "
            "PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 "
            "~/workdir/envs/gpat-m8-downstream/bin/python -B")
@@ -36,7 +42,10 @@ def sha(p) -> str:
 def build() -> dict:
     inv = json.loads((ROOT / RUN.INPUTS).read_text())
     q = json.loads((ROOT / QUAL).read_text())
-    if q.get("evaluator_code_sha256") != RUN.code_sha256(ROOT):
+    rul = json.loads((ROOT / RUN.OWNER_RULINGS).read_text())
+    r8 = json.loads((ROOT / R8_VERIFY).read_text())
+    if q.get("evaluator_code_sha256") != RUN.code_sha256(ROOT) or q.get("status") != "M11_PRETEST_EVALUATOR_QUALIFIED" \
+            and not BOOTSTRAP[0]:
         raise SystemExit("the qualification record was built for a different evaluator source")
     order = [(g, s) for s in (42, 1337, 2026) for g in ("E00", "E01", "E02", "E03", "E04", "E05", "E06b", "E06c")]
     runs = {(r["group"], r["detector_seed"]): r for r in inv["runs"]}
@@ -44,16 +53,19 @@ def build() -> dict:
     return {
         "schema_version": "m11_previous_work_test_evaluation_authority_v1",
         "record": "M11_PREVIOUS_WORK_TEST_EVALUATION_AUTHORITY",
-        "status": "DRAFT_NOT_ACTIVE",
+        "status": "FINAL_DRAFT_NOT_ACTIVE",
+        "supersedes_draft": {"path": RUN.AUTHORITY_DRAFT, "sha256": sha(RUN.AUTHORITY_DRAFT),
+                             "note": "kept unchanged; its evaluator-source binding predates the R1-R7 changes"},
         "approved": False,
         "authorizes": {"test_evaluation": False, "test_manifest_read": False, "test_inference": False,
                        "training_or_tuning": False, "threshold_refit": False, "checkpoint_or_seed_reselection": False,
                        "dinov3": False, "gpat": False},
-        "activation": "owner only: commit configs/amendments/m11_previous_work_test_evaluation_authority.yaml with this "
-                      "content, status OWNER_APPROVED_ACTIVE, approved true, authorizes.test_evaluation / "
-                      "test_manifest_read / test_inference true (all other authorizes keys false), owner_rulings R1-R9 "
-                      "filled, and every binding unchanged. The evaluator re-verifies bindings.evaluation_inputs and "
-                      "bindings.evaluator_source.code_sha256 against the files on disk before opening anything.",
+        "activation": "owner only (R9, a separate decision): commit configs/amendments/m11_previous_work_test_evaluation_"
+                      "authority.yaml with this content, status OWNER_APPROVED_ACTIVE, approved true, authorizes."
+                      "test_evaluation / test_manifest_read / test_inference true (all other authorizes keys false) and "
+                      "every binding unchanged. Before opening anything the evaluator re-verifies "
+                      "bindings.evaluation_inputs, bindings.owner_rulings and bindings.evaluator_source.code_sha256 "
+                      "against the files on disk.",
         "scope": "one TEST evaluation of each of the 24 frozen ResNet-18 detectors (E00 and the seven previous-work "
                  "baselines x seeds 42/1337/2026); no DINOv3, no GPAT, no training, no tuning",
         "output_root": RUN.TEST_OUTPUT_ROOT,
@@ -64,6 +76,12 @@ def build() -> dict:
         "bindings": {
             "m10_closure": inv["m10_closure"],
             "evaluation_inputs": {"path": RUN.INPUTS, "sha256": sha(RUN.INPUTS)},
+            "owner_rulings": {"path": RUN.OWNER_RULINGS, "sha256": sha(RUN.OWNER_RULINGS), "rulings": rul["rulings"]},
+            "bootstrap_protocol": rul["R2_bootstrap_protocol"],
+            "r8_checkpoint_backup": {"status": r8["status"], "verification": R8_VERIFY, "verification_sha256": sha(R8_VERIFY),
+                                     "dest": r8["dest"], "dest_filesystem_uuid": r8["dest_uuid"],
+                                     "manifest_sha256": r8["manifest_sha256"], "files": r8["files_hashed"],
+                                     "total_bytes": r8["total_bytes"]},
             "evaluator_source": {"files": list(RUN.EVALUATOR_CODE_FILES), "code_sha256": RUN.code_sha256(ROOT)},
             "audit_tools_sha256": {p: sha(p) for p in AUDIT_TOOLS},
             "qualification_record": {"path": QUAL, "sha256": sha(QUAL), "status": q["status"]},
@@ -114,8 +132,12 @@ def build() -> dict:
                          "persisted scores after an owner ruling",
             "no_peeking": "the CLI prints only status, frame and video counts; no TEST metric is displayed or "
                           "inspected until all 24 evaluations have completed and the independent output audit passes",
-            "after_all_24": [f"{RUN_ENV} tools/m11_test_output_auditor.py --split TEST --out <audit json>",
-                             f"{RUN_ENV} tools/m11_test_report.py --split TEST --out <report dir>"],
+            "after_all_24": [f"{RUN_ENV} tools/m11_test_output_auditor.py --split TEST --out <audit json>  (must PASS "
+                             "24/24 before the report is built)",
+                             f"{RUN_ENV} tools/m11_test_report.py --split TEST --out <report dir>  (tables, R2 "
+                             "bootstrap CIs per seed, A01 appendix, figures; from the saved scores only)",
+                             f"{RUN_ENV} tools/m11_test_output_auditor.py --split TEST --report-dir <report dir> --out "
+                             "<audit json>  (independent R2 re-derivation; must PASS before any result is reported)"],
             "checkpoint_integrity": "each checkpoint's SHA256 is verified on the exact bytes deserialized; the 24 "
                                     "checkpoint files are re-hashed before the first and after the last evaluation",
         },
@@ -137,46 +159,13 @@ def build() -> dict:
                               "gates": "O01-O08 (outputs, provenance vs inventory, score rows, every video/subgroup/"
                                        "frame metric recomputed independently, predictions consistency, firewall)",
                               "required_status": "PASS 24/24 before any TEST result is reported"},
-        "owner_rulings_required_before_activation": {
-            "R1_test_inference_precision": {
-                "question": "O1 pins autocast float16 'train and VAL'; TEST is not named",
-                "recommended": "A_SAME_AS_VAL: the O1 VAL inference policy (qualified: VAL replay bit-identical "
-                               "24/24)", "alternatives": ["B_FP32_TEST_INFERENCE (scores would no longer be on the "
-                                                          "scale the threshold was frozen on)"]},
-            "R2_subject_bootstrap_ci": {
-                "question": "spec 18 fixes 10,000 subject-level resamples within each dataset but not the RNG, the "
-                            "SiW-Mv2 unit (no subject id: owner Q-14), the CI type, or how three seeds combine",
-                "recommended": "decide before TEST; until then CI cells read PENDING_OWNER_RULING (implemented)",
-                "proposal": "unit = subject_id_global (CASIA, MSU) / content_group_id (SiW-Mv2); stratified by "
-                            "dataset; percentile 95% CI; per detector seed with a SHA256-derived PCG64 stream "
-                            "'gpatbench.m11.bootstrap.v1|<group>|<seed>|<metric>'; report the three per-seed CIs"},
-            "R3_eer_without_sign_change": {
-                "question": "D7 defines EER only where APCER - BPCER changes sign over the section-15 candidates; "
-                            "if live videos score exactly 1.0 there may be no sign change (found by the fixture "
-                            "oracle; impossible to know without TEST)",
-                "recommended": "A_NA_FAIL_CLOSED (implemented: EER N/A with reason, evaluation FAIL_CLOSED, report "
-                               "blocked until ruled)",
-                "alternatives": ["B_ADD_CANDIDATE_ABOVE_ONE (an all-live operating point; changes the frozen candidate "
-                                 "set)"]},
-            "R4_frame_level_threshold_free": {
-                "question": "spec 16 asks for frame-level and video-level tables; D9 pins frame rates at the video "
-                            "threshold; frame AUC/EER are not pinned (the M8 smoke T08 showed them)",
-                "recommended": "A_INCLUDE_AS_NON_PRIMARY_DIAGNOSTIC (needs a small source change and requalification "
-                               "before activation); currently not computed"},
-            "R5_t09_binary_vs_native": {
-                "question": "spec T09 compares binary vs native DSDG; E06a is superseded; E06c is the A1 binary "
-                            "identity-free DSDG",
-                "recommended": "decide whether an E06b - E06c per-seed delta is a non-primary diagnostic; not "
-                               "implemented"},
-            "R6_pairwise_statistics": {
-                "question": "spec 18 paired bootstrap / Holm are defined for GPAT-B0 vs baselines",
-                "recommended": "not applicable in this previous-work-only stage; no significance claims"},
-            "R7_quality_matched_view": {"question": "no QUALITY-MATCHED detectors exist",
-                                        "recommended": "confirm RAW-MATCHED only for this stage (O6)"},
-            "R8_backup_destination": {"question": "the 24 checkpoints and future TEST outputs have a single copy",
-                                      "recommended": "designate a physically independent destination; procedure "
-                                                     "tools/m11_checkpoint_backup.sh"},
-            "R9_activation": {"question": "activate this authority", "recommended": "after R1-R8"}},
+        "owner_rulings": {"R1": "A_SAME_AS_VAL", "R2": "approved bootstrap protocol (bindings.bootstrap_protocol)",
+                          "R3": "A_NA_FAIL_CLOSED", "R4": "A_INCLUDE_AS_NON_PRIMARY_DIAGNOSTIC",
+                          "R5": "DESCRIPTIVE_CROSS_TRACK_DIAGNOSTIC_ONLY", "R6": "NOT_APPLICABLE_PREVIOUS_WORK_ONLY",
+                          "R7": "RAW_MATCHED_ONLY_CURRENT_STAGE", "R8": r8["status"], "R9": "PENDING_OWNER_ACTIVATION"},
+        "activation_prerequisites": ["owner R9 decision", "exec clone at the activation commit, clean",
+                                     "checkpoint hashes re-verified immediately before the first evaluation",
+                                     "GPU free-memory floor and no concurrent detector process at launch"],
     }
 
 
@@ -189,6 +178,7 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--bootstrap", action="store_true")
     a = ap.parse_args(argv)
+    BOOTSTRAP[0] = a.bootstrap
     rec = build()
     text = render(rec)
     p = ROOT / DRAFT
@@ -196,7 +186,7 @@ def main(argv=None) -> int:
         ok = p.is_file() and p.read_text() == text
         print(json.dumps({"check": "IDENTICAL" if ok else "DIFFERS"}))
         return 0 if ok else 1
-    if rec["bindings"]["qualification_record"]["status"] != "M11_TEST_EVALUATOR_QUALIFIED" and not a.bootstrap:
+    if rec["bindings"]["qualification_record"]["status"] != "M11_PRETEST_EVALUATOR_QUALIFIED" and not a.bootstrap:
         print("refused: the evaluator is not qualified (use --bootstrap only to create the initial DRAFT that the "
               "qualification tests read)", file=sys.stderr)
         return 2

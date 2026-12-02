@@ -1,0 +1,108 @@
+{
+ "regression": {
+  "baseline": "outputs/audit/M10_SCIENTIFIC_LAUNCH_QUALIFICATION/fullsuite_7b1c9e4_failing_ids.txt (74; M10 Q16)",
+  "command": ".venv/bin/python -m unittest discover -s tests (laptop; /media/cong/Data not mounted, as for the M10 baseline)",
+  "errors": 55,
+  "failing_ids": 74,
+  "failures": 19,
+  "fixed_vs_baseline": [],
+  "log_sha256": "4236442e72d34d5c021e5dc027f698acdbf4dc9e2035a39995699a683f4db009",
+  "m11_tests_failing": [],
+  "new_failures": [],
+  "ran": 2777,
+  "skipped": 252,
+  "tree": "136254d + uncommitted M11 pre-TEST changes"
+ },
+ "suites": {
+  "bootstrap": {
+   "command": ".venv/bin/python -m unittest -v tests.test_m11_bootstrap",
+   "log": "outputs/audit/M11_PRETEST/test_logs/bootstrap.log",
+   "log_sha256": "0231bf4672a8eccff31efde26532265bde9e3885156d37033916593ab85e980a",
+   "ran": 11,
+   "rc": 0,
+   "seconds": 1.0,
+   "skipped": 0
+  },
+  "closure_verifier": {
+   "command": ".venv/bin/python -m unittest -v tests.test_m11_closure_verifier",
+   "log": "outputs/audit/M11_PRETEST/test_logs/closure_verifier.log",
+   "log_sha256": "4f468351a35c3ec198d88090813320969981d8b00a9c6756f6bc3fcbf2a44f00",
+   "ran": 7,
+   "rc": 0,
+   "seconds": 4.6,
+   "skipped": 0
+  },
+  "host_gpat_m8_downstream_bootstrap": {
+   "command": "ssh student20261@100.121.84.44 cd ~/workdir/m11_qual/tree2 && env -i HOME=$HOME PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= ~/workdir/envs/gpat-m8-downstream/bin/python -B -m unittest -v tests.test_m11_bootstrap",
+   "log": "outputs/audit/M11_PRETEST/test_logs/host_gpat_m8_downstream_bootstrap.log",
+   "log_sha256": "398e291b69fee83b65164d7b0e305b19e69ec0be74d8f91cd4ff85204cf79319",
+   "ran": 11,
+   "rc": 0,
+   "seconds": 4.6,
+   "skipped": 0
+  },
+  "host_gpat_m8_downstream_closure_verifier": {
+   "command": "ssh student20261@100.121.84.44 cd ~/workdir/m11_qual/tree2 && env -i HOME=$HOME PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= ~/workdir/envs/gpat-m8-downstream/bin/python -B -m unittest -v tests.test_m11_closure_verifier",
+   "log": "outputs/audit/M11_PRETEST/test_logs/host_gpat_m8_downstream_closure_verifier.log",
+   "log_sha256": "0da47cae7ba71c39cd3574324175ac09e4b947c053c7afe52a2c686a9432b34d",
+   "ran": 7,
+   "rc": 0,
+   "seconds": 7.8,
+   "skipped": 0
+  },
+  "host_gpat_m8_downstream_inference_cpu": {
+   "command": "ssh student20261@100.121.84.44 cd ~/workdir/m11_qual/tree2 && env -i HOME=$HOME PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= ~/workdir/envs/gpat-m8-downstream/bin/python -B -m unittest -v tests.test_m11_inference_cpu",
+   "log": "outputs/audit/M11_PRETEST/test_logs/host_gpat_m8_downstream_inference_cpu.log",
+   "log_sha256": "812ae14d4eb382b9a6e5de139d6b97a8b3a0b5868255be88d613d8bea62c828c",
+   "ran": 3,
+   "rc": 0,
+   "seconds": 8.1,
+   "skipped": 0
+  },
+  "host_gpat_m8_downstream_metric_qualification": {
+   "command": "ssh student20261@100.121.84.44 cd ~/workdir/m11_qual/tree2 && env -i HOME=$HOME PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= ~/workdir/envs/gpat-m8-downstream/bin/python -B -m unittest -v tests.test_m11_metric_qualification",
+   "log": "outputs/audit/M11_PRETEST/test_logs/host_gpat_m8_downstream_metric_qualification.log",
+   "log_sha256": "9e98bbc839715708887dcbc25d46ba1049d94aa50d454b2edae0b155c5fc6e96",
+   "ran": 41,
+   "rc": 0,
+   "seconds": 5.2,
+   "skipped": 0
+  },
+  "host_gpat_m8_downstream_test_firewall": {
+   "command": "ssh student20261@100.121.84.44 cd ~/workdir/m11_qual/tree2 && env -i HOME=$HOME PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= ~/workdir/envs/gpat-m8-downstream/bin/python -B -m unittest -v tests.test_m11_test_firewall",
+   "log": "outputs/audit/M11_PRETEST/test_logs/host_gpat_m8_downstream_test_firewall.log",
+   "log_sha256": "06c5d95241898e027b66a004ba8f3bb53c82867d8597feafd4c5b491775c13cc",
+   "ran": 17,
+   "rc": 0,
+   "seconds": 3.1,
+   "skipped": 0
+  },
+  "inference_cpu": {
+   "command": "~/.venvs/gpat-m7-cpu/bin/python -m unittest -v tests.test_m11_inference_cpu",
+   "log": "outputs/audit/M11_PRETEST/test_logs/inference_cpu.log",
+   "log_sha256": "66355d37dbd082058c8d94867d296ebf28b1a6487a23734663d399096784cbac",
+   "ran": 3,
+   "rc": 0,
+   "seconds": 4.4,
+   "skipped": 0
+  },
+  "metric_qualification": {
+   "command": ".venv/bin/python -m unittest -v tests.test_m11_metric_qualification",
+   "log": "outputs/audit/M11_PRETEST/test_logs/metric_qualification.log",
+   "log_sha256": "082b54c3ceeec2a63f8dd6a0b971abb69a4d5134353398ad1bc713eb09560a17",
+   "ran": 41,
+   "rc": 0,
+   "seconds": 3.1,
+   "skipped": 0
+  },
+  "test_firewall": {
+   "command": ".venv/bin/python -m unittest -v tests.test_m11_test_firewall",
+   "log": "outputs/audit/M11_PRETEST/test_logs/test_firewall.log",
+   "log_sha256": "41bd764a21db0e8d37c6b0728bfe02db0679189c122653570fce5c3ef50dafc1",
+   "ran": 17,
+   "rc": 0,
+   "seconds": 0.5,
+   "skipped": 0
+  }
+ }
+}

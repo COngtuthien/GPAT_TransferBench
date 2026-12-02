@@ -32,7 +32,7 @@ SENSITIVE = ("split_v1.parquet", "m2_sample_accounting.parquet", "faces_256", "s
 def make_repo_copy(tmp: Path) -> Path:
     """Config-only copy: the inventory, the DRAFT and every evaluator source file (no data, no manifests)."""
     repo = tmp / "repo"
-    for rel in [RUN.INPUTS, RUN.AUTHORITY_DRAFT, *RUN.EVALUATOR_CODE_FILES, "gpatbench/__init__.py",
+    for rel in [RUN.INPUTS, RUN.AUTHORITY_DRAFT, RUN.OWNER_RULINGS, *RUN.EVALUATOR_CODE_FILES, "gpatbench/__init__.py",
                 "gpatbench/downstream/__init__.py"]:
         src = ROOT / rel
         if src.is_file():
@@ -45,6 +45,7 @@ def active_record(repo: Path, **over) -> dict:
     rec = {"record": "M11_PREVIOUS_WORK_TEST_EVALUATION_AUTHORITY", "status": "OWNER_APPROVED_ACTIVE",
            "approved": True, "authorizes": {"test_evaluation": True}, "output_root": RUN.TEST_OUTPUT_ROOT,
            "bindings": {"evaluation_inputs": {"path": RUN.INPUTS, "sha256": RUN.sha_file(repo / RUN.INPUTS)},
+                        "owner_rulings": {"path": RUN.OWNER_RULINGS, "sha256": RUN.sha_file(repo / RUN.OWNER_RULINGS)},
                         "evaluator_source": {"code_sha256": RUN.code_sha256(repo)}}}
     rec.update(over)
     return rec
@@ -57,10 +58,18 @@ class RealRepositoryIsSealed(unittest.TestCase):
             RUN.load_active_authority(ROOT)
 
     def test_draft_is_inactive(self):
-        d = json.loads((ROOT / RUN.AUTHORITY_DRAFT).read_text())
-        self.assertNotEqual(d["status"], "OWNER_APPROVED_ACTIVE")
-        self.assertIs(d["approved"], False)
-        self.assertIs(d["authorizes"]["test_evaluation"], False)
+        for p in (RUN.AUTHORITY_DRAFT, RUN.AUTHORITY_FINAL_DRAFT):
+            d = json.loads((ROOT / p).read_text())
+            self.assertNotEqual(d["status"], "OWNER_APPROVED_ACTIVE", p)
+            self.assertIs(d["approved"], False, p)
+            self.assertTrue(all(v is False for v in d["authorizes"].values()), p)
+
+    def test_rulings_record_does_not_activate_test(self):
+        d = json.loads((ROOT / RUN.OWNER_RULINGS).read_text())
+        self.assertEqual(d["rulings"]["R9_activation"], "NOT_ACTIVE")
+        self.assertIs(d["authorizes"]["test_access"], False)
+        self.assertIs(d["authorizes"]["test_inference"], False)
+        self.assertIs(d["authorizes"]["activate_r9"], False)
 
     def test_test_reader_needs_authority_object(self):
         for fake in (None, {}, {"status": "OWNER_APPROVED_ACTIVE"}, object()):
@@ -140,7 +149,11 @@ class ForgedAuthorities(unittest.TestCase):
         (self.repo / RUN.SPLIT_MANIFEST).write_bytes(b"not the frozen manifest")
         with self.assertRaises(RUN.EvaluatorIntegrityError):
             RUN.read_test_population(self.repo, auth)
-        bad = [dict(active_record(self.repo), approved=False),
+        no_rulings = active_record(self.repo)
+        del no_rulings["bindings"]["owner_rulings"]
+        wrong_rulings = active_record(self.repo)
+        wrong_rulings["bindings"]["owner_rulings"]["sha256"] = "0" * 64
+        bad = [no_rulings, wrong_rulings, dict(active_record(self.repo), approved=False),
                dict(active_record(self.repo), status="DRAFT_NOT_ACTIVE"),
                dict(active_record(self.repo), status="OWNER_APPROVED"),
                dict(active_record(self.repo), authorizes={"test_evaluation": False}),
@@ -160,6 +173,15 @@ class ForgedAuthorities(unittest.TestCase):
         RUN.load_active_authority(self.repo)
         f = self.repo / "gpatbench/downstream/m11_evaluation.py"
         f.write_text(f.read_text() + "\n# edited after authorization\n")
+        with self.assertRaises(RUN.TestAuthorityError):
+            RUN.load_active_authority(self.repo)
+
+    def test_rulings_change_after_authorization_refused(self):
+        self.write(active_record(self.repo))
+        rp = self.repo / RUN.OWNER_RULINGS
+        d = json.loads(rp.read_text())
+        d["rulings"]["R3_eer_without_sign_change"] = "B_ADD_CANDIDATE_ABOVE_ONE"
+        rp.write_text(json.dumps(d))
         with self.assertRaises(RUN.TestAuthorityError):
             RUN.load_active_authority(self.repo)
 
@@ -187,7 +209,7 @@ class SyntheticSplitReader(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         rows = [{"sample_id": f"s{i}", "dataset": "casia_fasd", "subject_id_global": "x", "video_id": f"v{i}",
                  "frame_index": 0, "label_binary": i % 2, "attack_raw": None, "attack_macro": "live" if i % 2 == 0
-                 else "print", "split": sp} for i, sp in enumerate(["TRAIN", "VAL", "TEST", "TEST", "VAL"])]
+                 else "print", "content_group_id": None, "split": sp} for i, sp in enumerate(["TRAIN", "VAL", "TEST", "TEST", "VAL"])]
         p = tmp / "synthetic_split.parquet"
         pq.write_table(pa.Table.from_pylist(rows), p)
         h = hashlib.sha256(p.read_bytes()).hexdigest()
