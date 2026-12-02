@@ -1,0 +1,212 @@
+method,section,parameter,value,source
+E01,training,training,NOT_APPLICABLE_NON_LEARNED_METHOD,configs/methods/e01_fas_aug.yaml
+E01,optimizer,optimizer,NOT_APPLICABLE,configs/methods/e01_fas_aug.yaml
+E01,generation,input_resolution,256,configs/methods/e01_fas_aug.yaml
+E01,generation,output,one spoof-labeled canonical 256x256 image per intended pair,configs/methods/e01_fas_aug.yaml
+E01,generation,n_syn_intended,8838,configs/methods/e01_fas_aug.yaml
+E01,generation,operator_set,"[""Color_Diversity"", ""Color_Distortion"", ""Reflection"", ""BN_Halftone"", ""Moire_Pattern"", ""SFC_Halftone"", ""Hand_Trembling"", ""Low_Resolution""]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_count,8,configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.Color_Diversity,"[0.1, 10]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.Color_Distortion,"[0.1, 10]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.Reflection,"[0.01, 0.2]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.BN_Halftone,"[0.01, 0.4]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.Moire_Pattern,"[0.01, 0.3]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.SFC_Halftone,"[0.01, 0.2]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.Hand_Trembling,"[1, 16]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_ranges.Low_Resolution,"[0.01, 0.9]",configs/methods/e01_fas_aug.yaml
+E01,generation,operator_selection,DETERMINISTIC_ROUND_ROBIN_BY_PAIR_ID,configs/methods/e01_fas_aug.yaml
+E01,generation,num_mag,10,configs/methods/e01_fas_aug.yaml
+E01,generation,magnitude_levels,"level = k/(NUM_MAG-1), k in {0..9}",configs/methods/e01_fas_aug.yaml
+E01,generation,magnitude_map,mag = level*(high-low) + low,configs/methods/e01_fas_aug.yaml
+E01,generation,level_zero_retained,True,configs/methods/e01_fas_aug.yaml
+E01,generation,level_zero_disclosure,"level = 0 yields a byte-identical copy of the live target, spoof-labeled. It is the official parameter grid and is RETAINED; the ~10% no-op rate must be disclosed and measured with the row.",configs/methods/e01_fas_aug.yaml
+E01,generation,changeLabel_disclosure,"3 of the 8 operators carry changeLabel=False upstream, but changeLabel never reaches augment_fn, so the produced pixels are identical. SPEC 8.1 fixes the bank label; the divergence from the authors' label policy is disclosed with the E01 row.",configs/methods/e01_fas_aug.yaml
+E01,generation,rng_channel,python_stdlib_random_seeded_per_pair,configs/methods/e01_fas_aug.yaml
+E01,checkpoint,rule,NOT_APPLICABLE_NO_TRAINED_GENERATOR,configs/methods/e01_fas_aug.yaml
+E01,checkpoint,selection_uses_val,False,configs/methods/e01_fas_aug.yaml
+E01,checkpoint,selection_uses_test,False,configs/methods/e01_fas_aug.yaml
+E02,training,training,NOT_APPLICABLE_NON_LEARNED_METHOD,configs/methods/e02_freqsub.yaml
+E02,optimizer,optimizer,NOT_APPLICABLE,configs/methods/e02_freqsub.yaml
+E02,generation,input_resolution,256,configs/methods/e02_freqsub.yaml
+E02,generation,n_syn_intended,8838,configs/methods/e02_freqsub.yaml
+E02,generation,block_grid,"[16, 16]",configs/methods/e02_freqsub.yaml
+E02,generation,eligible_band,0.20 <= normalised radius <= 0.50,configs/methods/e02_freqsub.yaml
+E02,generation,n_eligible_frozen_geometry,159,configs/methods/e02_freqsub.yaml
+E02,generation,fraction,0.25,configs/methods/e02_freqsub.yaml
+E02,checkpoint,rule,NOT_APPLICABLE_NO_TRAINED_GENERATOR,configs/methods/e02_freqsub.yaml
+E02,checkpoint,selection_uses_val,False,configs/methods/e02_freqsub.yaml
+E02,checkpoint,selection_uses_test,False,configs/methods/e02_freqsub.yaml
+E03,training,input_resolution,256,configs/methods/e03_stdn.yaml
+E03,training,map_size,32,configs/methods/e03_stdn.yaml
+E03,training,batch_size,2,configs/methods/e03_stdn.yaml
+E03,training,batch_size_note,model/config.py:39 is the effective default; root config.py (BATCH_SIZE=5) is vestigial/unimported,configs/methods/e03_stdn.yaml
+E03,training,g_d_ratio,2,configs/methods/e03_stdn.yaml
+E03,training,max_epoch,50,configs/methods/e03_stdn.yaml
+E03,training,steps_per_epoch,2000,configs/methods/e03_stdn.yaml
+E03,training,val_steps,500,configs/methods/e03_stdn.yaml
+E03,training,horizontal_flip,enabled,configs/methods/e03_stdn.yaml
+E03,training,flip_permutation,canonical_iBUG_68_lm_reverse_list,configs/methods/e03_stdn.yaml
+E03,optimizer,name,tf.train.AdamOptimizer,configs/methods/e03_stdn.yaml
+E03,optimizer,learning_rate,6e-05,configs/methods/e03_stdn.yaml
+E03,optimizer,lr_decay.type,exponential,configs/methods/e03_stdn.yaml
+E03,optimizer,lr_decay.rate,0.9,configs/methods/e03_stdn.yaml
+E03,optimizer,lr_decay.every_steps,20000,configs/methods/e03_stdn.yaml
+E03,optimizer,lr_decay.staircase,True,configs/methods/e03_stdn.yaml
+E03,optimizer,beta1,0.9,configs/methods/e03_stdn.yaml
+E03,optimizer,beta2,0.999,configs/methods/e03_stdn.yaml
+E03,optimizer,epsilon,1e-08,configs/methods/e03_stdn.yaml
+E03,optimizer,weight_ema_decay,0.9999,configs/methods/e03_stdn.yaml
+E03,optimizer,loss_ema_decay,0.9,configs/methods/e03_stdn.yaml
+E03,losses,g_loss,50*esr + gan + (10*reg_live + 1e-4*reg_spoof),configs/methods/e03_stdn.yaml
+E03,losses,d_loss,sum/4,configs/methods/e03_stdn.yaml
+E03,losses,a_loss,5*esr_a + {0.0 or 0.1}*pixel,configs/methods/e03_stdn.yaml
+E03,losses,hard_sample_scaling,"U(0.1, 0.8) per component",configs/methods/e03_stdn.yaml
+E03,losses,multiscale_discriminators,"[256, 160, 40]",configs/methods/e03_stdn.yaml
+E03,checkpoint,cadence,every_epoch_ckpt_1_to_ckpt_50,configs/methods/e03_stdn.yaml
+E03,checkpoint,rule,OFFICIAL_LATEST_FINAL_CKPT_50,configs/methods/e03_stdn.yaml
+E03,checkpoint,rule_source,SOURCE_RESOLVED,configs/methods/e03_stdn.yaml
+E03,checkpoint,baseline_final_state_v1_overrides_this,False,configs/methods/e03_stdn.yaml
+E03,checkpoint,overridden_note,A2-06 clause 1 preserves an already-resolved official checkpoint rule.,configs/methods/e03_stdn.yaml
+E03,checkpoint,selection_scope,WITHIN_SEED,configs/methods/e03_stdn.yaml
+E03,checkpoint,selection_uses_val,False,configs/methods/e03_stdn.yaml
+E03,checkpoint,selection_uses_test,False,configs/methods/e03_stdn.yaml
+E04,training,input_resolution,256,configs/methods/e04_physics_std.yaml
+E04,training,total_iterations,150000,configs/methods/e04_physics_std.yaml
+E04,training,batch_size,8,configs/methods/e04_physics_std.yaml
+E04,training,weight_init,"normal [0, 0.02]",configs/methods/e04_physics_std.yaml
+E04,optimizer,learning_rate,5e-05,configs/methods/e04_physics_std.yaml
+E04,optimizer,lr_schedule.type,step_divide,configs/methods/e04_physics_std.yaml
+E04,optimizer,lr_schedule.factor,10,configs/methods/e04_physics_std.yaml
+E04,optimizer,lr_schedule.every_iterations,45000,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_1_L_depth,100,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_2,5,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_3,1,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_4,0.0001,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_5,10,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_6,1,configs/methods/e04_physics_std.yaml
+E04,losses,beta_inpainting_threshold,0.1,configs/methods/e04_physics_std.yaml
+E04,losses,trace_regularisation_lambda,1,configs/methods/e04_physics_std.yaml
+E04,losses,composition_eq23,L = a1*L_depth + a2*L_G + a3*L_P + a4*L_R,configs/methods/e04_physics_std.yaml
+E04,losses,composition_eq24,L = a5*L_S + a6*L_H,configs/methods/e04_physics_std.yaml
+E04,losses,L_depth_removed,False,configs/methods/e04_physics_std.yaml
+E04,losses,coefficients_retuned_in_m6b,False,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_0.value,NOT_APPLICABLE,configs/methods/e04_physics_std.yaml
+E04,losses,alpha_0.reason,Eq.10 test-time scoring only; owner-confirmed non-blocking,configs/methods/e04_physics_std.yaml
+E04,checkpoint,cadence,implementation_defined_periodic_plus_terminal,configs/methods/e04_physics_std.yaml
+E04,checkpoint,rule,BASELINE_FINAL_STATE_V1,configs/methods/e04_physics_std.yaml
+E04,checkpoint,terminal_state,iteration_150000,configs/methods/e04_physics_std.yaml
+E04,checkpoint,rule_source,AMENDMENT_A2_A2_06,configs/methods/e04_physics_std.yaml
+E04,checkpoint,disclosure,"'end of budget' is a BENCHMARK CONVENTION, not a paper fact",configs/methods/e04_physics_std.yaml
+E04,checkpoint,selection_scope,WITHIN_SEED,configs/methods/e04_physics_std.yaml
+E04,checkpoint,selection_uses_val,False,configs/methods/e04_physics_std.yaml
+E04,checkpoint,selection_uses_test,False,configs/methods/e04_physics_std.yaml
+E05,training,input_resolution,256,configs/methods/e05_pcgan.yaml
+E05,training,input_resolution_note,"[34] officially runs at 256/512/1024; 256 is the benchmark canonical size (E05-1, M6A2)",configs/methods/e05_pcgan.yaml
+E05,training,total_iterations,4000,configs/methods/e05_pcgan.yaml
+E05,training,batch_size,1,configs/methods/e05_pcgan.yaml
+E05,optimizer,name,Adam,configs/methods/e05_pcgan.yaml
+E05,optimizer,learning_rate,1e-06,configs/methods/e05_pcgan.yaml
+E05,optimizer,betas,"[0.9, 0.999]",configs/methods/e05_pcgan.yaml
+E05,losses,total,L_rec + L_recblur + L_advrec + L_advmix + L_pat,configs/methods/e05_pcgan.yaml
+E05,losses,weighting,ALL_UNIT_WEIGHTED,configs/methods/e05_pcgan.yaml
+E05,losses,alpha,0.2,configs/methods/e05_pcgan.yaml
+E05,losses,beta,1e-06,configs/methods/e05_pcgan.yaml
+E05,losses,coefficients_retuned_in_m6b,False,configs/methods/e05_pcgan.yaml
+E05,checkpoint,cadence,implementation_defined_periodic_plus_terminal,configs/methods/e05_pcgan.yaml
+E05,checkpoint,rule,BASELINE_FINAL_STATE_V1,configs/methods/e05_pcgan.yaml
+E05,checkpoint,terminal_state,iteration_4000,configs/methods/e05_pcgan.yaml
+E05,checkpoint,rule_source,AMENDMENT_A2_A2_06,configs/methods/e05_pcgan.yaml
+E05,checkpoint,disclosure,"'end of budget' is a BENCHMARK CONVENTION, not a paper fact",configs/methods/e05_pcgan.yaml
+E05,checkpoint,selection_scope,WITHIN_SEED,configs/methods/e05_pcgan.yaml
+E05,checkpoint,selection_uses_val,False,configs/methods/e05_pcgan.yaml
+E05,checkpoint,selection_uses_test,False,configs/methods/e05_pcgan.yaml
+E06c,training,input_resolution,256,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,effective_batch_size,240,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,effective_batch_is_native_hyperparameter,True,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,physical_batch_reduction_allowed,True,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,physical_batch_reduction_requires,gradient accumulation preserving effective batch 240 + logged deviation,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,all_epochs,200,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,pre_epoch,0,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,hdim,128,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,attack_type,1,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,attack_type_official,4,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,attack_type_note,collapsed to 1 under A1 binary supervision; loss_cls is then degenerate (disclosed),configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,test_epoch,10,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,workers,8,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,training,workers_policy,IMPLEMENTATION_ADAPTABLE_NO_SCIENTIFIC_IMPACT,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,optimizer,name,Adam,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,optimizer,learning_rate,0.0002,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,optimizer,learning_rate_source,argparse fall-through; train_generator.sh does not pass --lr,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,optimizer,scope,netE_nir + netE_vis + netG,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,optimizer,netCls_in_optimizer,False,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,optimizer,netCls_note,official behaviour retained: the classifier head stays at initialisation while loss_cls still backpropagates into the encoder,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,lambda_mmd,50,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,lambda_ip,1000,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,lambda_type,10,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,lambda_ort,1,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,lambda_pair,0.0,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,lambda_pair_official_default,5,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,lambda_pair_removal_reason,"A1/DEV-020: loss_pair forces the two reconstructions' identity features to match, invalid across different people",configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,assembly,unweighted sum: rec + kl + mmd + ip + pair + cls + ort,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,warmup,epochs < 2 scale every term except loss_rec by 0.01,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,losses,coefficients_retuned_in_m6b,False,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,cadence,save_epoch_10,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,rule,OFFICIAL_GENERATOR_EPOCH_200,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,rule_source,SOURCE_RESOLVED,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,official_default_file,netG_model_epoch_200_iter_0.pth,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,baseline_final_state_v1_overrides_this,False,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,overridden_note,A2-06 clause 1 preserves an already-resolved official checkpoint rule.,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,selection_scope,WITHIN_SEED,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,selection_uses_val,False,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,selection_uses_test,False,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06c,checkpoint,periodic_test_block_note,the official periodic 'test' block only writes sample images; it is NOT validation,configs/methods/e06c_dsdg_bin_idfree.yaml
+E06b,training,input_resolution,256,configs/methods/e06b_dsdg_native.yaml
+E06b,training,effective_batch_size,240,configs/methods/e06b_dsdg_native.yaml
+E06b,training,effective_batch_is_native_hyperparameter,True,configs/methods/e06b_dsdg_native.yaml
+E06b,training,physical_batch_reduction_allowed,True,configs/methods/e06b_dsdg_native.yaml
+E06b,training,physical_batch_reduction_requires,global-statistic-preserving microbatch execution qualified in M6F-C,configs/methods/e06b_dsdg_native.yaml
+E06b,training,all_epochs,200,configs/methods/e06b_dsdg_native.yaml
+E06b,training,pre_epoch,0,configs/methods/e06b_dsdg_native.yaml
+E06b,training,hdim,128,configs/methods/e06b_dsdg_native.yaml
+E06b,training,attack_type,2,configs/methods/e06b_dsdg_native.yaml
+E06b,training,attack_type_official,4,configs/methods/e06b_dsdg_native.yaml
+E06b,training,attack_type_note,K = 2 is the data-derived attack_macro cardinality of the CASIA+MSU TRAIN spoof population; OULU's 4 is not a benchmark class space,configs/methods/e06b_dsdg_native.yaml
+E06b,training,test_epoch,10,configs/methods/e06b_dsdg_native.yaml
+E06b,training,workers,8,configs/methods/e06b_dsdg_native.yaml
+E06b,training,workers_policy,FROZEN_AFFECTS_LIVE_PARTNER_DRAWS,configs/methods/e06b_dsdg_native.yaml
+E06b,training,shuffle,True,configs/methods/e06b_dsdg_native.yaml
+E06b,training,drop_last,False,configs/methods/e06b_dsdg_native.yaml
+E06b,training,scheduler,NOT RECORDED,configs/methods/e06b_dsdg_native.yaml
+E06b,optimizer,name,Adam,configs/methods/e06b_dsdg_native.yaml
+E06b,optimizer,learning_rate,0.0002,configs/methods/e06b_dsdg_native.yaml
+E06b,optimizer,learning_rate_source,argparse fall-through (train_generator.py:22); train_generator.sh does not pass --lr,configs/methods/e06b_dsdg_native.yaml
+E06b,optimizer,scope,netE_nir + netE_vis + netG,configs/methods/e06b_dsdg_native.yaml
+E06b,optimizer,netCls_in_optimizer,False,configs/methods/e06b_dsdg_native.yaml
+E06b,optimizer,netCls_note,official behaviour: the classifier head stays at initialisation while loss_cls backpropagates into the encoder,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,lambda_mmd,50,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,lambda_ip,1000,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,lambda_type,10,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,lambda_ort,1,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,lambda_pair,5,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,lambda_pair_source,train_generator.sh:17 (passed via --lambda_pair at :29); argparse default 0.5 is not executed,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,retained,"[""loss_rec"", ""loss_kl"", ""loss_mmd"", ""loss_ip"", ""loss_pair"", ""loss_cls"", ""loss_ort""]",configs/methods/e06b_dsdg_native.yaml
+E06b,losses,removed,[],configs/methods/e06b_dsdg_native.yaml
+E06b,losses,loss_cls_active,True,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,loss_pair_active,True,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,assembly,unweighted sum: rec + kl + mmd + ip + pair + cls + ort,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,warmup,epochs < 2 scale every term except loss_rec by 0.01,configs/methods/e06b_dsdg_native.yaml
+E06b,losses,coefficients_retuned,False,configs/methods/e06b_dsdg_native.yaml
+E06b,generation,n_syn_intended,DEFERRED_TO_M8,configs/methods/e06b_dsdg_native.yaml
+E06b,generation,n_syn_status,GENUINELY_AMBIGUOUS_DEFERRED_TO_M8_TRACK_B_GENERATION_DECISION,configs/methods/e06b_dsdg_native.yaml
+E06b,generation,n_syn_candidates_not_chosen,"[""pooled 8838 (spec 7)"", ""native coverage 3720""]",configs/methods/e06b_dsdg_native.yaml
+E06b,generation,blocks_m6,False,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,cadence,save_epoch_10,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,cadence_note,official: epoch 1 and every 10 epochs (train_generator.py:214),configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,rule,OFFICIAL_GENERATOR_EPOCH_200,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,rule_source,SOURCE_RESOLVED,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,official_default_file,netG_model_epoch_200_iter_0.pth,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,baseline_final_state_v1_overrides_this,False,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,selection_scope,WITHIN_SEED,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,selection_uses_val,False,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,selection_uses_test,False,configs/methods/e06b_dsdg_native.yaml
+E06b,checkpoint,periodic_test_block_note,the official periodic 'test' block only writes sample images; it is NOT validation,configs/methods/e06b_dsdg_native.yaml

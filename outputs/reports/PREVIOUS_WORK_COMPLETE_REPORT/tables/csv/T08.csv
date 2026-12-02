@@ -1,0 +1,37 @@
+parameter,value,source
+model.name,torchvision_resnet18_imagenet1k_v1,configs/frozen/downstream_resnet18.yaml
+model.input_size,224,configs/frozen/downstream_resnet18.yaml
+model.output_logits,1,configs/frozen/downstream_resnet18.yaml
+training.epochs,40,configs/frozen/downstream_resnet18.yaml
+training.seeds,"[42, 1337, 2026]",configs/frozen/downstream_resnet18.yaml
+training.batch_size,64,configs/frozen/downstream_resnet18.yaml
+training.mixed_batch.real_live,32,configs/frozen/downstream_resnet18.yaml
+training.mixed_batch.real_spoof,16,configs/frozen/downstream_resnet18.yaml
+training.mixed_batch.synthetic_spoof,16,configs/frozen/downstream_resnet18.yaml
+training.real_only_batch.real_live,32,configs/frozen/downstream_resnet18.yaml
+training.real_only_batch.real_spoof,32,configs/frozen/downstream_resnet18.yaml
+training.optimizer,AdamW,configs/frozen/downstream_resnet18.yaml
+training.lr_backbone,0.0001,configs/frozen/downstream_resnet18.yaml
+training.lr_head,0.0005,configs/frozen/downstream_resnet18.yaml
+training.weight_decay,0.0001,configs/frozen/downstream_resnet18.yaml
+training.warmup_epochs,3,configs/frozen/downstream_resnet18.yaml
+training.scheduler,cosine,configs/frozen/downstream_resnet18.yaml
+training.min_lr,1e-06,configs/frozen/downstream_resnet18.yaml
+training.amp,True,configs/frozen/downstream_resnet18.yaml
+training.grad_clip_norm,1.0,configs/frozen/downstream_resnet18.yaml
+augmentation.random_resized_crop.size,224,configs/frozen/downstream_resnet18.yaml
+augmentation.random_resized_crop.scale,"[0.92, 1.0]",configs/frozen/downstream_resnet18.yaml
+augmentation.random_resized_crop.ratio,"[0.95, 1.05]",configs/frozen/downstream_resnet18.yaml
+augmentation.horizontal_flip_p,0.5,configs/frozen/downstream_resnet18.yaml
+augmentation.color_jitter.p,0.5,configs/frozen/downstream_resnet18.yaml
+augmentation.color_jitter.brightness,0.05,configs/frozen/downstream_resnet18.yaml
+augmentation.color_jitter.contrast,0.05,configs/frozen/downstream_resnet18.yaml
+augmentation.color_jitter.saturation,0.05,configs/frozen/downstream_resnet18.yaml
+augmentation.color_jitter.hue,0.01,configs/frozen/downstream_resnet18.yaml
+augmentation.blur,False,configs/frozen/downstream_resnet18.yaml
+augmentation.jpeg,False,configs/frozen/downstream_resnet18.yaml
+selection.checkpoint,min_val_video_acer_then_max_auc,configs/frozen/downstream_resnet18.yaml
+selection.threshold,min_val_video_acer_then_nearest_0.5,configs/frozen/downstream_resnet18.yaml
+scheduled_steps_per_epoch,175,configs/amendments/m10_resnet18_owner_decisions.yaml
+scheduled_steps,7000,configs/amendments/m10_resnet18_owner_decisions.yaml
+precision,Deterministic FP16 AMP,configs/amendments/m10_resnet18_owner_decisions.yaml

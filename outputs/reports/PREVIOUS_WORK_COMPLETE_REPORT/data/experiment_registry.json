@@ -1,0 +1,5279 @@
+[
+  {
+    "method": "E00",
+    "seed": 42,
+    "track": "binary",
+    "bank_seed": "N/A",
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1365.3857329710154,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "ebda05b0710f8fc6",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": null,
+      "batch": {
+        "live": 32,
+        "real_spoof": 32
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-27T13:34:44Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E00",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 150,
+        "synthetic": null
+      },
+      "pool_passes": {
+        "real_spoof": 25,
+        "synthetic": null
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-27T13:11:58Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "binary",
+      "wall_seconds": 1365.3857329710154,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E00_SEED42_AUDIT.json",
+      "audit_record_sha256": "0e00db9ab8fbfc133147f2e743f0c142dec17f6940aa5b92d57b4ee8ea014a70",
+      "checkpoint_file_sha256": "80c4b4d89fa96df017102c6672ef7a54edab2963cbeda8ba9dc4c59ef63fb7ce",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_42/detector/checkpoint_epoch26.pt",
+      "checkpoint_state_sha256": "80808e42d55f0483816c6e52b68d0538394e0867ffd6915fc7c5d9fe445acdea",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-27T13:34:44Z",
+      "execution_commit": "2358a2e123d09c883c18cb8df6a873f49aac1dde",
+      "frozen_val_threshold": 0.39184225198568134,
+      "frozen_val_threshold_hex": "0x1.913f1865e0c2ap-2",
+      "group": "E00",
+      "optimizer_steps_skipped": 0,
+      "run_id": "ebda05b0710f8fc6",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "21dc401c66bc547b66262ed4988e3e3e68a9f90b298fb1c468adbd3acc4f1f3f",
+      "seed": 42,
+      "selected_epoch": 26,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E00_seed42/evidence/detector/predictions_val_epoch26.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_42/detector/predictions_val_epoch26.parquet",
+        "sha256": "d7243833d4787cba76654ae870837389bc35497072c6e737b0721122f5411f1d"
+      },
+      "start_utc": "2026-11-27T13:11:58Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": null,
+      "track_id": "binary",
+      "val_acer": "0",
+      "val_acer_float": 0.0,
+      "val_auc": "1",
+      "val_auc_float": 1.0
+    },
+    "m11": {
+      "checkpoint_file_sha256": "80c4b4d89fa96df017102c6672ef7a54edab2963cbeda8ba9dc4c59ef63fb7ce",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:46:09Z",
+      "evaluation_sha256": "e90111d643621313df8e4c81cb95f72b2f7c241c26f737c8c5d04f8de5bb0a7e",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.913f1865e0c2ap-2",
+      "group": "E00",
+      "inference_seconds": 5.215,
+      "run_id": "ebda05b0710f8fc6",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E00/seed_42/scores.parquet",
+      "scores_sha256": "91a8274d8a7d4c8d504f2077c18bc9efac4e71b91bc731db95107a3cfc2667a0",
+      "seed": 42,
+      "selected_epoch": 26,
+      "start_utc": "2026-12-02T05:45:57Z",
+      "track_id": "binary",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E00",
+    "seed": 1337,
+    "track": "binary",
+    "bank_seed": "N/A",
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1068.7835858119652,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "f0bd3d74af7287ee",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": null,
+      "batch": {
+        "live": 32,
+        "real_spoof": 32
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T19:26:17Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E00",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 150,
+        "synthetic": null
+      },
+      "pool_passes": {
+        "real_spoof": 25,
+        "synthetic": null
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T19:08:29Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "binary",
+      "wall_seconds": 1068.7835858119652,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E00_SEED1337_AUDIT.json",
+      "audit_record_sha256": "603903bfecf4de56373472b4f63b3240ff815d06f6a8b84711c8c233176997c5",
+      "checkpoint_file_sha256": "014b6354d19a4433c9303e308a3ae883c5d6f1851283a2bcc9f4fa966ad5c240",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_1337/detector/checkpoint_epoch18.pt",
+      "checkpoint_state_sha256": "33b957a3155a5561eee768c21fd8387c333ff832f51f36268a0234d4725b6768",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T19:26:17Z",
+      "execution_commit": "bfc7e1c308daaac8c047996b6458c236896b5ff0",
+      "frozen_val_threshold": 0.8290137485410225,
+      "frozen_val_threshold_hex": "0x1.a8747d73d60bep-1",
+      "group": "E00",
+      "optimizer_steps_skipped": 0,
+      "run_id": "f0bd3d74af7287ee",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "1f9fe194bdeabb4985669dd7e91d1e55d9e7a81b5b7cf731b065d9fb71329f0c",
+      "seed": 1337,
+      "selected_epoch": 18,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E00_seed1337/evidence/detector/predictions_val_epoch18.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_1337/detector/predictions_val_epoch18.parquet",
+        "sha256": "62f27ab99e996d5aadc278a99cd8cd72f9431c851460e89f36d48f622325b03f"
+      },
+      "start_utc": "2026-11-29T19:08:29Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": null,
+      "track_id": "binary",
+      "val_acer": "1/478",
+      "val_acer_float": 0.0020920502092050207,
+      "val_auc": "18163/18164",
+      "val_auc_float": 0.9999449460471261
+    },
+    "m11": {
+      "checkpoint_file_sha256": "014b6354d19a4433c9303e308a3ae883c5d6f1851283a2bcc9f4fa966ad5c240",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:47:40Z",
+      "evaluation_sha256": "a831424cb70c1ba76850ce241701c8be9488020c22455ea583794b29408e6c85",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.a8747d73d60bep-1",
+      "group": "E00",
+      "inference_seconds": 5.151,
+      "run_id": "f0bd3d74af7287ee",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E00/seed_1337/scores.parquet",
+      "scores_sha256": "53d4caeb7d731f8bbd9c47b626e2b15e4bb7e142ba6d8994baad2cce8408ad46",
+      "seed": 1337,
+      "selected_epoch": 18,
+      "start_utc": "2026-12-02T05:47:28Z",
+      "track_id": "binary",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E00",
+    "seed": 2026,
+    "track": "binary",
+    "bank_seed": "N/A",
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1043.8612993059214,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "8cadcebd8a361989",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": null,
+      "batch": {
+        "live": 32,
+        "real_spoof": 32
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T22:05:34Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E00",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 150,
+        "synthetic": null
+      },
+      "pool_passes": {
+        "real_spoof": 25,
+        "synthetic": null
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T21:48:10Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "binary",
+      "wall_seconds": 1043.8612993059214,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E00_SEED2026_AUDIT.json",
+      "audit_record_sha256": "b933f0c7717cb83d27cdfdf8b4c24b08b7914ec3bc79eeccc0ea698f71b039fe",
+      "checkpoint_file_sha256": "af72df62e1ece416329c40de27b15f6bbee43d64c23f0b43d2a74c31acf907e1",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_2026/detector/checkpoint_epoch23.pt",
+      "checkpoint_state_sha256": "7073b706c82a2ae274c768a875ff4e1f5af53a194540494877a3bc6f87cd1b26",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T22:05:34Z",
+      "execution_commit": "5ad0ced1ab3428a4a468cefd165b1448e5a07ee7",
+      "frozen_val_threshold": 0.8623007349422727,
+      "frozen_val_threshold_hex": "0x1.b97f7b5fc9a38p-1",
+      "group": "E00",
+      "optimizer_steps_skipped": 0,
+      "run_id": "8cadcebd8a361989",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "f22be2aa626c5c5854dfc9f77722ae97bfce047cd149112498e6d414b25c1756",
+      "seed": 2026,
+      "selected_epoch": 23,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E00_seed2026/evidence/detector/predictions_val_epoch23.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E00/seed_2026/detector/predictions_val_epoch23.parquet",
+        "sha256": "d8cacfe9bf629a5586e920ac93f1087b615437824575029e42162adc86ffeffd"
+      },
+      "start_utc": "2026-11-29T21:48:10Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": null,
+      "track_id": "binary",
+      "val_acer": "0",
+      "val_acer_float": 0.0,
+      "val_auc": "1",
+      "val_auc_float": 1.0
+    },
+    "m11": {
+      "checkpoint_file_sha256": "af72df62e1ece416329c40de27b15f6bbee43d64c23f0b43d2a74c31acf907e1",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:49:18Z",
+      "evaluation_sha256": "d0fa91c212429a3567102d52fbc22da6b4da0c4872be3a844ea59ca5f8a2ed27",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.b97f7b5fc9a38p-1",
+      "group": "E00",
+      "inference_seconds": 5.231,
+      "run_id": "8cadcebd8a361989",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E00/seed_2026/scores.parquet",
+      "scores_sha256": "11f9f593f058d52c70dfd313b777a35ddbe6ab887ec78e315110c9f3e2903e9b",
+      "seed": 2026,
+      "selected_epoch": 23,
+      "start_utc": "2026-12-02T05:49:06Z",
+      "track_id": "binary",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E01",
+    "seed": 42,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 42,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6997,
+    "amp_skips": 3,
+    "seconds": 1089.4474162990227,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "f7ffe7dd3b3aa1f1",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 42,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T15:50:12Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E01",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6997,
+      "optimizer_steps_skipped": 3,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T15:32:03Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1089.4474162990227,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E01_SEED42_AUDIT.json",
+      "audit_record_sha256": "29b198e769dd201a447a7583bc2f92cd6583279c6494f906fbcc2e994bcb8d47",
+      "checkpoint_file_sha256": "d2f31c851e1ac01690cb402089d73f2a99bd26644eb5b30b52d361c0814a1c1a",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_42/detector/checkpoint_epoch14.pt",
+      "checkpoint_state_sha256": "1ee98dabadc15ac4dd39acfc7c89d9427dfc71ddac5087be0d9d636f31be6ce9",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T15:50:12Z",
+      "execution_commit": "034c375c804388cc7f5ed1c6b36f8ad2ff389e94",
+      "frozen_val_threshold": 0.4963385272748421,
+      "frozen_val_threshold_hex": "0x1.fc402ab98f9dfp-2",
+      "group": "E01",
+      "optimizer_steps_skipped": 3,
+      "run_id": "f7ffe7dd3b3aa1f1",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "3926a3a2b2fabdf3e7435d3d7645c123d3d722e1ed0f72834540b47544c2f67f",
+      "seed": 42,
+      "selected_epoch": 14,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E01_seed42/evidence/detector/predictions_val_epoch14.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_42/detector/predictions_val_epoch14.parquet",
+        "sha256": "337a3695f7408252b9fc30809870c1a9b287b96284b74411cf30bfba45c409ad"
+      },
+      "start_utc": "2026-11-29T15:32:03Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "abd93be76b2659563599fb3cbcb5afaa72b56a7465b52db1e9e75bc1d6873e5f",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "315/36328",
+      "val_acer_float": 0.008670997577626073,
+      "val_auc": "36305/36328",
+      "val_auc_float": 0.9993668795419511
+    },
+    "m11": {
+      "checkpoint_file_sha256": "d2f31c851e1ac01690cb402089d73f2a99bd26644eb5b30b52d361c0814a1c1a",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:46:20Z",
+      "evaluation_sha256": "f79784da92ef42d0d0b0cd56ea6f7775ca53709efc9d598225eb41374b81500c",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.fc402ab98f9dfp-2",
+      "group": "E01",
+      "inference_seconds": 5.137,
+      "run_id": "f7ffe7dd3b3aa1f1",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E01/seed_42/scores.parquet",
+      "scores_sha256": "d5f557e724efbc9ec0880f7c392f1b4bc3aaa909cee30fc5fc67cebd19e168a8",
+      "seed": 42,
+      "selected_epoch": 14,
+      "start_utc": "2026-12-02T05:46:09Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E01",
+    "seed": 1337,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 1337,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6998,
+    "amp_skips": 2,
+    "seconds": 1043.3759645018727,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "ff274198213ba09f",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 1337,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T19:46:12Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E01",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6998,
+      "optimizer_steps_skipped": 2,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T19:28:48Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1043.3759645018727,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E01_SEED1337_AUDIT.json",
+      "audit_record_sha256": "109bbb28186bd9ce9f82d7c607feb0abda6c23867d66a8fbd01fe80f4fef1a10",
+      "checkpoint_file_sha256": "7e0b712fc4025dd7fc40888153072bcf67c031a0ca26863103765060c80e9121",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_1337/detector/checkpoint_epoch14.pt",
+      "checkpoint_state_sha256": "34f8f8499e11571c580da3a68a3ed7588a55b5565b142d42b9d8ff29626d338a",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T19:46:12Z",
+      "execution_commit": "045140a48547f928e13e49b73d9b1b5c86feaabd",
+      "frozen_val_threshold": 0.6656290660482511,
+      "frozen_val_threshold_hex": "0x1.54cd553be3766p-1",
+      "group": "E01",
+      "optimizer_steps_skipped": 2,
+      "run_id": "ff274198213ba09f",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "260565145c19aa73001e8daedb3de5938f1e1fca3d1ffab05829e3ebefdce6b1",
+      "seed": 1337,
+      "selected_epoch": 14,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E01_seed1337/evidence/detector/predictions_val_epoch14.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_1337/detector/predictions_val_epoch14.parquet",
+        "sha256": "ba3fc08b8eddc0c5ff7193334c785f335fb29c284efe1e03669563ff007d4734"
+      },
+      "start_utc": "2026-11-29T19:28:48Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "38a8c6c5caa7735da475862636ce856dafb91660ba8b1cb43431e23e69017a4b",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "391/36328",
+      "val_acer_float": 0.010763047786831095,
+      "val_auc": "36273/36328",
+      "val_auc_float": 0.99848601629597
+    },
+    "m11": {
+      "checkpoint_file_sha256": "7e0b712fc4025dd7fc40888153072bcf67c031a0ca26863103765060c80e9121",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:47:50Z",
+      "evaluation_sha256": "8b21be6e3434464e6264912ec20ccca772a4309380cd50523ecb108d6e5f4ce0",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.54cd553be3766p-1",
+      "group": "E01",
+      "inference_seconds": 4.907,
+      "run_id": "ff274198213ba09f",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E01/seed_1337/scores.parquet",
+      "scores_sha256": "47d383632dba0920f24917c95c7c93381c023ba639e4b4882368bbab8330c960",
+      "seed": 1337,
+      "selected_epoch": 14,
+      "start_utc": "2026-12-02T05:47:40Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E01",
+    "seed": 2026,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 2026,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6997,
+    "amp_skips": 3,
+    "seconds": 1048.7018378959037,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "69b2a49d2d86a351",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 2026,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T22:25:48Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E01",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6997,
+      "optimizer_steps_skipped": 3,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T22:08:19Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1048.7018378959037,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E01_SEED2026_AUDIT.json",
+      "audit_record_sha256": "2802b1dd2dca789f017615d1b27d3742e4005b501f9bed5b1db8779fe7a9a2f0",
+      "checkpoint_file_sha256": "47fe1051427212c3268a813d84fd4c0051073dec36ed1d6d9c1aec18060b6440",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_2026/detector/checkpoint_epoch08.pt",
+      "checkpoint_state_sha256": "269bf8254b77d3225c74b05d899f3ac51f95518f326bf5d9c13021c2de065fbb",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T22:25:48Z",
+      "execution_commit": "dd4675ce34ede7e940d049baf7656d06eeff5d36",
+      "frozen_val_threshold": 0.6402686220685618,
+      "frozen_val_threshold_hex": "0x1.47d149f0e1008p-1",
+      "group": "E01",
+      "optimizer_steps_skipped": 3,
+      "run_id": "69b2a49d2d86a351",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "de4cd7f094a945e0ad6279af0afe6c8508bb4dc1e95463f83719079fcb6b214f",
+      "seed": 2026,
+      "selected_epoch": 8,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E01_seed2026/evidence/detector/predictions_val_epoch08.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E01/seed_2026/detector/predictions_val_epoch08.parquet",
+        "sha256": "d5949911d2dc5ebde8f2c234205b79ebbbf6aa200be500b5ad39cd11bdf1eecf"
+      },
+      "start_utc": "2026-11-29T22:08:19Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "ff7361426c6af222b11db0c86e7ac71c5601ae4f06f83180119525350ec35933",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "3/239",
+      "val_acer_float": 0.012552301255230125,
+      "val_auc": "18143/18164",
+      "val_auc_float": 0.9988438669896499
+    },
+    "m11": {
+      "checkpoint_file_sha256": "47fe1051427212c3268a813d84fd4c0051073dec36ed1d6d9c1aec18060b6440",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:49:30Z",
+      "evaluation_sha256": "5df07cfe0c0d72a226a59c09fd81e07d5fc155c978ac4e5c200adc858216c5d9",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.47d149f0e1008p-1",
+      "group": "E01",
+      "inference_seconds": 5.15,
+      "run_id": "69b2a49d2d86a351",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E01/seed_2026/scores.parquet",
+      "scores_sha256": "37087719259877cef4a0ac930b689092c51406b6a983e7523f0901eda63e5598",
+      "seed": 2026,
+      "selected_epoch": 8,
+      "start_utc": "2026-12-02T05:49:18Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E02",
+    "seed": 42,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 42,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6997,
+    "amp_skips": 3,
+    "seconds": 1077.159472726984,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "d421a0f6cb864501",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 42,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T16:10:42Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E02",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6997,
+      "optimizer_steps_skipped": 3,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T15:52:45Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1077.159472726984,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E02_SEED42_AUDIT.json",
+      "audit_record_sha256": "afc141a7eb142a8d356f1d0579b8c31566fa69d57b6db61af18d34a726ca7ac3",
+      "checkpoint_file_sha256": "d34fe395e152591110a814cc29506a3190840279008e6fe45e380d214d36a65d",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_42/detector/checkpoint_epoch25.pt",
+      "checkpoint_state_sha256": "dd81336af8296ce61bbf5ded663c39c42c03ff8232355652cb752927c41ee6e9",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T16:10:42Z",
+      "execution_commit": "ccb3b36d859456d0a2cafc0500e5d90f3b67844c",
+      "frozen_val_threshold": 0.37646694629778754,
+      "frozen_val_threshold_hex": "0x1.81808d197ef62p-2",
+      "group": "E02",
+      "optimizer_steps_skipped": 3,
+      "run_id": "d421a0f6cb864501",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "a7042488fe637903d90f164e53dfab6035ed33fbcc6092cc75e58795970c9a47",
+      "seed": 42,
+      "selected_epoch": 25,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E02_seed42/evidence/detector/predictions_val_epoch25.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_42/detector/predictions_val_epoch25.parquet",
+        "sha256": "763701abc97c87ab4f092739827672dbffd3e57fca1650835b9bd1ee6b0e9664"
+      },
+      "start_utc": "2026-11-29T15:52:45Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "0b0aa41d714316601f0d9e2120a7d107f5a58d414a9475ab9f0e83feac284d1b",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/304",
+      "val_acer_float": 0.003289473684210526,
+      "val_auc": "18157/18164",
+      "val_auc_float": 0.9996146223298833
+    },
+    "m11": {
+      "checkpoint_file_sha256": "d34fe395e152591110a814cc29506a3190840279008e6fe45e380d214d36a65d",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:46:32Z",
+      "evaluation_sha256": "40fb1be1aeb76adca005867c871fa7789232b432934c92a6542f9fef6b9f5542",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.81808d197ef62p-2",
+      "group": "E02",
+      "inference_seconds": 5.041,
+      "run_id": "d421a0f6cb864501",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E02/seed_42/scores.parquet",
+      "scores_sha256": "d1f139160d61911ac6daee6076c5612c11841e78e301efde14978a15b8c98333",
+      "seed": 42,
+      "selected_epoch": 25,
+      "start_utc": "2026-12-02T05:46:20Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E02",
+    "seed": 1337,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 1337,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6996,
+    "amp_skips": 4,
+    "seconds": 1041.364519343013,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "7c298e53cc8a69a9",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 1337,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T20:06:22Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E02",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6996,
+      "optimizer_steps_skipped": 4,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T19:49:01Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1041.364519343013,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E02_SEED1337_AUDIT.json",
+      "audit_record_sha256": "b02bb64c98b0e6aae4094491d62e098286652c37c100d94d1b62e734a8d4c911",
+      "checkpoint_file_sha256": "fb64e4f2b4f72a753d35ee8ac8a59733f6d391185877b9329f27ae74983ea0d6",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_1337/detector/checkpoint_epoch27.pt",
+      "checkpoint_state_sha256": "40f4b9f03e55101a052a0cad05488f86bcb546d27e2e8b45a3e09accb08d7c31",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T20:06:22Z",
+      "execution_commit": "705d714640b3d0ed99742b92155f4203672923fc",
+      "frozen_val_threshold": 0.5953976190935153,
+      "frozen_val_threshold_hex": "0x1.30d7f4ec3eee8p-1",
+      "group": "E02",
+      "optimizer_steps_skipped": 4,
+      "run_id": "7c298e53cc8a69a9",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "35ae5d8b64554eebca9eb0b7f15a94b740258a5f3f842259e150fbae09dc3fbb",
+      "seed": 1337,
+      "selected_epoch": 27,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E02_seed1337/evidence/detector/predictions_val_epoch27.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_1337/detector/predictions_val_epoch27.parquet",
+        "sha256": "0178592a6863704a5574cc62e3958a88262976771ef775f556433302d61fd4e3"
+      },
+      "start_utc": "2026-11-29T19:49:01Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "cd34bc02e94ddcb7ef6097260d1d22d1492b9b5b0a3afab9a46e5557e8628cd8",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/304",
+      "val_acer_float": 0.003289473684210526,
+      "val_auc": "9079/9082",
+      "val_auc_float": 0.999669676282757
+    },
+    "m11": {
+      "checkpoint_file_sha256": "fb64e4f2b4f72a753d35ee8ac8a59733f6d391185877b9329f27ae74983ea0d6",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:48:04Z",
+      "evaluation_sha256": "2962e7f6813e7d9e969ae39d82d5ed3b5da9743b5a5cdfb0600f60c7332c0a61",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.30d7f4ec3eee8p-1",
+      "group": "E02",
+      "inference_seconds": 4.004,
+      "run_id": "7c298e53cc8a69a9",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E02/seed_1337/scores.parquet",
+      "scores_sha256": "81848d5c9f0c69499335ddb830e04fd1913824ba14bf69451fa27ecea04f7906",
+      "seed": 1337,
+      "selected_epoch": 27,
+      "start_utc": "2026-12-02T05:47:50Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E02",
+    "seed": 2026,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 2026,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6996,
+    "amp_skips": 4,
+    "seconds": 1060.655193933053,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "0a932840a2e7680e",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 2026,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T22:46:18Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E02",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6996,
+      "optimizer_steps_skipped": 4,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T22:28:37Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1060.655193933053,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E02_SEED2026_AUDIT.json",
+      "audit_record_sha256": "ca98258527d5e734b803893ad0be2ec2f6d8b782f458df237c76fcc29ac1cae8",
+      "checkpoint_file_sha256": "ad82c9a74aa4f268619b703162bccf510df634a453e927f3976cddcda315fe34",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_2026/detector/checkpoint_epoch30.pt",
+      "checkpoint_state_sha256": "1fbd9ce3d96f5e319ece575a3820a68b6cf815a14a680e14c77be169e1162670",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T22:46:18Z",
+      "execution_commit": "8a3f7b602e2d459304035c1aa9f67449f27435ae",
+      "frozen_val_threshold": 0.90815511537947,
+      "frozen_val_threshold_hex": "0x1.d0f9b5107ff6ep-1",
+      "group": "E02",
+      "optimizer_steps_skipped": 4,
+      "run_id": "0a932840a2e7680e",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "ea811cfaba199ce1579981d47e46123f5b06ca793a15baaf7a700a9ea92845d3",
+      "seed": 2026,
+      "selected_epoch": 30,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E02_seed2026/evidence/detector/predictions_val_epoch30.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E02/seed_2026/detector/predictions_val_epoch30.parquet",
+        "sha256": "8ae00ba59a649af68ca28824d5fae614f739ce142d62539280a8a2a6653577ba"
+      },
+      "start_utc": "2026-11-29T22:28:37Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "9eb09bae542d37b769da25e1216031c7bcd4b365983ec4699532d6304c6fa485",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/239",
+      "val_acer_float": 0.0041841004184100415,
+      "val_auc": "36317/36328",
+      "val_auc_float": 0.999697203259194
+    },
+    "m11": {
+      "checkpoint_file_sha256": "ad82c9a74aa4f268619b703162bccf510df634a453e927f3976cddcda315fe34",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:49:42Z",
+      "evaluation_sha256": "81324eae4a22d80cf00a8310a69c347059aab0dd442ddb667054542954399b0b",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.d0f9b5107ff6ep-1",
+      "group": "E02",
+      "inference_seconds": 5.091,
+      "run_id": "0a932840a2e7680e",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E02/seed_2026/scores.parquet",
+      "scores_sha256": "29c49943e1334803bffbddb338bfd049ef748b5b566f7066a408f1083118a899",
+      "seed": 2026,
+      "selected_epoch": 30,
+      "start_utc": "2026-12-02T05:49:30Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E03",
+    "seed": 42,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 42,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6998,
+    "amp_skips": 2,
+    "seconds": 1090.0567932601552,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "f8e899026bb9176e",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 42,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T17:46:31Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E03",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6998,
+      "optimizer_steps_skipped": 2,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T17:28:21Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1090.0567932601552,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E03_SEED42_AUDIT.json",
+      "audit_record_sha256": "13a325c1459a399d655ba6a246cd248f384b2147c2199e93d37d8511fa4acc65",
+      "checkpoint_file_sha256": "d9e85196b9fc0e24dda6055f6a3c0a077b3c8215f40d269a656c98c225bd779e",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_42/detector/checkpoint_epoch21.pt",
+      "checkpoint_state_sha256": "b20526a3d791b21d34359c0be662c371e88418cc09cbb3a0764f6641e06bd17a",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T17:46:31Z",
+      "execution_commit": "438e151eace338346234441b79dc53806ab27509",
+      "frozen_val_threshold": 0.8608957177361092,
+      "frozen_val_threshold_hex": "0x1.b8c752d1e2d5ap-1",
+      "group": "E03",
+      "optimizer_steps_skipped": 2,
+      "run_id": "f8e899026bb9176e",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "2fb566ce4ad1f914c32ec49fa36721c0027d24f28d2af51c9b2342a9e305416b",
+      "seed": 42,
+      "selected_epoch": 21,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E03_seed42/evidence/detector/predictions_val_epoch21.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_42/detector/predictions_val_epoch21.parquet",
+        "sha256": "309190a7e4c4899876fb70c660d9a3ae8d422f0dee85cb34d2d5ce2647822513"
+      },
+      "start_utc": "2026-11-29T17:28:21Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "5cc8b9e26c4f56791acad3f6d586b4e9f9a6633b4f4dbb7af5f823994a5a558f",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "391/72656",
+      "val_acer_float": 0.005381523893415547,
+      "val_auc": "18161/18164",
+      "val_auc_float": 0.9998348381413785
+    },
+    "m11": {
+      "checkpoint_file_sha256": "d9e85196b9fc0e24dda6055f6a3c0a077b3c8215f40d269a656c98c225bd779e",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:46:44Z",
+      "evaluation_sha256": "9c455b693947e2737881064ce27e14728013176af7484d23fd044163a86983ac",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.b8c752d1e2d5ap-1",
+      "group": "E03",
+      "inference_seconds": 5.123,
+      "run_id": "f8e899026bb9176e",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E03/seed_42/scores.parquet",
+      "scores_sha256": "4dfb7fc4d55b1f3f9f727172c9cc85e9cdb4ef78632ee78ffc7ccfef67d3e472",
+      "seed": 42,
+      "selected_epoch": 21,
+      "start_utc": "2026-12-02T05:46:32Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E03",
+    "seed": 1337,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 1337,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6999,
+    "amp_skips": 1,
+    "seconds": 1047.8694577710703,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "3d066302258edb1e",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 1337,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T20:26:48Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E03",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6999,
+      "optimizer_steps_skipped": 1,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T20:09:20Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1047.8694577710703,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E03_SEED1337_AUDIT.json",
+      "audit_record_sha256": "4ffd7bd5d7d5dd41ce57efe3c054e9224679e31cbb40274f308cd83fd021f190",
+      "checkpoint_file_sha256": "31332047ad008a0429bfd45de95e4990da424d5d9869cb9a4587274cde3edf0e",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_1337/detector/checkpoint_epoch08.pt",
+      "checkpoint_state_sha256": "157d7cd28819defbd6528c4f1ddab2156cca9ff8c5db0d0c61357dad633f8e51",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T20:26:48Z",
+      "execution_commit": "e1cdc85dfb329637ac37113049a09d5f8b3c831c",
+      "frozen_val_threshold": 0.6827986771118328,
+      "frozen_val_threshold_hex": "0x1.5d97c9c7e50fcp-1",
+      "group": "E03",
+      "optimizer_steps_skipped": 1,
+      "run_id": "3d066302258edb1e",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "d9e05efd725cb0c5dd87f2da12800b3bc8922980a22efb80d1ddde87533995e6",
+      "seed": 1337,
+      "selected_epoch": 8,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E03_seed1337/evidence/detector/predictions_val_epoch08.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_1337/detector/predictions_val_epoch08.parquet",
+        "sha256": "e15218c228525bbef6600a8a318de3d3b42db3b4c79c2cbb99fd85abd6d63f87"
+      },
+      "start_utc": "2026-11-29T20:09:20Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "c414758d373de2461a805cc785a6bd0767fdd18071132039d6d8b725f49121a3",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "0",
+      "val_acer_float": 0.0,
+      "val_auc": "1",
+      "val_auc_float": 1.0
+    },
+    "m11": {
+      "checkpoint_file_sha256": "31332047ad008a0429bfd45de95e4990da424d5d9869cb9a4587274cde3edf0e",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:48:16Z",
+      "evaluation_sha256": "9cf51c75b097abe84d6a6f1d1adf572dfed61345caf07ffa12826dc31a751896",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.5d97c9c7e50fcp-1",
+      "group": "E03",
+      "inference_seconds": 4.875,
+      "run_id": "3d066302258edb1e",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E03/seed_1337/scores.parquet",
+      "scores_sha256": "4caf250dd95f12d5ac75bae1f225ead7dbd876396dc26857fe4355aecf34b747",
+      "seed": 1337,
+      "selected_epoch": 8,
+      "start_utc": "2026-12-02T05:48:04Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E03",
+    "seed": 2026,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 2026,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6999,
+    "amp_skips": 1,
+    "seconds": 1037.2753970299382,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "8600d8089434ce96",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 2026,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T23:06:08Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E03",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6999,
+      "optimizer_steps_skipped": 1,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T22:48:51Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1037.2753970299382,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E03_SEED2026_AUDIT.json",
+      "audit_record_sha256": "4807458a305d243214c46c5c79172c708ef19fea5d957b33dce603375aa6e7a9",
+      "checkpoint_file_sha256": "687c2cbbc68f2346626d50590cb2ec864fad99acf170b87bfb83092b36a25865",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_2026/detector/checkpoint_epoch22.pt",
+      "checkpoint_state_sha256": "156d5578dbbfa941046cd0372d3cf04843ba0db81ba29604f02f4e51e0a4613f",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T23:06:08Z",
+      "execution_commit": "33fc9f4548f642e708c35498d18c26e1dcb27997",
+      "frozen_val_threshold": 0.3756005378991113,
+      "frozen_val_threshold_hex": "0x1.809d6d6a8bf8ep-2",
+      "group": "E03",
+      "optimizer_steps_skipped": 1,
+      "run_id": "8600d8089434ce96",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "e63d45b3a5bd6496e4cded65c4a9091114bde1cdfeeef93b563c71e3ef7ac722",
+      "seed": 2026,
+      "selected_epoch": 22,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E03_seed2026/evidence/detector/predictions_val_epoch22.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E03/seed_2026/detector/predictions_val_epoch22.parquet",
+        "sha256": "631fd1186092d20c1e6e6d86408ad65f811574f9e5afa070bd74c1517f2ef0dc"
+      },
+      "start_utc": "2026-11-29T22:48:51Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "51fa6bafdf7ea1fd039fbfbb531024b5c5ac689b206117c03749df5595320202",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "0",
+      "val_acer_float": 0.0,
+      "val_auc": "1",
+      "val_auc_float": 1.0
+    },
+    "m11": {
+      "checkpoint_file_sha256": "687c2cbbc68f2346626d50590cb2ec864fad99acf170b87bfb83092b36a25865",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:49:53Z",
+      "evaluation_sha256": "14bb2aba44ad98e880cc5250ec0481652a024b53f96232ddb029b2379a14b2e0",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.809d6d6a8bf8ep-2",
+      "group": "E03",
+      "inference_seconds": 5.187,
+      "run_id": "8600d8089434ce96",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E03/seed_2026/scores.parquet",
+      "scores_sha256": "39011ae9a0d114eda5201f9fd451a308939ad75b5fa0fb4cbbe3e10e51a01567",
+      "seed": 2026,
+      "selected_epoch": 22,
+      "start_utc": "2026-12-02T05:49:42Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E04",
+    "seed": 42,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 42,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6997,
+    "amp_skips": 3,
+    "seconds": 1097.7045069211163,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "9d3552e5ee4a7f50",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 42,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T18:06:56Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E04",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6997,
+      "optimizer_steps_skipped": 3,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T17:48:38Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1097.7045069211163,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E04_SEED42_AUDIT.json",
+      "audit_record_sha256": "7845507fd4856a57f27d0329dac733d0e87b734332ece41e2f284c1b24e25f94",
+      "checkpoint_file_sha256": "ddc0879a17ebf7b092d2c1b12673a9220b21c1601f6294676371d16ea4e491d4",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_42/detector/checkpoint_epoch16.pt",
+      "checkpoint_state_sha256": "c3e069cc86f99d58e2b7233f800e7b6b3ad56dd1b8161a073f312d2b3073b971",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T18:06:56Z",
+      "execution_commit": "6b3a9f5309f2f794f2b8edc11952a8f4c3c6dbe9",
+      "frozen_val_threshold": 0.6638813843540108,
+      "frozen_val_threshold_hex": "0x1.53e842c472868p-1",
+      "group": "E04",
+      "optimizer_steps_skipped": 3,
+      "run_id": "9d3552e5ee4a7f50",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "f7360018eb631b7b614b3f83c38ee35dffab6dd7f53cfe6ed90a37002a70f6a8",
+      "seed": 42,
+      "selected_epoch": 16,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E04_seed42/evidence/detector/predictions_val_epoch16.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_42/detector/predictions_val_epoch16.parquet",
+        "sha256": "1ddb1d8950014f0a1ebe00381d0d00cbe5c46413fae9e82514d67700ea8662dd"
+      },
+      "start_utc": "2026-11-29T17:48:38Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "2ffbf95f968d0acd9f0c4828bd715a909628c6f9428ddcc6cee594253af4a218",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/152",
+      "val_acer_float": 0.006578947368421052,
+      "val_auc": "18157/18164",
+      "val_auc_float": 0.9996146223298833
+    },
+    "m11": {
+      "checkpoint_file_sha256": "ddc0879a17ebf7b092d2c1b12673a9220b21c1601f6294676371d16ea4e491d4",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:46:56Z",
+      "evaluation_sha256": "50b3cd791965549fb27314c6004b72dd698298c20d8e9805a6f87394cc10d31c",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.53e842c472868p-1",
+      "group": "E04",
+      "inference_seconds": 4.967,
+      "run_id": "9d3552e5ee4a7f50",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E04/seed_42/scores.parquet",
+      "scores_sha256": "18d687fb74185db91afb38b4486508ad4d8143bd1b195c79e5f923d4ddf7dc02",
+      "seed": 42,
+      "selected_epoch": 16,
+      "start_utc": "2026-12-02T05:46:44Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E04",
+    "seed": 1337,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 1337,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6996,
+    "amp_skips": 4,
+    "seconds": 1042.9703986158129,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "030ac4ea51cc74cc",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 1337,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T20:46:43Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E04",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6996,
+      "optimizer_steps_skipped": 4,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T20:29:20Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1042.9703986158129,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E04_SEED1337_AUDIT.json",
+      "audit_record_sha256": "77834c01f6187dcc604d5fc222fdd01d898faccfce91ac2e82d9f7f64eb0b8c5",
+      "checkpoint_file_sha256": "1ee6ada46ea6e45eca5acbe2e8ab3b21b00e8964ff019e2227346f19ba6fddf5",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_1337/detector/checkpoint_epoch18.pt",
+      "checkpoint_state_sha256": "3a0a8340f045982c43e0de6d7a732128b5e0009e45a07e530f3cefd461cca6e3",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T20:46:43Z",
+      "execution_commit": "f35a288f1092ae82e245451082305be1629674f8",
+      "frozen_val_threshold": 0.9755254905364723,
+      "frozen_val_threshold_hex": "0x1.f37813bc8979ap-1",
+      "group": "E04",
+      "optimizer_steps_skipped": 4,
+      "run_id": "030ac4ea51cc74cc",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "e1f08519750b6e3702ff0146c5864f95459ad057cd55bed27fb97dfcbae52f30",
+      "seed": 1337,
+      "selected_epoch": 18,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E04_seed1337/evidence/detector/predictions_val_epoch18.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_1337/detector/predictions_val_epoch18.parquet",
+        "sha256": "648b9b4c61b1549a244924960caac3e30208d23b909494345f721754a9d17c42"
+      },
+      "start_utc": "2026-11-29T20:29:20Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "83993dc73979b8bdfe714b9588ada874a9da7415f8e9f80405e77f75a64b6f34",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "3/239",
+      "val_acer_float": 0.012552301255230125,
+      "val_auc": "36283/36328",
+      "val_auc_float": 0.9987612860603391
+    },
+    "m11": {
+      "checkpoint_file_sha256": "1ee6ada46ea6e45eca5acbe2e8ab3b21b00e8964ff019e2227346f19ba6fddf5",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:48:28Z",
+      "evaluation_sha256": "0a41648a4ab6f441bca1d739acfe96d766772be43cd3e7dc3dae40d4503ff859",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.f37813bc8979ap-1",
+      "group": "E04",
+      "inference_seconds": 5.118,
+      "run_id": "030ac4ea51cc74cc",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E04/seed_1337/scores.parquet",
+      "scores_sha256": "d61c48efb352acb86590c518c0cc2e9d7041d41b36e836e07810aba98da7c67f",
+      "seed": 1337,
+      "selected_epoch": 18,
+      "start_utc": "2026-12-02T05:48:16Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E04",
+    "seed": 2026,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 2026,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6995,
+    "amp_skips": 5,
+    "seconds": 1044.591851833975,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "6d6752d9acd5ac6b",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 2026,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T23:26:20Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E04",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6995,
+      "optimizer_steps_skipped": 5,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T23:08:55Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1044.591851833975,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E04_SEED2026_AUDIT.json",
+      "audit_record_sha256": "7c567260f39e19dd8f2d49d638f76e9eb1e8204597678ac2f6c32356b0ddbfe3",
+      "checkpoint_file_sha256": "3d7c379a69c11d2266137aa31c2ea3eb56043d4efe580960968a0ebb30df6f31",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_2026/detector/checkpoint_epoch10.pt",
+      "checkpoint_state_sha256": "443418d3e5dfb70ee1b6f8054e0261950afa8d14d6b02e5f183b7727715679e6",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T23:26:20Z",
+      "execution_commit": "ea941724f2cc6290ac8a0ac051a1a3b45150453b",
+      "frozen_val_threshold": 0.6986790047772257,
+      "frozen_val_threshold_hex": "0x1.65b94127d70bdp-1",
+      "group": "E04",
+      "optimizer_steps_skipped": 5,
+      "run_id": "6d6752d9acd5ac6b",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "c5cf205ddedfcb7da2b554ce0ab5762de36fba58dd80cc2a8400d95a9d711055",
+      "seed": 2026,
+      "selected_epoch": 10,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E04_seed2026/evidence/detector/predictions_val_epoch10.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E04/seed_2026/detector/predictions_val_epoch10.parquet",
+        "sha256": "5f4db42f7924bac0ba6c2ec96e7462a0b519dfdefb500f7231eabd1e8d88f1f3"
+      },
+      "start_utc": "2026-11-29T23:08:55Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "14569ec629b9dffe4542500ce914f6ba5e5b8372849e4caab5edead803253447",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "2/239",
+      "val_acer_float": 0.008368200836820083,
+      "val_auc": "9065/9082",
+      "val_auc_float": 0.9981281656022902
+    },
+    "m11": {
+      "checkpoint_file_sha256": "3d7c379a69c11d2266137aa31c2ea3eb56043d4efe580960968a0ebb30df6f31",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:50:04Z",
+      "evaluation_sha256": "6c9fe64aca12e226b19ded984f12723980ee655543d8d4e91a02333b890075c1",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.65b94127d70bdp-1",
+      "group": "E04",
+      "inference_seconds": 5.161,
+      "run_id": "6d6752d9acd5ac6b",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E04/seed_2026/scores.parquet",
+      "scores_sha256": "c86d463ca0afd16b04c54d04e6141fc132dd427a2245ad5872a0037b34f6cfb6",
+      "seed": 2026,
+      "selected_epoch": 10,
+      "start_utc": "2026-12-02T05:49:53Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E05",
+    "seed": 42,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 42,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6999,
+    "amp_skips": 1,
+    "seconds": 1057.1288270389196,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "367572e44fe48bcd",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 42,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T18:25:56Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E05",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6999,
+      "optimizer_steps_skipped": 1,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T18:08:19Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1057.1288270389196,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E05_SEED42_AUDIT.json",
+      "audit_record_sha256": "8bcdfdfaa920bc4e7ed455fed98c9d8c6dd9456990eb28b66c59ae24e8557182",
+      "checkpoint_file_sha256": "854ac18327654421a05ffa72f30a200279df3d90b6babcaeed7d9abc6c935943",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_42/detector/checkpoint_epoch19.pt",
+      "checkpoint_state_sha256": "590504f1489cfedec1a27871271a34a5a50d7c455ee49f7bbf40f0a282dfef3b",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T18:25:56Z",
+      "execution_commit": "6fa02a6f46138c5e256089011bcbb49edb88ea69",
+      "frozen_val_threshold": 0.30285275931178535,
+      "frozen_val_threshold_hex": "0x1.361f08a2fd6acp-2",
+      "group": "E05",
+      "optimizer_steps_skipped": 1,
+      "run_id": "367572e44fe48bcd",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "38d1e094217e80e0151773d2117b2206f39da88b9ec51b0c8942f320b4d159b7",
+      "seed": 42,
+      "selected_epoch": 19,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E05_seed42/evidence/detector/predictions_val_epoch19.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_42/detector/predictions_val_epoch19.parquet",
+        "sha256": "5fdcde769f8815f5bcdb485fc284dc7e7fc50985ad15c301ce3ea8c50d49c9be"
+      },
+      "start_utc": "2026-11-29T18:08:19Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "079077c86c12a5624b3f2b8117188a0db2466187376b38a5c1432720bc1000a3",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/304",
+      "val_acer_float": 0.003289473684210526,
+      "val_auc": "36321/36328",
+      "val_auc_float": 0.9998073111649416
+    },
+    "m11": {
+      "checkpoint_file_sha256": "854ac18327654421a05ffa72f30a200279df3d90b6babcaeed7d9abc6c935943",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:47:06Z",
+      "evaluation_sha256": "1c1fb970ec7f9f3c349ec14bcfa63dc608d55387f50f4570773189b1e30ad440",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.361f08a2fd6acp-2",
+      "group": "E05",
+      "inference_seconds": 4.544,
+      "run_id": "367572e44fe48bcd",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E05/seed_42/scores.parquet",
+      "scores_sha256": "bf75fb839c1b07907c39a38b79589aec90c7b16c793d04c50fea592a2d9d2d79",
+      "seed": 42,
+      "selected_epoch": 19,
+      "start_utc": "2026-12-02T05:46:56Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E05",
+    "seed": 1337,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 1337,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1019.6112456799019,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "10126d71912b255a",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 1337,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T21:05:45Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E05",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T20:48:45Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1019.6112456799019,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E05_SEED1337_AUDIT.json",
+      "audit_record_sha256": "9f89cb99754296dd55093d547c1469649a9d504271407add6f16a900921ffa8d",
+      "checkpoint_file_sha256": "124fa5c3f1f76125d3f186495045f90540c0a3577810e59b6e1839c88df69d20",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_1337/detector/checkpoint_epoch09.pt",
+      "checkpoint_state_sha256": "541acddb387efa08b63c68859b003a8c6893e7dd4bf283fa200b2e5a2426f810",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T21:05:45Z",
+      "execution_commit": "316fae658151930d99cfaa071dec6e947cb26b04",
+      "frozen_val_threshold": 0.9836781900909092,
+      "frozen_val_threshold_hex": "0x1.f7a4aaf07535dp-1",
+      "group": "E05",
+      "optimizer_steps_skipped": 0,
+      "run_id": "10126d71912b255a",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "adc0b477f369254207da0ba2a0c669e4baf6a2540b296fc0501332898b57f051",
+      "seed": 1337,
+      "selected_epoch": 9,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E05_seed1337/evidence/detector/predictions_val_epoch09.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_1337/detector/predictions_val_epoch09.parquet",
+        "sha256": "88042f4187271585ce915073adb00a17ba540014f0f7eddc002fca9c116282ae"
+      },
+      "start_utc": "2026-11-29T20:48:45Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "f8e9ff6782058c7487fb86e20c424d130a9bdee2214955dacaaa647e63d60fa8",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/304",
+      "val_acer_float": 0.003289473684210526,
+      "val_auc": "18163/18164",
+      "val_auc_float": 0.9999449460471261
+    },
+    "m11": {
+      "checkpoint_file_sha256": "124fa5c3f1f76125d3f186495045f90540c0a3577810e59b6e1839c88df69d20",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:48:40Z",
+      "evaluation_sha256": "1e3e67eb8d5bfd25a0c0959e25357012595515d8d8630b8f2edade98e7d7c7f2",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.f7a4aaf07535dp-1",
+      "group": "E05",
+      "inference_seconds": 5.18,
+      "run_id": "10126d71912b255a",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E05/seed_1337/scores.parquet",
+      "scores_sha256": "223ac525fa5683e4cc43569c49e720d0669db9c941336cecf049a82ab5123d10",
+      "seed": 1337,
+      "selected_epoch": 9,
+      "start_utc": "2026-12-02T05:48:28Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E05",
+    "seed": 2026,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 2026,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1018.6860505060758,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "c63c29dd909f98dc",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 2026,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T23:45:32Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E05",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T23:28:33Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1018.6860505060758,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E05_SEED2026_AUDIT.json",
+      "audit_record_sha256": "ef7ad124f1b3e6e82cf81372b20b10f1e551be000731b6b6d6fbf6cb179e5b68",
+      "checkpoint_file_sha256": "84f9199f7dc96575a0c7927f656dd52c181caa315603049024f12ae1ef97c75c",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_2026/detector/checkpoint_epoch16.pt",
+      "checkpoint_state_sha256": "9687995a33547253079a13b3e978974064715284730d96e495721e976a745e29",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T23:45:32Z",
+      "execution_commit": "75b9fcd0b05c8290bbffc7aa558a71195fd10e90",
+      "frozen_val_threshold": 0.769369461051601,
+      "frozen_val_threshold_hex": "0x1.89eacb4383fabp-1",
+      "group": "E05",
+      "optimizer_steps_skipped": 0,
+      "run_id": "c63c29dd909f98dc",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "94e99b3ca3cfa81189f698c460a33e8d05b59e3777fde9073191c242c21c99bb",
+      "seed": 2026,
+      "selected_epoch": 16,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E05_seed2026/evidence/detector/predictions_val_epoch16.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E05/seed_2026/detector/predictions_val_epoch16.parquet",
+        "sha256": "1acb233347580e5d551a51d768a0112d534467f2fe504b7c57baea80869907df"
+      },
+      "start_utc": "2026-11-29T23:28:33Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "e2407a9ce312e3493cdb991af8d879e5ddefaaf85077e2fca0c7d35d31af30f8",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/478",
+      "val_acer_float": 0.0020920502092050207,
+      "val_auc": "36315/36328",
+      "val_auc_float": 0.9996421493063202
+    },
+    "m11": {
+      "checkpoint_file_sha256": "84f9199f7dc96575a0c7927f656dd52c181caa315603049024f12ae1ef97c75c",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:50:16Z",
+      "evaluation_sha256": "f6b3d5599273a01cab5e0c1cfcc4ea18b1ed836a1f5cff9bbadd1f48290e09b8",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.89eacb4383fabp-1",
+      "group": "E05",
+      "inference_seconds": 5.138,
+      "run_id": "c63c29dd909f98dc",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E05/seed_2026/scores.parquet",
+      "scores_sha256": "d0a779c5b0a9aa310e72d6c20b07e0c86a49ee8ae1ba058ed1dc25a976a8e1ec",
+      "seed": 2026,
+      "selected_epoch": 16,
+      "start_utc": "2026-12-02T05:50:04Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E06c",
+    "seed": 42,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 42,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1088.6323318369687,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "4d236102e57bceb7",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 42,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T19:07:00Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E06c",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T18:48:51Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1088.6323318369687,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E06c_SEED42_AUDIT.json",
+      "audit_record_sha256": "3a08884ab04816e663f3fab1b2f83bbd7c09fb08d1a2fae7c859534be42904c1",
+      "checkpoint_file_sha256": "8e07c736e8aa01d7fbfa112068924f0a8b8d272f3350fa638f4112ede4784efc",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_42/detector/checkpoint_epoch10.pt",
+      "checkpoint_state_sha256": "9f1ea3282a73cd7eaec7689a01c1c5675beefc23e34d4a4cedc31a5418b2eba8",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T19:07:00Z",
+      "execution_commit": "426090618243ee5598f10815818c6ab24a210650",
+      "frozen_val_threshold": 0.5560522412782978,
+      "frozen_val_threshold_hex": "0x1.1cb2e11e50c9ep-1",
+      "group": "E06c",
+      "optimizer_steps_skipped": 0,
+      "run_id": "4d236102e57bceb7",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "dba406d83cf8b1696ec87aa0b9f268e2b2177b5f2c1d73fcdcfc960a833dec65",
+      "seed": 42,
+      "selected_epoch": 10,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E06c_seed42/evidence/detector/predictions_val_epoch10.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_42/detector/predictions_val_epoch10.parquet",
+        "sha256": "264b055d7a4668c55f56bd6f674665c7530d833645077aea1c5797e7698d1a8d"
+      },
+      "start_utc": "2026-11-29T18:48:51Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "8da6d40458a2ee420330c92ef3a956d5e06be0560c96f86353d107d48a06ab62",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "1/304",
+      "val_acer_float": 0.003289473684210526,
+      "val_auc": "36323/36328",
+      "val_auc_float": 0.9998623651178155
+    },
+    "m11": {
+      "checkpoint_file_sha256": "8e07c736e8aa01d7fbfa112068924f0a8b8d272f3350fa638f4112ede4784efc",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:47:28Z",
+      "evaluation_sha256": "0304ae9ab69e64f67b53c76b84fa810ba86cc7bc83923829f0d0e8e67315871e",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.1cb2e11e50c9ep-1",
+      "group": "E06c",
+      "inference_seconds": 5.071,
+      "run_id": "4d236102e57bceb7",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E06c/seed_42/scores.parquet",
+      "scores_sha256": "8959ec4a11e679f0086949102c99517b851f0df9fe1b2e5c8a3073ba31c2339b",
+      "seed": 42,
+      "selected_epoch": 10,
+      "start_utc": "2026-12-02T05:47:17Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E06c",
+    "seed": 1337,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 1337,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1037.0357288878877,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "8db766213a2983af",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 1337,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T21:46:03Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E06c",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T21:28:46Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1037.0357288878877,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E06c_SEED1337_AUDIT.json",
+      "audit_record_sha256": "4300e72c16cb350f9d88b758ac163b7a5d30b39b9a33b83884835533f2c0495a",
+      "checkpoint_file_sha256": "597e2d0ed0e6d288341bb01f84ba75f9e49f6eacb4a085bd87bb2ebfb008b8cd",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_1337/detector/checkpoint_epoch17.pt",
+      "checkpoint_state_sha256": "c42307cdb7d37cf9ce9d622b388071f68cdf4c9fdf365a156d66c95007c010b0",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T21:46:03Z",
+      "execution_commit": "e11b32cbe9d4b2cd0902dcc94079761d4b457522",
+      "frozen_val_threshold": 0.5512556555900348,
+      "frozen_val_threshold_hex": "0x1.1a3e2e68fd0cep-1",
+      "group": "E06c",
+      "optimizer_steps_skipped": 0,
+      "run_id": "8db766213a2983af",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "9a54b01da8faffacdce992c5a4e4f97c3daa7e3da37fe35c7f4af7904dd766b8",
+      "seed": 1337,
+      "selected_epoch": 17,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E06c_seed1337/evidence/detector/predictions_val_epoch17.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_1337/detector/predictions_val_epoch17.parquet",
+        "sha256": "a624835cf39b95587be1e7ca67cbf4de9c6661d0aab00454eb3b0fa149bbe6c0"
+      },
+      "start_utc": "2026-11-29T21:28:46Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "e88e1ca631bd5e63717342816046477bb588d916b3a7008be2f0b8027aa5e23a",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "0",
+      "val_acer_float": 0.0,
+      "val_auc": "1",
+      "val_auc_float": 1.0
+    },
+    "m11": {
+      "checkpoint_file_sha256": "597e2d0ed0e6d288341bb01f84ba75f9e49f6eacb4a085bd87bb2ebfb008b8cd",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:49:06Z",
+      "evaluation_sha256": "da2bca9c8ce1c2f591d82bc187518e54d7e3c681eb5fe12050863c522f880fa3",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.1a3e2e68fd0cep-1",
+      "group": "E06c",
+      "inference_seconds": 5.103,
+      "run_id": "8db766213a2983af",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E06c/seed_1337/scores.parquet",
+      "scores_sha256": "c1fe50fa9b3a944451a260e9600d6e58b2031ae06867c200a8622d7b73089bfd",
+      "seed": 1337,
+      "selected_epoch": 17,
+      "start_utc": "2026-12-02T05:48:53Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E06c",
+    "seed": 2026,
+    "track": "A_FAIR_COMMON_IDENTITY_FREE",
+    "bank_seed": 2026,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 6999,
+    "amp_skips": 1,
+    "seconds": 1043.9811382568441,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "028ebe2de409a71c",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 2026,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-30T00:25:37Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E06c",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 6999,
+      "optimizer_steps_skipped": 1,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-30T00:08:13Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "wall_seconds": 1043.9811382568441,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E06c_SEED2026_AUDIT.json",
+      "audit_record_sha256": "5e5d80c7bd0eaa546294e9ad505940f6fffd6602a1d968bd7c88c1ede51a1333",
+      "checkpoint_file_sha256": "77075c824aa962466f55fb09299e09ccbd9e16f7972d172ec6a97d3e82c756d4",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_2026/detector/checkpoint_epoch20.pt",
+      "checkpoint_state_sha256": "403dc259083070220184250f61d284569b3d6a6c51a25f49a45107cebce538bb",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-30T00:25:37Z",
+      "execution_commit": "0de4741720d52b77dae718febdd56e5c23ecb157",
+      "frozen_val_threshold": 0.38316247025602923,
+      "frozen_val_threshold_hex": "0x1.885bbe1b37850p-2",
+      "group": "E06c",
+      "optimizer_steps_skipped": 1,
+      "run_id": "028ebe2de409a71c",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "8ad81bf173daefb3b9fa710b554eb2acdb523485186cb993d80e7ee90e7d4cc2",
+      "seed": 2026,
+      "selected_epoch": 20,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E06c_seed2026/evidence/detector/predictions_val_epoch20.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E06c/seed_2026/detector/predictions_val_epoch20.parquet",
+        "sha256": "2eca8a346221e7f874c72a99333d219029455f0568259533ff0f1aea4d9af729"
+      },
+      "start_utc": "2026-11-30T00:08:13Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "d30ad186264074a670962e46d535e8a6c6b471004803017027b265fab4f18bee",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "val_acer": "0",
+      "val_acer_float": 0.0,
+      "val_auc": "1",
+      "val_auc_float": 1.0
+    },
+    "m11": {
+      "checkpoint_file_sha256": "77075c824aa962466f55fb09299e09ccbd9e16f7972d172ec6a97d3e82c756d4",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:50:36Z",
+      "evaluation_sha256": "5d26f76939a791176dded29825931453793a700137f302fc6994013b22740ee8",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.885bbe1b37850p-2",
+      "group": "E06c",
+      "inference_seconds": 5.178,
+      "run_id": "028ebe2de409a71c",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E06c/seed_2026/scores.parquet",
+      "scores_sha256": "69bc7253f7e1d58c75d411fb1e0c483bc3d59f33ac7cb7584bce427d469285a7",
+      "seed": 2026,
+      "selected_epoch": 20,
+      "start_utc": "2026-12-02T05:50:25Z",
+      "track_id": "A_FAIR_COMMON_IDENTITY_FREE",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E06b",
+    "seed": 42,
+    "track": "B_NATIVE_FULL_SECONDARY",
+    "bank_seed": 42,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1092.305109478999,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "5025c61b6d0bd27e",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 42,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 42,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T18:46:45Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E06b",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T18:28:33Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "wall_seconds": 1092.305109478999,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E06b_SEED42_AUDIT.json",
+      "audit_record_sha256": "184e20cab7e508223033a5e6498f7422c6c13ed32a442218f5941fe50bb282cb",
+      "checkpoint_file_sha256": "7fc0a5030903aea20964cbcdedabf30701c3c47c82f4b94e06348de22eb1f4e3",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_42/detector/checkpoint_epoch27.pt",
+      "checkpoint_state_sha256": "cee91a1d8c4f270b8c8797263262e1bef0b11b02c302046e20746e8a4209009e",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T18:46:45Z",
+      "execution_commit": "139a40f4a2c1c170894a02de29903b7ef5cbbbb5",
+      "frozen_val_threshold": 0.6990998559074078,
+      "frozen_val_threshold_hex": "0x1.65f06a9385712p-1",
+      "group": "E06b",
+      "optimizer_steps_skipped": 0,
+      "run_id": "5025c61b6d0bd27e",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_42",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "a7024d43ac85859af5a7e98744077d50a899e897aaa3f1c73c15fff0ff9643df",
+      "seed": 42,
+      "selected_epoch": 27,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E06b_seed42/evidence/detector/predictions_val_epoch27.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_42/detector/predictions_val_epoch27.parquet",
+        "sha256": "bb53ab96fc21efbb4e324a4b34acacd37ff0db507b138bfd7ab1913b0ddfdd5d"
+      },
+      "start_utc": "2026-11-29T18:28:33Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "882017b8fadc532691c43699360147e036fa464e6b7bb0b6d8794e38f1568691",
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "val_acer": "1/304",
+      "val_acer_float": 0.003289473684210526,
+      "val_auc": "36325/36328",
+      "val_auc_float": 0.9999174190706893
+    },
+    "m11": {
+      "checkpoint_file_sha256": "7fc0a5030903aea20964cbcdedabf30701c3c47c82f4b94e06348de22eb1f4e3",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:47:17Z",
+      "evaluation_sha256": "88252560fe7b19ef68c46d93c95c05107b6782c848579b02af8c6d5b35c4a9ef",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.65f06a9385712p-1",
+      "group": "E06b",
+      "inference_seconds": 5.134,
+      "run_id": "5025c61b6d0bd27e",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E06b/seed_42/scores.parquet",
+      "scores_sha256": "b018c91daf2cec07b9da6c0ec4679ff402b47d45f961181b91a249fd0881bcfb",
+      "seed": 42,
+      "selected_epoch": 27,
+      "start_utc": "2026-12-02T05:47:06Z",
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E06b",
+    "seed": 1337,
+    "track": "B_NATIVE_FULL_SECONDARY",
+    "bank_seed": 1337,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1036.0661646230146,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "2fa27574c35cfd19",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 1337,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 1337,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-29T21:26:02Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E06b",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T21:08:46Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "wall_seconds": 1036.0661646230146,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E06b_SEED1337_AUDIT.json",
+      "audit_record_sha256": "6d1fc3c46544cbd3b8fe9974b7f67c8278742d7ac9c7daa83ff34e1f443faf27",
+      "checkpoint_file_sha256": "923c498404ae06c2368ca2247a612fa1fe1efe00ef0c7c1a7fedbe64e07e5050",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_1337/detector/checkpoint_epoch07.pt",
+      "checkpoint_state_sha256": "6f9a4436f60d77472176038cb027e80db7f8337bd5a2da092942c8e944da0e70",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-29T21:26:02Z",
+      "execution_commit": "44db3d744d5b63933026f76cfc558a94fbb97a22",
+      "frozen_val_threshold": 0.6331093175477885,
+      "frozen_val_threshold_hex": "0x1.4426e78b523e3p-1",
+      "group": "E06b",
+      "optimizer_steps_skipped": 0,
+      "run_id": "2fa27574c35cfd19",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_1337",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "a6d7d7ddf54552ccf1d985cbe818c50b22042fb4a2dc79e3a0109b8e4c382731",
+      "seed": 1337,
+      "selected_epoch": 7,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E06b_seed1337/evidence/detector/predictions_val_epoch07.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_1337/detector/predictions_val_epoch07.parquet",
+        "sha256": "b9f05569ad1e39a8c708574febe70b3052d39f010c99d0342710974d1023d178"
+      },
+      "start_utc": "2026-11-29T21:08:46Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "40564cd58982eae4415c8ac5ea173c96bb40c36a41471e2bc476854cfbacb099",
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "val_acer": "1/304",
+      "val_acer_float": 0.003289473684210526,
+      "val_auc": "36323/36328",
+      "val_auc_float": 0.9998623651178155
+    },
+    "m11": {
+      "checkpoint_file_sha256": "923c498404ae06c2368ca2247a612fa1fe1efe00ef0c7c1a7fedbe64e07e5050",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:48:53Z",
+      "evaluation_sha256": "dca46ee11e2fa73cd0c887bd32d4cebcff7f5877f9f32cf4b1335e6771efc7ab",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.4426e78b523e3p-1",
+      "group": "E06b",
+      "inference_seconds": 5.184,
+      "run_id": "2fa27574c35cfd19",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E06b/seed_1337/scores.parquet",
+      "scores_sha256": "7096764e91237ca7f9ee17aad8babc9397db5b10cf8717ed506b807858677386",
+      "seed": 1337,
+      "selected_epoch": 7,
+      "start_utc": "2026-12-02T05:48:40Z",
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "videos": 379
+    }
+  },
+  {
+    "method": "E06b",
+    "seed": 2026,
+    "track": "B_NATIVE_FULL_SECONDARY",
+    "bank_seed": 2026,
+    "epochs": 40,
+    "scheduled_steps": 7000,
+    "optimizer_updates": 7000,
+    "amp_skips": 0,
+    "seconds": 1038.335121250013,
+    "peak_sampled_process_vram_mib": 1624,
+    "audit": "30/30",
+    "run_id": "8a58f6af73b292ef",
+    "detector": {
+      "amp_observed": {
+        "train_logits_dtype": "torch.float16",
+        "val_logits_dtype": "torch.float16"
+      },
+      "bank_seed": 2026,
+      "batch": {
+        "live": 32,
+        "real_spoof": 16,
+        "synthetic": 16
+      },
+      "cuda": "13.0",
+      "detector_seed": 2026,
+      "determinism_after": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "determinism_before": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "matmul_allow_tf32": false,
+        "use_deterministic_algorithms": true
+      },
+      "deterministic_algorithms": true,
+      "end_utc": "2026-11-30T00:05:41Z",
+      "epochs": 40,
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "enabled": true,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "label": "SCIENTIFIC",
+      "method_id": "E06b",
+      "optimizer": {
+        "class": "AdamW",
+        "grad_clip_norm": 1.0,
+        "groups": [
+          {
+            "amsgrad": false,
+            "base_lr": 0.0001,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 11176512,
+            "n_tensors": 60,
+            "name": "backbone",
+            "names_sha256": "529267f659ea19bb3d7a5f08b790baebc8acefd03021df898884226b31167cc9",
+            "weight_decay": 0.0001
+          },
+          {
+            "amsgrad": false,
+            "base_lr": 0.0005,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "capturable": false,
+            "decoupled_weight_decay": true,
+            "differentiable": false,
+            "eps": 1e-08,
+            "foreach": null,
+            "fused": null,
+            "maximize": false,
+            "n_parameters": 513,
+            "n_tensors": 2,
+            "name": "head",
+            "names_sha256": "d4999d431fbda9ca236a8dccbc9bc378c7a62851c0a8e2d7ee02dedd6de5e0c4",
+            "weight_decay": 0.0001
+          }
+        ],
+        "head_names": [
+          "fc.weight",
+          "fc.bias"
+        ],
+        "zero_grad_set_to_none": true
+      },
+      "optimizer_steps_applied": 7000,
+      "optimizer_steps_skipped": 0,
+      "pool_discarded": {
+        "real_spoof": 72,
+        "synthetic": 72
+      },
+      "pool_passes": {
+        "real_spoof": 12,
+        "synthetic": 12
+      },
+      "precision_policy": {
+        "autocast_dtype": "float16",
+        "deterministic": true,
+        "device": "cuda",
+        "grad_scaler": true,
+        "name": "CUDA_AMP_FP16_GRADSCALER_DETERMINISTIC"
+      },
+      "qualification_overrides": null,
+      "retention": "SELECTED_ONLY",
+      "scheduler": {
+        "bases": {
+          "backbone": 0.0001,
+          "head": 0.0005
+        },
+        "min_lr": 1e-06,
+        "rule": "D6 PER_STEP_FROM_ZERO",
+        "total_steps": 7000,
+        "warmup_steps": 525
+      },
+      "start_utc": "2026-11-29T23:48:22Z",
+      "steps_per_epoch": 175,
+      "torch": "2.12.1+cu130",
+      "total_steps": 7000,
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "wall_seconds": 1038.335121250013,
+      "warmup_epochs": 3,
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "workers": 8
+    },
+    "m10": {
+      "audit_gates": "30/30",
+      "audit_record": "outputs/audit/M10_RUNS/M10_E06b_SEED2026_AUDIT.json",
+      "audit_record_sha256": "15d7383f999b12b612d51b8cd553f4ce7f189e55ea3ba5f8bc20e63fdd0437b8",
+      "checkpoint_file_sha256": "a6366025e978d1d089adb38376ebe52a7dfe1721cab88f31066f2d180c969b82",
+      "checkpoint_path": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_2026/detector/checkpoint_epoch22.pt",
+      "checkpoint_state_sha256": "162522e95418caf89b865292ae73726c1be7932da33f44e094db7248d5efae9f",
+      "checks": {
+        "audit_pass": true,
+        "checkpoint_hash_consistent": true,
+        "epochs_40_steps_7000": true,
+        "evidence_copies_match_listing": true,
+        "host_listing_identical": true,
+        "manifest_hash_in_listing": true,
+        "manifest_identity": true,
+        "present": true,
+        "selected_predictions_committed": true,
+        "selection_rederived": true,
+        "val_predictions_all_epochs": true
+      },
+      "end_utc": "2026-11-30T00:05:41Z",
+      "execution_commit": "67890f5fb71fc428ed41acd1f013cdd63abed5c1",
+      "frozen_val_threshold": 0.7472309817092377,
+      "frozen_val_threshold_hex": "0x1.7e950f29ff90ap-1",
+      "group": "E06b",
+      "optimizer_steps_skipped": 0,
+      "run_id": "8a58f6af73b292ef",
+      "run_root": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_2026",
+      "run_root_files": 52,
+      "run_root_listing_sha256": "aba4bd2e22e0560cb5059e6426345c318f77ab6d812baac4d9341d80fb920202",
+      "seed": 2026,
+      "selected_epoch": 22,
+      "selected_predictions": {
+        "committed_copy": "outputs/audit/M10_RUNS/E06b_seed2026/evidence/detector/predictions_val_epoch22.parquet",
+        "path": "/media/ext_data/student20261_gpat_m10_detectors/E06b/seed_2026/detector/predictions_val_epoch22.parquet",
+        "sha256": "ffd1118c9e48c64f9e6b8c26203ced100f4e53e3a91619ed230e5eeeb5366da6"
+      },
+      "start_utc": "2026-11-29T23:48:22Z",
+      "status": "COMPLETED_AND_AUDITED",
+      "synthetic_bank_manifest_sha256": "e1dd3a2eaa990b05c54fa6bf2939e40a77697eb58ae19e7964ffa9aba042f88c",
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "val_acer": "1/478",
+      "val_acer_float": 0.0020920502092050207,
+      "val_auc": "18157/18164",
+      "val_auc_float": 0.9996146223298833
+    },
+    "m11": {
+      "checkpoint_file_sha256": "a6366025e978d1d089adb38376ebe52a7dfe1721cab88f31066f2d180c969b82",
+      "checks": {
+        "audit_pass": true,
+        "complete_and_firewall_clean": true,
+        "copies_equal_test_root": true,
+        "evaluator_source_as_bound": true,
+        "exec_clone_clean_at_activation": true,
+        "frozen_identity": true,
+        "gpu_and_env": true,
+        "mode_and_authority": true,
+        "r1_precision": true,
+        "scores_hash_ledger_provenance": true
+      },
+      "end_utc": "2026-12-02T05:50:25Z",
+      "evaluation_sha256": "5b61d855c43cc8ba1e01bdf231744a4c52577f62cc6c9fa682b671dfe335c05d",
+      "frames": 3027,
+      "frozen_val_threshold_hex": "0x1.7e950f29ff90ap-1",
+      "group": "E06b",
+      "inference_seconds": 4.378,
+      "run_id": "8a58f6af73b292ef",
+      "scores_path": "/media/ext_data/student20261_gpat_m11_test_eval/E06b/seed_2026/scores.parquet",
+      "scores_sha256": "af757bc281f5f14a790638fb92da97a227d7adff326af7f956f1b9f7e52d196e",
+      "seed": 2026,
+      "selected_epoch": 22,
+      "start_utc": "2026-12-02T05:50:16Z",
+      "track_id": "B_NATIVE_FULL_SECONDARY",
+      "videos": 379
+    }
+  }
+]
