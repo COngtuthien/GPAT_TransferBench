@@ -319,3 +319,100 @@ The report previews high-volume tables. The full CSVs and corresponding workbook
 {{T31}}
 {{T32}}
 {{T33}}
+
+# 21. Hardware-Independent Computational Complexity Analysis
+
+This chapter describes the architectural cost of the previous-work generators and of the shared downstream detector. It is a post-hoc architecture analysis, not an experiment. No model was trained or fine-tuned, no generator produced a scientific image, no face image, bank row, VAL record or TEST record was read, and no inference ran on data. Every forward pass used synthetic tensors with the frozen input shapes. Checkpoints were opened read-only to verify identity only. The machine-readable registry is `complexity/complexity_results.json`. An independent validator recomputes it and passes {{cx_validation}} checks (`complexity/audit/COMPLEXITY_VALIDATION.json`). Only four metrics are reported: parameters, multiply-accumulate operations (MACs), floating-point operations (FLOPs) and standardised weight size. Latency, throughput, GPU utilisation, memory use and energy are outside the scope.
+
+## A. Metric definitions
+
+Parameters are counted once per unique tensor. Shared tensors are de-duplicated. Registered buffers, such as normalisation running statistics and fixed FIR kernels, are reported separately and are not parameters.
+
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.parameters|P_{\mathrm{total}}=\sum_{\theta\in\mathcal{U}}\mathrm{numel}(\theta),\qquad P_{\mathrm{trainable}}=\sum_{\theta\in\mathcal{U}_{\mathrm{train}}}\mathrm{numel}(\theta)
+
+A MAC is one fused multiply-accumulate of a tensor contraction. For a convolution with output $H_{o}\times W_{o}\times C_{o}$, $g$ groups and a $K_h\times K_w$ kernel, and for a transposed convolution, which is counted from its input because inserted zeros are not multiplied:
+
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.macs.counted_operators.convolution|\mathrm{MACs}_{\mathrm{conv}}=N\,H_{o}\,W_{o}\,C_{o}\,\frac{C_{i}}{g}\,K_h\,K_w
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.macs.counted_operators.transposed_convolution|\mathrm{MACs}_{\mathrm{convT}}=N\,H_{i}\,W_{i}\,C_{i}\,\frac{C_{o}}{g}\,K_h\,K_w
+
+Matrix products of shape $(B, M, K)\times(B, K, N)$ and the PCGAN FIR filter `upfirdn2d` with up-sampling factors $u_x, u_y$ follow:
+
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.macs.counted_operators.matrix_product|\mathrm{MACs}_{\mathrm{mm}}=B\,M\,N\,K
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.macs.counted_operators.fir_filter|\mathrm{MACs}_{\mathrm{FIR}}=N\,C\,H_{o}\,W_{o}\,\frac{k_h}{u_y}\,\frac{k_w}{u_x}
+
+FLOPs count every floating-point operation inside the forward boundary. Each MAC is two FLOPs. Bias additions and all non-contraction arithmetic are added under fixed per-element rules: element-wise operations and activations count 1 per output element, and bilinear interpolation counts 7. Normalisation follows its defining formula, given below for inference with running statistics and for statistics computed in the forward pass. Here $n$ is the number of elements, $C$ the number of channels and $G$ the number of statistic groups.
+
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.flops|\mathrm{FLOPs}=2\,\mathrm{MACs}+F_{\mathrm{bias}}+F_{\mathrm{other}}
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.flops.normalization|F_{\mathrm{norm}}^{\mathrm{inference}}=4n+2C,\qquad F_{\mathrm{norm}}^{\mathrm{statistics}}=8n+4G
+
+Weight size is the storage of the parameters at a standard precision. It is not the size of a checkpoint file. A checkpoint can also hold discriminators, optimizer slots, exponential-moving-average copies and serialisation overhead (T40). Here 1 MB = $10^6$ bytes, and MiB ($2^{20}$ bytes) values are given separately in T36.
+
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#metrics.model_weight_size|S_{\mathrm{FP32}}=\frac{4\,P_{\mathrm{total}}}{10^{6}}\ \mathrm{MB},\qquad S_{\mathrm{FP16}}=\frac{2\,P_{\mathrm{total}}}{10^{6}}\ \mathrm{MB}
+
+PCGAN (E05) generates an image by encoding the source and target images with the shared encoder $E$ and decoding with the generator $G$. Its generation cost $\mathcal{C}$ (parameters, MACs or FLOPs) is therefore composed as follows, with the encoder parameters counted once:
+
+@eq outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml#boundaries.generation_forward|\mathcal{C}_{\mathrm{gen}}^{\mathrm{E05}}=2\,\mathcal{C}_{E}+\mathcal{C}_{G},\qquad P_{\mathrm{gen}}^{\mathrm{E05}}=P_{E}+P_{G}
+
+## B. Profiling protocol
+
+- **Convention.** All counts use convention GPAT-CPX-1 (`complexity/complexity_protocol.yaml`). It was fixed in the profiler before the reported run. Data movement, casts, integer index arithmetic and random-number generation count zero FLOPs. Random draws are reported separately; the E05 generator draws {{cx:E05/pcgan_generator/rng_elements/,}} noise values per image. A component is FULL_FORWARD only if every executed operator has a rule. Otherwise it would be labelled PARTIAL_SUPPORTED_OPS with the missing operators listed. All profiled components are FULL_FORWARD.
+- **Boundary.** One generation forward maps normalised input tensors to the raw floating-point synthetic image for one image at batch size 1. Image decoding, host-side landmark and offset-map construction, uint8 conversion, PNG encoding and file I/O are excluded. For E03 and E04, the generator network (the neural part) and the full generation forward (network plus trace warping and synthesis) are reported as separate rows. Training-only discriminators and auxiliary networks are separate rows that are never added to the generation cost.
+- **Inputs.** The inputs are 256 × 256 RGB tensors for E03 (image, live reference and registration image, NHWC), E04 (source, live reference and a two-channel offset map) and E05 (source and target, NCHW in [−1, 1]). For E06b and E06c the input is a 384-dimensional latent vector. The detector takes one 3 × 224 × 224 frame.
+- **Identity.** Each method was profiled in its own frozen execution clone and environment: TensorFlow 1.15.5 for E03 and E04, and PyTorch 2.12.1 for E05, E06b, E06c and the detector. The model-definition files are byte-identical to the report snapshot. Generator checkpoints for all three seeds, and all 24 selected detector checkpoints, were verified against the closure registries and loaded strictly into the profiled architecture (T40).
+- **Independent paths.** PyTorch counts come from an operator-level dispatcher recorder. They are cross-checked with `torch.utils.flop_counter` and with module-hook MAC formulas; the PCGAN CUDA extensions `fused_bias_act` and `upfirdn2d` are wrapped explicitly and validated numerically against their native reference implementations. TensorFlow counts come from a static-shape walk of every operation reachable from the output, cross-checked with the TensorFlow profiler. The validator recomputes every logged contraction from its shapes, re-derives ResNet-18 and the DSDG decoder in closed form, and matches the parameter constants frozen in the training code and the checkpoint contents.
+- **Hardware independence.** The counts depend only on the architecture, the input shapes, the executed operator graph and the convention. Everything except E05 ran on CPU. E05 executed only its forward pass on the GPU, because its compiled kernels have no CPU implementation; no timing, utilisation or memory value was recorded as a metric. TensorFlow counts describe the constructed graph before runtime rewriting. Graph optimisation can fuse or fold operators on a particular device without changing the counted model. Input-independent constant subgraphs are excluded from the per-image count; the E04 coordinate grid accounts for 655,360 FLOPs.
+- **Batch scaling.** MACs are exactly linear in the batch size. FLOPs are affine, because per-channel and weight-modulation terms do not depend on the batch. The DSDG production batch of 100 latent vectors costs exactly 100 times the single-image forward.
+
+## C. Comparison of methods
+
+T35 reports one row per method component. E00 has no generator. E01 and E02 are non-neural CPU pipelines with zero learned parameters. Their compute is not counted (Section E) and is shown as N/A, never as zero.
+
+{{T35}}
+
+Among the learned generators, the generation forward of E05 PCGAN is the largest per image, at {{cx:E05/pcgan_generation_forward/flops_G/.2f}} GFLOPs. E03 STDN follows at {{cx:E03/stdn_generation_forward/flops_G/.2f}} GFLOPs. E04, E06c and E06b are close to one another at {{cx:E04/physstd_generation_forward/flops_G/.2f}}, {{cx:E06c/dsdg_decoder_generation_forward/flops_G/.2f}} and {{cx:E06b/dsdg_decoder_generation_forward/flops_G/.2f}} GFLOPs. Parameter counts order the methods differently. The DSDG decoder has {{cx:E06c/dsdg_decoder_generation_forward/params_M/.3f}} M parameters, while STDN and the Physics-STD adaptation have {{cx:E03/stdn_generation_forward/params_M/.3f}} M and {{cx:E04/physstd_generation_forward/params_M/.3f}} M. Both of the latter apply convolutions at full 256 × 256 resolution.
+
+E06b and E06c share the same generation architecture and the same latent input. Their training differs: pairing, supervision, the attack classifier with two outputs or one, and the identity loss weight. Their generation cost is therefore identical. Not every trainable variable lies on the generation path. Of the {{cx:E03/stdn_generation_forward/params_total/,}} trainable STDN parameters, {{cx:E03/stdn_generation_forward/params_reached_by_forward/,}} are reached by the generation output. For E04 the figures are {{cx:E04/physstd_generation_forward/params_reached_by_forward/,}} of {{cx:E04/physstd_generation_forward/params_total/,}}. Parameters and weight sizes report the full generator. T36 gives the exact integers and binary (MiB) sizes.
+
+{{T36}}
+
+## D. Generator versus detector
+
+All 24 detector runs use one ResNet-18 architecture with a single-logit head: {{cx:SHARED/resnet18_detector/params_total/,}} parameters, {{cx:SHARED/resnet18_detector/macs_G/.3f}} GMACs and {{cx:SHARED/resnet18_detector/flops_G/.3f}} GFLOPs per 224 × 224 frame. Detector-side compute is therefore identical for every method and seed. The methods differ only upstream, in how the training bank is constructed.
+
+Per image, the generation forward costs {{cxr:E03/stdn_generation_forward/flops/.2f}} (E03), {{cxr:E04/physstd_generation_forward/flops/.2f}} (E04), {{cxr:E05/pcgan_generation_forward/flops/.2f}} (E05) and {{cxr:E06c/dsdg_decoder_generation_forward/flops/.2f}} (E06c and E06b) times the FLOPs of one detector forward (F35). These ratios compare architectures only. A generator runs once per synthetic image during offline bank construction, whereas the detector runs on every training and evaluation frame. The two quantities refer to different workloads and are not added. They also do not predict runtime on any device.
+
+Training-only modules (T37) exist only during generator training. The PCGAN image discriminator is the largest of them at {{cx:E05/pcgan_image_discriminator/flops_G/.2f}} GFLOPs. The DSDG identity network (LightCNN-29v2) is frozen and pretrained. It and the DSDG attack classifier lie outside the frozen generator optimizer, which updates only the two encoders and the decoder, so both have zero trainable parameters. The PCGAN patch co-occurrence discriminator is reported with parameters only, because its input is a random set of crops without one canonical shape.
+
+{{T37}}
+
+## E. Operator coverage and limitations
+
+T38 splits FLOPs by operator category. Contractions account for more than 98.7% of FLOPs in every generation and detector forward, so MACs and FLOPs order the components identically here. T39 lists executed operator types, invocations and the agreement with an independent counting path for every profiled component. No component has an unsupported operator.
+
+{{T38}}
+{{T39}}
+
+T40 separates checkpoint files from weight sizes. E05 checkpoints contain all four networks, so their file size is about 12.5 times the FP32 generation weights. TF1 bundles for E03 and E04 add discriminators and optimizer or moving-average state. The DSDG files hold only the decoder state, so their size is close to the FP32 weights.
+
+{{T40}}
+{{T41}}
+
+The analysis has the following limitations.
+
+1. **The convention determines FLOPs.** Transcendental functions count one FLOP per element, and normalisation counts its formula operations. Another convention can change the non-contraction FLOPs (at most 1.3% of any total here) but not the MACs.
+2. **E01 and E02 are not counted.** Their compute is not zero. E01 runs eight heterogeneous operators in LittleCMS, OpenCV, PIL and numpy. E02 applies nine 256 × 256 complex two-dimensional FFTs per image (three channels, each with two forward transforms and one inverse) together with element-wise amplitude substitution. These run in float64 numpy, whose mixed-radix pocketfft arithmetic is not established implementation-faithfully. The FFTs scale as $O(N\log N)$ in the number of pixels, but no total is reported.
+3. **TensorFlow graphs are counted as constructed.** Grappler and kernel fusion can change the executed kernels without changing the counted arithmetic.
+4. **E04 is a CONTROLLED_ADAPTATION.** Its counts describe the adaptation actually trained here, not the unreleased native Physics-STD configuration.
+5. **Counts are not runtime.** They imply no latency, throughput, memory or energy ranking, and no such measurement was made.
+
+## F. Figures
+
+{{F32}}
+{{F33}}
+{{F34}}
+{{F35}}
+{{F36}}
+
+## G. Interpretation
+
+The complexity values are descriptive properties of fixed architectures. They were not used to select, rank, modify or tune any method. No relationship between generator complexity and detector performance is claimed or tested. With eight methods, three seeds and many co-varying design differences, such an association could not be attributed to complexity. The TEST results in Chapter 10 are unchanged by this chapter and were not consulted to interpret it. The detector forward is identical across all 24 runs, so detection-time compute does not distinguish the methods. Any difference in end-to-end cost lies in offline bank construction, whose per-image architectural cost is given in T35. Future GPAT work remains governed by its own design-freeze and evaluation authorities. This chapter provides no evidence for or against any GPAT design choice.

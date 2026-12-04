@@ -1,0 +1,18 @@
+method,component,params_total,params_trainable,macs,flops,fp32_MB,input,coverage,note
+E03,Discriminator Disc/d1 (256 x 256),161282,161282,247726080,506268224,0.645128,"[[1, 256, 256, 3]]",Full forward,
+E03,Discriminator Disc/d2 (160 x 160),161282,161282,96768000,197761376,0.645128,"[[1, 160, 160, 3]]",Full forward,
+E03,Discriminator Disc/d3 (40 x 40),161282,161282,6048000,12360626,0.645128,"[[1, 40, 40, 3]]",Full forward,
+E04,Discriminator D1 (resize to 32),187297,187297,4073472,8264352,0.749188,"[[1, 256, 256, 3]]",Full forward,
+E04,Discriminator D2 (resize to 96),187297,187297,36661248,74374048,0.749188,"[[1, 256, 256, 3]]",Full forward,
+E04,Discriminator D3 (256),187297,187297,260702208,528878208,0.749188,"[[1, 256, 256, 3]]",Full forward,
+E04,"Discriminator D4 (256, synthesis branch)",187297,187297,260702208,528878208,0.749188,"[[1, 256, 256, 3]]",Full forward,
+E05,Image discriminator (ImageD),28859521,28859521,47023469056,94182027138,115.438084,"[[1, 3, 256, 256]]",Full forward,
+E05,Patch co-occurrence discriminator (PatchD),24522145,24522145,N/A,N/A,98.08858,[],Not profiled,"Training-only co-occurrence discriminator. Its input is a set of randomly scaled crops drawn per step, so no single canonical forward shape exists."
+E06c,Attack classifier (netCls),129,0,128,257,0.000516,"[[1, 128]]",Full forward,"Not in the generator optimizer (methods/dsdg/training_graph.py build_optimizer: Adam over netE_nir, netE_vis and netG only); used in the loss but never updated: 0 trainable."
+E06c,"Encoder (netE_vis, live)",11692640,11692640,1056440320,2125074304,46.77056,"[[1, 3, 256, 256]]",Full forward,
+E06c,"Encoder_s (netE_nir, spoof)",13790048,13790048,1058537472,2129268864,55.160192,"[[1, 3, 256, 256]]",Full forward,
+E06c,"LightCNN-29v2 identity network (netIP, frozen)",10475872,0,3617062912,7247102208,41.903488,"[[1, 1, 128, 128]]",Full forward,"Frozen pretrained LightCNN-29v2 (eval mode, not in the generator optimizer): 0 trainable."
+E06b,Attack classifier (netCls),258,0,256,514,0.001032,"[[1, 128]]",Full forward,"Not in the generator optimizer (methods/dsdg/training_graph.py build_optimizer: Adam over netE_nir, netE_vis and netG only); used in the loss but never updated: 0 trainable."
+E06b,"Encoder (netE_vis, live)",11692640,11692640,1056440320,2125074304,46.77056,"[[1, 3, 256, 256]]",Full forward,
+E06b,"Encoder_s (netE_nir, spoof)",13790048,13790048,1058537472,2129268864,55.160192,"[[1, 3, 256, 256]]",Full forward,
+E06b,"LightCNN-29v2 identity network (netIP, frozen)",10475872,0,3617062912,7247102208,41.903488,"[[1, 1, 128, 128]]",Full forward,"Frozen pretrained LightCNN-29v2 (eval mode, not in the generator optimizer): 0 trainable."

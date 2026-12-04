@@ -1361,5 +1361,195 @@
     "note": "The JSON registry maps detailed records to snapshot and digest.",
     "percent": [],
     "stats": []
+  },
+  "T35": {
+    "title": "Hardware-independent complexity comparison",
+    "path": "tables/csv/T35.csv",
+    "rows": 13,
+    "columns": [
+      "method",
+      "component",
+      "params_M",
+      "trainable_M",
+      "macs_G",
+      "flops_G",
+      "fp32_MB",
+      "fp16_MB",
+      "coverage"
+    ],
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml"
+    ],
+    "note": "One forward pass at batch size 1 under convention GPAT-CPX-1. 1 MB = 1,000,000 bytes. N/A is not zero: E00 has no generator, and E01/E02 are non-neural CPU pipelines whose compute is not counted. Rows of one method are separate boundaries and are never added together.",
+    "percent": [],
+    "stats": [],
+    "complexity": true
+  },
+  "T36": {
+    "title": "Exact complexity integers and binary sizes",
+    "path": "tables/csv/T36.csv",
+    "rows": 13,
+    "columns": [
+      "method",
+      "component",
+      "params_total",
+      "params_trainable",
+      "buffers",
+      "macs",
+      "flops",
+      "fp32_MiB"
+    ],
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ],
+    "note": "Exact integers from the registry. Buffers (normalisation statistics, FIR kernels) are not parameters. MiB = 1,048,576 bytes. The export adds FP32 bytes, random draws and input shapes.",
+    "percent": [],
+    "stats": [],
+    "thousands": [
+      "params_total",
+      "params_trainable",
+      "buffers",
+      "macs",
+      "flops"
+    ],
+    "complexity": true
+  },
+  "T37": {
+    "title": "Training-only discriminators and auxiliary networks",
+    "path": "tables/csv/T37.csv",
+    "rows": 17,
+    "columns": [
+      "method",
+      "component",
+      "params_total",
+      "params_trainable",
+      "macs",
+      "flops",
+      "fp32_MB",
+      "coverage"
+    ],
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ],
+    "note": "Used only during generator training; never part of the generation cost. Trainable means updated by the frozen training optimizer: the DSDG identity network (frozen, pretrained) and attack classifier are outside it (0 trainable). PCGAN PatchD is not profiled because its input is a random set of crops; its parameters come from the constructed module and the checkpoints.",
+    "percent": [],
+    "stats": [],
+    "thousands": [
+      "params_total",
+      "params_trainable",
+      "macs",
+      "flops"
+    ],
+    "complexity": true
+  },
+  "T38": {
+    "title": "FLOPs decomposition by operator category",
+    "path": "tables/csv/T38.csv",
+    "rows": 10,
+    "columns": [
+      "method",
+      "component",
+      "contraction_MF",
+      "bias_MF",
+      "normalization_MF",
+      "activation_MF",
+      "elementwise_MF",
+      "resampling_MF",
+      "reduction_MF",
+      "total_MF"
+    ],
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_operator_coverage.csv"
+    ],
+    "note": "MFLOPs (millions of FLOPs) per category; categories sum exactly to the total. Contractions are exactly 2 x MACs (convolution, transposed convolution, matrix products, FIR filtering); Bias holds bias additions inside or after them. The PCGAN fused bias-activation kernel is counted under Activation.",
+    "percent": [
+      "contraction_share"
+    ],
+    "stats": [],
+    "thousands": [
+      "contraction_MF",
+      "bias_MF",
+      "normalization_MF",
+      "activation_MF",
+      "elementwise_MF",
+      "resampling_MF",
+      "reduction_MF",
+      "total_MF"
+    ],
+    "complexity": true
+  },
+  "T39": {
+    "title": "Operator coverage and independent cross-checks",
+    "path": "tables/csv/T39.csv",
+    "rows": 27,
+    "columns": [
+      "method",
+      "component",
+      "framework",
+      "operator_types",
+      "invocations",
+      "unsupported",
+      "coverage",
+      "second_path",
+      "agreement"
+    ],
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_operator_coverage.csv"
+    ],
+    "note": "Operator types and invocations recorded inside the forward boundary. Agreement compares contraction counts with an independent counting path. TF discriminators are checked by recomputing every logged contraction from its shapes (Rules only).",
+    "percent": [],
+    "stats": [],
+    "thousands": [
+      "invocations"
+    ],
+    "complexity": true
+  },
+  "T40": {
+    "title": "Checkpoint identity and file size versus weight size",
+    "path": "tables/csv/T40.csv",
+    "rows": 6,
+    "columns": [
+      "method",
+      "artifact",
+      "seeds_verified",
+      "generator_params",
+      "fp32_weight_MB",
+      "checkpoint_file_MB",
+      "checkpoint_contents"
+    ],
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_model_registry.json",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ],
+    "note": "Checkpoint files are reference values only and are not weight sizes. The parameter column is the generation network (detector for the last row).",
+    "percent": [],
+    "stats": [],
+    "thousands": [
+      "seeds_verified",
+      "generator_params"
+    ],
+    "complexity": true
+  },
+  "T41": {
+    "title": "Not-applicable and non-neural classifications",
+    "path": "tables/csv/T41.csv",
+    "rows": 3,
+    "columns": [
+      "method",
+      "classification",
+      "parameters",
+      "reason"
+    ],
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_source_provenance.json"
+    ],
+    "note": "MACs and FLOPs are not applicable. They are not zero.",
+    "percent": [],
+    "stats": [],
+    "complexity": true
   }
 }

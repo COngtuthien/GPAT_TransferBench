@@ -1,0 +1,111 @@
+# GPAT-TransferBench v1.0 · previous-work computational-complexity protocol
+# Post-hoc architecture analysis. This is not a scientific experiment: no training, no generation of scientific
+# images, no TEST access, no inference on real data. The convention below was fixed in
+# scripts/profile_model_complexity.py before the reported profiling run. This file transcribes it, and
+# scripts/validate_complexity_results.py checks that the rule coefficients here equal the profiler's tables.
+schema: gpat_complexity_protocol_v1
+convention_id: GPAT-CPX-1
+status: FROZEN_FOR_REPORTED_RUN
+scope:
+  metrics: [parameters, macs, flops, model_weight_size]
+  excluded_metrics: [latency, fps, gpu_utilisation, measured_vram, energy, accuracy]
+  methods: [E00, E01, E02, E03, E04, E05, E06b, E06c]
+  shared_component: downstream ResNet-18 detector (24 frozen M10 runs, one architecture)
+data_policy:
+  inputs: synthetic tensors only (seeded normal or uniform values with the frozen shapes)
+  face_images_read: 0
+  bank_rows_read: 0
+  val_records_read: 0
+  test_records_read: 0
+  checkpoints: opened read-only for identity (SHA256, key/shape coverage, strict load into a fresh instance); never written; never used for a prediction on data
+  training_guards: optimizer construction and step, backward and torch.save raise in every PyTorch profiling process
+metrics:
+  parameters:
+    total: "P_total = sum over unique parameter tensors of numel(p); shared tensors are counted once (object identity and storage de-duplication)"
+    trainable: "P_trainable = parameters updated by the component's own training (requires_grad in PyTorch; the trainable-variable set of the training-mode graph in TF1)"
+    non_trainable: "P_total - P_trainable"
+    buffers: "registered buffers (BN running statistics and counters, fixed FIR kernels) and TF1 BN moving statistics, reported separately; never added to P_total"
+    unused_parameters: "TF1 variables not reached from the generation output are reported as parameters_reached_by_generation_forward"
+    independent_paths: ["named_parameters with storage de-duplication", "state_dict entries classified against named_buffers", "checkpoint state element count (params + persistent buffers)", "TF1 checkpoint index shapes"]
+  macs:
+    definition: "fused multiply-accumulate operations of tensor contractions in one forward pass at batch size 1"
+    counted_operators:
+      convolution: "MACs = N * H_out * W_out * C_out * (C_in / g) * K_h * K_w"
+      transposed_convolution: "MACs = N * H_in * W_in * C_in * (C_out / g) * K_h * K_w (every input element meets C_out/g * K_h * K_w taps; inserted zeros are not counted)"
+      matrix_product: "MACs = B * M * N * K (mm, addmm, bmm, baddbmm, MatMul, BatchMatMul, rgb_to_yuv tensordot)"
+      fir_filter: "upfirdn2d: MACs = N * C * H_out * W_out * (k_h / u_y) * (k_w / u_x); exact for k divisible by the up factor; taps on zero padding count as in a zero-padded convolution"
+    bias_additions: not MACs (counted as FLOPs)
+  flops:
+    definition: "all floating-point arithmetic inside the declared forward boundary"
+    one_mac_equals_flops: 2
+    rules_per_output_element:
+      bias_addition: 1
+      elementwise_arithmetic: 1        # add, sub, mul, div, neg, reciprocal, pow, square, sqrt, rsqrt, exp, log, floor, ceil, abs, min, max, comparisons
+      transcendental: 1                # exp, log, sigmoid, tanh, erf, rsqrt: one operation per element by declaration
+      activation: 1                    # relu, leaky_relu, sigmoid, tanh, elu
+      fused_bias_leaky_relu: "3 (bias, activation, gain) or 2 without bias"
+      lerp_addcmul_addcdiv: 2
+      clip_by_value_tf: 2              # minimum + maximum
+      squared_difference_tf: 2
+      add_n_tf: "(inputs - 1)"
+      bilinear_interpolation: 7        # 4 weighted taps: 4 multiplications + 3 additions
+      nearest_interpolation: 0
+      max_pool: "K_h * K_w - 1 comparisons"
+      avg_pool: "K_h * K_w (K^2 - 1 additions + 1 division)"
+      adaptive_avg_pool: "input elements (additions + divisions)"
+    reductions:
+      sum: "n_in - n_out"
+      mean: "n_in"
+      max_min: "n_in - n_out"
+      variance: "3 n_in"
+    normalization:
+      inference_with_running_statistics: "2 n (subtract, multiply) + 2 n affine + 2 C (eps addition, rsqrt)"
+      statistics_computed (instance, layer, group, batch-training): "4 n statistics + 2 n normalise + 2 n affine (if affine) + 4 G"
+    zero_flop_operators: "views, reshapes, permutes, copies, concatenation, slicing, indexing and gather, padding, dtype casts, allocation, fill, nearest up-sampling, eval-mode dropout, profiler annotations"
+    integer_arithmetic: "0 FLOPs (index and shape arithmetic on integer tensors); reported as category integer"
+    random_number_generation: "0 FLOPs; the number of random draws is reported as rng_elements"
+    tf_input_independent_constant_subgraphs: "ops that depend on no placeholder and no variable (coordinate grids, shape arithmetic) are evaluated once by TF constant folding; excluded from the per-image count and reported separately"
+  coverage_status:
+    FULL_FORWARD: "every executed operator inside the boundary has a rule"
+    PARTIAL_SUPPORTED_OPS: "at least one executed operator has no rule; the operator, its module and its invocation count are listed; the total is a subtotal and is never shown as a complete FLOP count"
+    NOT_COMPARABLE: "a count under a different or incomplete convention"
+    NOT_APPLICABLE_NO_GENERATOR: "E00 has no generator"
+    NOT_APPLICABLE_NON_NEURAL: "E01/E02 non-learned CPU image transforms; no audited arithmetic-count convention exists for their library operators; compute is NOT zero"
+    NOT_PROFILED_TRAINING_ONLY: "training-only module without a single canonical forward shape (parameters still reported)"
+  model_weight_size:
+    fp32_bytes: "4 * P_total"
+    fp16_bytes: "2 * P_total"
+    actual_bytes: "sum over unique parameter tensors of numel * element_size (all loaded parameters are float32)"
+    buffers_bytes: "reported separately with each buffer's own element size (int64 counters are 8 bytes)"
+    megabyte: "1 MB = 1,000,000 bytes; MiB = 1,048,576 bytes reported separately"
+    checkpoint_file_size: "reference field only; a checkpoint can hold discriminators, optimizer slots, EMA shadows and pickling overhead"
+boundaries:
+  generation_forward: "normalised input tensors -> raw floating-point synthetic image tensor for ONE synthetic image"
+  excluded_everywhere: ["image decoding and normalisation", "host-side landmark or offset-map construction (numpy, matplotlib, SciPy)", "uint8 conversion and PNG encoding", "file I/O"]
+  generation_network: "the neural network alone (E03 model.Gen ops reached by s, b, C, T; E04 network.generator ops reached by the synthesis; E05 encoder and generator separately)"
+  training_only: "discriminators and auxiliary modules; never added to generation cost"
+input_shapes:
+  E03: {img: [1, 256, 256, 3], img_live: [1, 256, 256, 3], reg: [1, 256, 256, 3], layout: NHWC, dtype: float32}
+  E04: {source: [1, 256, 256, 3], live: [1, 256, 256, 3], offsets: [1, 256, 256, 2], layout: NHWC, dtype: float32}
+  E05: {x_src: [1, 3, 256, 256], x_tgt: [1, 3, 256, 256], layout: NCHW, dtype: float32, range: "[-1, 1]"}
+  E06b: {z: [1, 384], composition: "cat(noise_s, noise, noise), hdim 128", production_batch: 100}
+  E06c: {z: [1, 384], composition: "cat(noise_s, noise, noise), hdim 128", production_batch: 100}
+  detector: {image: [1, 3, 224, 224], layout: NCHW, dtype: float32}
+batch_size: 1
+batch_scaling_rule: "MACs exactly linear in N; FLOPs affine in N (batch-independent per-channel and weight-modulation terms)"
+profilers:
+  pytorch: "TorchDispatchMode recorder over every aten operator with GPAT-CPX-1 rules; compiled-extension wrappers for fused_bias_act and upfirdn2d (pybind kernels bypass the dispatcher)"
+  pytorch_independent_b: "torch.utils.flop_counter.FlopCounterMode (contraction operators, 2 FLOPs per MAC, bias excluded)"
+  pytorch_independent_c: "module forward hooks computing MACs from layer hyper-parameters (nn.Conv*, nn.Linear, EqualConv2d, EqualLinear, ModulatedConv2d, Blur, Upsample, Downsample)"
+  tensorflow: "static-shape walk of every op reachable from the fetched output in the constructed TF1 graph (pre-Grappler)"
+  tensorflow_independent_b: "tf.compat.v1.profiler float_operation statistics on the pruned sub-graph (registered op types only)"
+devices:
+  cpu: [detector, E03, E04, E06b, E06c, fixtures]
+  cuda: [E05]
+  cuda_reason: "the qualified PCGAN runtime uses compiled fused_bias_act and upfirdn2d CUDA kernels that cannot execute on CPU; the GPU only executes the forward; no timing, utilisation or memory is measured"
+hardware_independence: >-
+  The counts depend on architecture, input shapes, the executed operator graph and this convention. They do not depend
+  on clock speed, utilisation, memory or kernel scheduling. PyTorch eager graphs are identical on CPU and GPU for these
+  models; the E05 CUDA kernels are counted by their mathematical definition, validated against the native reference
+  implementation. TF1 counts refer to the constructed graph; runtime rewrites (constant folding, operator fusion,
+  batch-norm folding) can change the executed kernel set on a given device without changing the counted model.

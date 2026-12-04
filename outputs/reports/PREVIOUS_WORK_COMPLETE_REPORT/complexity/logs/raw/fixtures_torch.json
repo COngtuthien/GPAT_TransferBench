@@ -1,0 +1,374 @@
+{
+ "schema": "gpat_complexity_raw_v1",
+ "convention": "GPAT-CPX-1",
+ "script_version": "1.0.0",
+ "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+ "target": "fixtures_torch",
+ "method": null,
+ "repo": null,
+ "repo_head": null,
+ "argv": [
+  "/home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py",
+  "fixtures_torch",
+  "--out",
+  "/home/student20261/workdir/complexity_profiling_20261205_final/raw/fixtures_torch.json"
+ ],
+ "environment": {
+  "python": "3.11.16",
+  "executable": "/home/student20261/workdir/envs/gpat-m8-downstream/bin/python",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor_count": 20,
+  "CUDA_VISIBLE_DEVICES": "",
+  "torch": "2.12.1+cu130",
+  "numpy": "2.4.6"
+ },
+ "data_access": {
+  "face_images": 0,
+  "bank_rows": 0,
+  "val_records": 0,
+  "test_records": 0,
+  "checkpoint_writes": 0,
+  "inputs": "synthetic tensors only"
+ },
+ "wall_seconds_not_a_metric": 1.191,
+ "cases": [
+  {
+   "case": "conv3x3_bias_n1_h32",
+   "input": [
+    1,
+    8,
+    32,
+    32
+   ],
+   "macs": 1179648,
+   "expected_macs": 1179648,
+   "flops": 2375680,
+   "expected_flops": 2375680,
+   "flop_counter_mode": 2359296,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "conv3x3_bias_n2_h32",
+   "input": [
+    2,
+    8,
+    32,
+    32
+   ],
+   "macs": 2359296,
+   "expected_macs": 2359296,
+   "flops": 4751360,
+   "expected_flops": 4751360,
+   "flop_counter_mode": 4718592,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "conv3x3_bias_n1_h64",
+   "input": [
+    1,
+    8,
+    64,
+    64
+   ],
+   "macs": 4718592,
+   "expected_macs": 4718592,
+   "flops": 9502720,
+   "expected_flops": 9502720,
+   "flop_counter_mode": 9437184,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "grouped_conv_g4_stride2",
+   "input": [
+    1,
+    8,
+    32,
+    32
+   ],
+   "macs": 73728,
+   "expected_macs": 73728,
+   "flops": 147456,
+   "expected_flops": 147456,
+   "flop_counter_mode": 147456,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "depthwise_conv",
+   "input": [
+    1,
+    8,
+    32,
+    32
+   ],
+   "macs": 73728,
+   "expected_macs": 73728,
+   "flops": 147456,
+   "expected_flops": 147456,
+   "flop_counter_mode": 147456,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "conv_transpose_4x4_s2",
+   "input": [
+    1,
+    8,
+    16,
+    16
+   ],
+   "macs": 131072,
+   "expected_macs": 131072,
+   "flops": 262144,
+   "expected_flops": 262144,
+   "flop_counter_mode": 262144,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "linear_bias",
+   "input": [
+    1,
+    384
+   ],
+   "macs": 3145728,
+   "expected_macs": 3145728,
+   "flops": 6299648,
+   "expected_flops": 6299648,
+   "flop_counter_mode": 6291456,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "linear_bias_n4",
+   "input": [
+    4,
+    384
+   ],
+   "macs": 12582912,
+   "expected_macs": 12582912,
+   "flops": 25198592,
+   "expected_flops": 25198592,
+   "flop_counter_mode": 25165824,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "batchnorm_eval",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 65568,
+   "expected_flops": 65568,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "instancenorm_no_affine",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 98368,
+   "expected_flops": 98368,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "relu",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 16384,
+   "expected_flops": 16384,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "leaky_relu",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 16384,
+   "expected_flops": 16384,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "sigmoid",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 16384,
+   "expected_flops": 16384,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "maxpool3x3_s2",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 32768,
+   "expected_flops": 32768,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "avgpool2",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 16384,
+   "expected_flops": 16384,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "adaptive_avgpool_1x1",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 16384,
+   "expected_flops": 16384,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "upsample_nearest",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 0,
+   "expected_flops": 0,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "upsample_bilinear",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 458752,
+   "expected_flops": 458752,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "elementwise_chain_and_sum",
+   "input": [
+    1,
+    16,
+    32,
+    32
+   ],
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 64512,
+   "expected_flops": 64512,
+   "flop_counter_mode": 0,
+   "flop_counter_equals_2xmacs": true,
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  }
+ ],
+ "resolution_scaling": {
+  "h32": 1179648,
+  "h64": 4718592,
+  "ratio_is_4": true
+ },
+ "unsupported_operator_detection": {
+  "probe": "torch.fft.rfft2 (no GPAT-CPX-1 rule)",
+  "coverage_status": "PARTIAL_SUPPORTED_OPS",
+  "unsupported": [
+   "aten._fft_r2c"
+  ]
+ },
+ "all_pass": true,
+ "training_guards": {
+  "installed": true,
+  "note": "optimizer construction/step, backward and torch.save raise in this process",
+  "triggered": 0
+ }
+}

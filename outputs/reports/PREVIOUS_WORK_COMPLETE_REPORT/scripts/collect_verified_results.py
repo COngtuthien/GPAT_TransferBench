@@ -417,13 +417,17 @@ def collect():
             register(p)
     table(24,'Source and provenance registry',
           [dict(source=k,**v) for k,v in sorted(SOURCES.items())],[m10,m11,m12],['source','sha256'],'The JSON registry maps detailed records to snapshot and digest.')
+    # Complexity tables come after T24, so the frozen bec9331 source registry stays unchanged (see complexity_tables).
+    from complexity_tables import add_complexity_tables
+    complexity_sources=add_complexity_tables(table,TABLES)
     writecsv('data/all_verified_metrics.csv',metrics)
     dump('data/experiment_registry.json',runs)
     dump('tables/table_manifest.json',TABLES)
     dump('data/report_data.json',dict(methods=methods,dataset=dataset,generators=generators,banks=banks,quality=quality,detector=runs,
          val=val,selection=selection,video=video,frame=frame,summary=summaries,frame_summary=framemean,datasets=datasets,attack=attackmean,
          raw=rawmean,ci=ci,delta=delta,population=c12['population'],cross=readcsv(cross),missing=missing,archive=archive,metric_count=len(metrics)))
-    dump('data/source_provenance.json',dict(snapshot_commit=BASE,sources=SOURCES,tables=TABLES,archive=archive))
+    dump('data/source_provenance.json',dict(snapshot_commit=BASE,sources=SOURCES,tables=TABLES,archive=archive,
+                                            complexity_sources=complexity_sources))
     wb=Workbook()
     wb.remove(wb.active)
     for key,tab in sorted(TABLES.items()):
@@ -445,6 +449,12 @@ def collect():
                 for cell in list(sheet.columns)[c.column-1][1:]:
                     if isinstance(cell.value,(int,float)):
                         cell.number_format='0.000%'
+            elif tab.get('complexity'):
+                for cell in list(sheet.columns)[c.column-1][1:]:
+                    if isinstance(cell.value,int):
+                        cell.number_format='#,##0'
+                    elif isinstance(cell.value,float):
+                        cell.number_format='#,##0.000'
     wb.save(OUT/'tables/xlsx/Previous_Work_Verified_Tables.xlsx')
 
 if __name__=='__main__':

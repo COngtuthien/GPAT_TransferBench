@@ -46,7 +46,8 @@ Results</a></li><li><a href="#cross-method-comparisons">11. Cross-Method Compari
 and Bootstrap Uncertainty</a></li><li><a href="#statistical-and-scientific-interpretation">15. Statistical and
 Scientific Interpretation</a></li><li><a href="#limitations-and-threats-to-validity">16. Limitations and Threats
 to Validity</a></li><li><a href="#research-conclusions">17. Research Conclusions</a></li><li><a href="#reproducibility-and-scientific-provenance">18. Reproducibility
-and Scientific Provenance</a></li><li><a href="#references">19. References</a></li><li><a href="#technical-appendices">20. Technical Appendices</a></li></ul></nav>
+and Scientific Provenance</a></li><li><a href="#references">19. References</a></li><li><a href="#technical-appendices">20. Technical Appendices</a></li><li><a href="#hardware-independent-computational-complexity-analysis">21.
+Hardware-Independent Computational Complexity Analysis</a></li></ul></nav>
 <main><h1 id="executive-scientific-summary">1. Executive Scientific
 Summary</h1>
 <p>GPAT-TransferBench v1.0 evaluated one real-only reference and seven
@@ -7267,4 +7268,1449 @@ videos.</p>
 <p><a href="tables/csv/T33.csv">Full T33 CSV</a> · 48 records · <a
 href="data/source_provenance.json">Source registry</a>. Preview shows
 the first 20 records.</p>
+<h1 id="hardware-independent-computational-complexity-analysis">21.
+Hardware-Independent Computational Complexity Analysis</h1>
+<p>This chapter describes the architectural cost of the previous-work
+generators and of the shared downstream detector. It is a post-hoc
+architecture analysis, not an experiment. No model was trained or
+fine-tuned, no generator produced a scientific image, no face image,
+bank row, VAL record or TEST record was read, and no inference ran on
+data. Every forward pass used synthetic tensors with the frozen input
+shapes. Checkpoints were opened read-only to verify identity only. The
+machine-readable registry is
+<code>complexity/complexity_results.json</code>. An independent
+validator recomputes it and passes 271/271 checks
+(<code>complexity/audit/COMPLEXITY_VALIDATION.json</code>). Only four
+metrics are reported: parameters, multiply-accumulate operations (MACs),
+floating-point operations (FLOPs) and standardised weight size. Latency,
+throughput, GPU utilisation, memory use and energy are outside the
+scope.</p>
+<h2 id="a.-metric-definitions">A. Metric definitions</h2>
+<p>Parameters are counted once per unique tensor. Shared tensors are
+de-duplicated. Registered buffers, such as normalisation running
+statistics and fixed FIR kernels, are reported separately and are not
+parameters.</p>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>θ</mi><mo>∈</mo><mi mathvariant="script">𝒰</mi></mrow></munder><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>θ</mi><mo>∈</mo><msub><mi mathvariant="script">𝒰</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></munder><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>29</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_{\mathrm{total}}=\sum_{\theta\in\mathcal{U}}\mathrm{numel}(\theta),\qquad P_{\mathrm{trainable}}=\sum_{\theta\in\mathcal{U}_{\mathrm{train}}}\mathrm{numel}(\theta)\qquad (29)</annotation></semantics></math></div>
+<p>A MAC is one fused multiply-accumulate of a tensor contraction. For a
+convolution with output
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>o</mi></msub><mo>×</mo><msub><mi>W</mi><mi>o</mi></msub><mo>×</mo><msub><mi>C</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">H_{o}\times W_{o}\times C_{o}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+groups and a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>h</mi></msub><mo>×</mo><msub><mi>K</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">K_h\times K_w</annotation></semantics></math>
+kernel, and for a transposed convolution, which is counted from its
+input because inserted zeros are not multiplied:</p>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">s</mi></mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">v</mi></mrow></msub><mo>=</mo><mi>N</mi><mspace width="0.167em"></mspace><msub><mi>H</mi><mi>o</mi></msub><mspace width="0.167em"></mspace><msub><mi>W</mi><mi>o</mi></msub><mspace width="0.167em"></mspace><msub><mi>C</mi><mi>o</mi></msub><mspace width="0.167em"></mspace><mfrac><msub><mi>C</mi><mi>i</mi></msub><mi>g</mi></mfrac><mspace width="0.167em"></mspace><msub><mi>K</mi><mi>h</mi></msub><mspace width="0.167em"></mspace><msub><mi>K</mi><mi>w</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{MACs}_{\mathrm{conv}}=N\,H_{o}\,W_{o}\,C_{o}\,\frac{C_{i}}{g}\,K_h\,K_w\qquad (30)</annotation></semantics></math></div>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">s</mi></mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">T</mi></mrow></msub><mo>=</mo><mi>N</mi><mspace width="0.167em"></mspace><msub><mi>H</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>W</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi>C</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mfrac><msub><mi>C</mi><mi>o</mi></msub><mi>g</mi></mfrac><mspace width="0.167em"></mspace><msub><mi>K</mi><mi>h</mi></msub><mspace width="0.167em"></mspace><msub><mi>K</mi><mi>w</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>31</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{MACs}_{\mathrm{convT}}=N\,H_{i}\,W_{i}\,C_{i}\,\frac{C_{o}}{g}\,K_h\,K_w\qquad (31)</annotation></semantics></math></div>
+<p>Matrix products of shape
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(B, M, K)\times(B, K, N)</annotation></semantics></math>
+and the PCGAN FIR filter <code>upfirdn2d</code> with up-sampling factors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>,</mo><msub><mi>u</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">u_x, u_y</annotation></semantics></math>
+follow:</p>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">s</mi></mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mi>B</mi><mspace width="0.167em"></mspace><mi>M</mi><mspace width="0.167em"></mspace><mi>N</mi><mspace width="0.167em"></mspace><mi>K</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{MACs}_{\mathrm{mm}}=B\,M\,N\,K\qquad (32)</annotation></semantics></math></div>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">s</mi></mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">R</mi></mrow></msub><mo>=</mo><mi>N</mi><mspace width="0.167em"></mspace><mi>C</mi><mspace width="0.167em"></mspace><msub><mi>H</mi><mi>o</mi></msub><mspace width="0.167em"></mspace><msub><mi>W</mi><mi>o</mi></msub><mspace width="0.167em"></mspace><mfrac><msub><mi>k</mi><mi>h</mi></msub><msub><mi>u</mi><mi>y</mi></msub></mfrac><mspace width="0.167em"></mspace><mfrac><msub><mi>k</mi><mi>w</mi></msub><msub><mi>u</mi><mi>x</mi></msub></mfrac><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>33</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{MACs}_{\mathrm{FIR}}=N\,C\,H_{o}\,W_{o}\,\frac{k_h}{u_y}\,\frac{k_w}{u_x}\qquad (33)</annotation></semantics></math></div>
+<p>FLOPs count every floating-point operation inside the forward
+boundary. Each MAC is two FLOPs. Bias additions and all non-contraction
+arithmetic are added under fixed per-element rules: element-wise
+operations and activations count 1 per output element, and bilinear
+interpolation counts 7. Normalisation follows its defining formula,
+given below for inference with running statistics and for statistics
+computed in the forward pass. Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is the number of elements,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+the number of channels and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+the number of statistic groups.</p>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">s</mi></mrow><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">s</mi></mrow><mo>+</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>34</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{FLOPs}=2\,\mathrm{MACs}+F_{\mathrm{bias}}+F_{\mathrm{other}}\qquad (34)</annotation></semantics></math></div>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo>=</mo><mn>4</mn><mi>n</mi><mo>+</mo><mn>2</mn><mi>C</mi><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>F</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mo>=</mo><mn>8</mn><mi>n</mi><mo>+</mo><mn>4</mn><mi>G</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>35</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{\mathrm{norm}}^{\mathrm{inference}}=4n+2C,\qquad F_{\mathrm{norm}}^{\mathrm{statistics}}=8n+4G\qquad (35)</annotation></semantics></math></div>
+<p>Weight size is the storage of the parameters at a standard precision.
+It is not the size of a checkpoint file. A checkpoint can also hold
+discriminators, optimizer slots, exponential-moving-average copies and
+serialisation overhead (T40). Here 1 MB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^6</annotation></semantics></math>
+bytes, and MiB
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>20</mn></msup><annotation encoding="application/x-tex">2^{20}</annotation></semantics></math>
+bytes) values are given separately in T36.</p>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mn mathvariant="normal">32</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>4</mn><mspace width="0.167em"></mspace><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow><msup><mn>10</mn><mn>6</mn></msup></mfrac><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">B</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mn mathvariant="normal">16</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em"></mspace><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow><msup><mn>10</mn><mn>6</mn></msup></mfrac><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">B</mi></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>36</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_{\mathrm{FP32}}=\frac{4\,P_{\mathrm{total}}}{10^{6}}\ \mathrm{MB},\qquad S_{\mathrm{FP16}}=\frac{2\,P_{\mathrm{total}}}{10^{6}}\ \mathrm{MB}\qquad (36)</annotation></semantics></math></div>
+<p>PCGAN (E05) generates an image by encoding the source and target
+images with the shared encoder
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+and decoding with the generator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+Its generation cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math>
+(parameters, MACs or FLOPs) is therefore composed as follows, with the
+encoder parameters counted once:</p>
+<div class="math-scroll" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="script">𝒞</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow><mrow><mi mathvariant="normal">E</mi><mn mathvariant="normal">05</mn></mrow></msubsup><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><msub><mi mathvariant="script">𝒞</mi><mi>E</mi></msub><mo>+</mo><msub><mi mathvariant="script">𝒞</mi><mi>G</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>P</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow><mrow><mi mathvariant="normal">E</mi><mn mathvariant="normal">05</mn></mrow></msubsup><mo>=</mo><msub><mi>P</mi><mi>E</mi></msub><mo>+</mo><msub><mi>P</mi><mi>G</mi></msub><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>37</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{C}_{\mathrm{gen}}^{\mathrm{E05}}=2\,\mathcal{C}_{E}+\mathcal{C}_{G},\qquad P_{\mathrm{gen}}^{\mathrm{E05}}=P_{E}+P_{G}\qquad (37)</annotation></semantics></math></div>
+<h2 id="b.-profiling-protocol">B. Profiling protocol</h2>
+<ul>
+<li><strong>Convention.</strong> All counts use convention GPAT-CPX-1
+(<code>complexity/complexity_protocol.yaml</code>). It was fixed in the
+profiler before the reported run. Data movement, casts, integer index
+arithmetic and random-number generation count zero FLOPs. Random draws
+are reported separately; the E05 generator draws 196,608 noise values
+per image. A component is FULL_FORWARD only if every executed operator
+has a rule. Otherwise it would be labelled PARTIAL_SUPPORTED_OPS with
+the missing operators listed. All profiled components are
+FULL_FORWARD.</li>
+<li><strong>Boundary.</strong> One generation forward maps normalised
+input tensors to the raw floating-point synthetic image for one image at
+batch size 1. Image decoding, host-side landmark and offset-map
+construction, uint8 conversion, PNG encoding and file I/O are excluded.
+For E03 and E04, the generator network (the neural part) and the full
+generation forward (network plus trace warping and synthesis) are
+reported as separate rows. Training-only discriminators and auxiliary
+networks are separate rows that are never added to the generation
+cost.</li>
+<li><strong>Inputs.</strong> The inputs are 256 × 256 RGB tensors for
+E03 (image, live reference and registration image, NHWC), E04 (source,
+live reference and a two-channel offset map) and E05 (source and target,
+NCHW in [−1, 1]). For E06b and E06c the input is a 384-dimensional
+latent vector. The detector takes one 3 × 224 × 224 frame.</li>
+<li><strong>Identity.</strong> Each method was profiled in its own
+frozen execution clone and environment: TensorFlow 1.15.5 for E03 and
+E04, and PyTorch 2.12.1 for E05, E06b, E06c and the detector. The
+model-definition files are byte-identical to the report snapshot.
+Generator checkpoints for all three seeds, and all 24 selected detector
+checkpoints, were verified against the closure registries and loaded
+strictly into the profiled architecture (T40).</li>
+<li><strong>Independent paths.</strong> PyTorch counts come from an
+operator-level dispatcher recorder. They are cross-checked with
+<code>torch.utils.flop_counter</code> and with module-hook MAC formulas;
+the PCGAN CUDA extensions <code>fused_bias_act</code> and
+<code>upfirdn2d</code> are wrapped explicitly and validated numerically
+against their native reference implementations. TensorFlow counts come
+from a static-shape walk of every operation reachable from the output,
+cross-checked with the TensorFlow profiler. The validator recomputes
+every logged contraction from its shapes, re-derives ResNet-18 and the
+DSDG decoder in closed form, and matches the parameter constants frozen
+in the training code and the checkpoint contents.</li>
+<li><strong>Hardware independence.</strong> The counts depend only on
+the architecture, the input shapes, the executed operator graph and the
+convention. Everything except E05 ran on CPU. E05 executed only its
+forward pass on the GPU, because its compiled kernels have no CPU
+implementation; no timing, utilisation or memory value was recorded as a
+metric. TensorFlow counts describe the constructed graph before runtime
+rewriting. Graph optimisation can fuse or fold operators on a particular
+device without changing the counted model. Input-independent constant
+subgraphs are excluded from the per-image count; the E04 coordinate grid
+accounts for 655,360 FLOPs.</li>
+<li><strong>Batch scaling.</strong> MACs are exactly linear in the batch
+size. FLOPs are affine, because per-channel and weight-modulation terms
+do not depend on the batch. The DSDG production batch of 100 latent
+vectors costs exactly 100 times the single-image forward.</li>
+</ul>
+<h2 id="c.-comparison-of-methods">C. Comparison of methods</h2>
+<p>T35 reports one row per method component. E00 has no generator. E01
+and E02 are non-neural CPU pipelines with zero learned parameters. Their
+compute is not counted (Section E) and is shown as N/A, never as
+zero.</p>
+<p><strong>T35. Hardware-independent complexity comparison</strong></p>
+<p>One forward pass at batch size 1 under convention GPAT-CPX-1. 1 MB =
+1,000,000 bytes. N/A is not zero: E00 has no generator, and E01/E02 are
+non-neural CPU pipelines whose compute is not counted. Rows of one
+method are separate boundaries and are never added together.</p>
+<div class="table-scroll" tabindex="0"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Component</th>
+<th>Parameters (M)</th>
+<th>Trainable (M)</th>
+<th>MACs (G)</th>
+<th>FLOPs (G)</th>
+<th>FP32 weights (MB)</th>
+<th>FP16 weights (MB)</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E00</td>
+<td>No generator</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A: no generator</td>
+</tr>
+<tr>
+<td>E01</td>
+<td>Augmentation pipeline (8 operators)</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>N/A: non-neural</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>FFT amplitude substitution</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>N/A: non-neural</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Generator network</td>
+<td>0.812</td>
+<td>0.812</td>
+<td>11.723</td>
+<td>23.734</td>
+<td>3.248</td>
+<td>1.624</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Generation forward</td>
+<td>0.812</td>
+<td>0.812</td>
+<td>11.723</td>
+<td>23.740</td>
+<td>3.248</td>
+<td>1.624</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generator network</td>
+<td>1.015</td>
+<td>1.015</td>
+<td>9.192</td>
+<td>18.506</td>
+<td>4.059</td>
+<td>2.029</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generation forward</td>
+<td>1.015</td>
+<td>1.015</td>
+<td>9.192</td>
+<td>18.520</td>
+<td>4.059</td>
+<td>2.029</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Encoder E</td>
+<td>0.930</td>
+<td>0.930</td>
+<td>1.637</td>
+<td>3.299</td>
+<td>3.720</td>
+<td>1.860</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generator G</td>
+<td>3.699</td>
+<td>3.699</td>
+<td>32.810</td>
+<td>65.871</td>
+<td>14.797</td>
+<td>7.398</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generation forward (2E + G)</td>
+<td>4.629</td>
+<td>4.629</td>
+<td>36.084</td>
+<td>72.469</td>
+<td>18.517</td>
+<td>9.258</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Generation forward (Decoder_s)</td>
+<td>19.887</td>
+<td>19.887</td>
+<td>9.264</td>
+<td>18.575</td>
+<td>79.550</td>
+<td>39.775</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Generation forward (Decoder_s)</td>
+<td>19.887</td>
+<td>19.887</td>
+<td>9.264</td>
+<td>18.575</td>
+<td>79.550</td>
+<td>39.775</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>Detector</td>
+<td>ResNet-18 detector</td>
+<td>11.177</td>
+<td>11.177</td>
+<td>1.814</td>
+<td>3.642</td>
+<td>44.708</td>
+<td>22.354</td>
+<td>Full forward</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/csv/T35.csv">Full T35 CSV</a> · 13 records · <a
+href="data/source_provenance.json">Source registry</a>.</p>
+<p>Among the learned generators, the generation forward of E05 PCGAN is
+the largest per image, at 72.47 GFLOPs. E03 STDN follows at 23.74
+GFLOPs. E04, E06c and E06b are close to one another at 18.52, 18.57 and
+18.57 GFLOPs. Parameter counts order the methods differently. The DSDG
+decoder has 19.887 M parameters, while STDN and the Physics-STD
+adaptation have 0.812 M and 1.015 M. Both of the latter apply
+convolutions at full 256 × 256 resolution.</p>
+<p>E06b and E06c share the same generation architecture and the same
+latent input. Their training differs: pairing, supervision, the attack
+classifier with two outputs or one, and the identity loss weight. Their
+generation cost is therefore identical. Not every trainable variable
+lies on the generation path. Of the 811,981 trainable STDN parameters,
+663,436 are reached by the generation output. For E04 the figures are
+921,901 of 1,014,714. Parameters and weight sizes report the full
+generator. T36 gives the exact integers and binary (MiB) sizes.</p>
+<p><strong>T36. Exact complexity integers and binary sizes</strong></p>
+<p>Exact integers from the registry. Buffers (normalisation statistics,
+FIR kernels) are not parameters. MiB = 1,048,576 bytes. The export adds
+FP32 bytes, random draws and input shapes.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Component</th>
+<th>Parameters</th>
+<th>Trainable</th>
+<th>Buffer elements</th>
+<th>MACs</th>
+<th>FLOPs</th>
+<th>FP32 weights (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E00</td>
+<td>No generator</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>E01</td>
+<td>Augmentation pipeline (8 operators)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>FFT amplitude substitution</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Generator network</td>
+<td>811,981</td>
+<td>811,981</td>
+<td>2,208</td>
+<td>11,722,752,000</td>
+<td>23,734,478,752</td>
+<td>3.097</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Generation forward</td>
+<td>811,981</td>
+<td>811,981</td>
+<td>2,208</td>
+<td>11,722,752,000</td>
+<td>23,739,787,171</td>
+<td>3.097</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generator network</td>
+<td>1,014,714</td>
+<td>1,014,714</td>
+<td>2,176</td>
+<td>9,191,817,216</td>
+<td>18,506,002,496</td>
+<td>3.871</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generation forward</td>
+<td>1,014,714</td>
+<td>1,014,714</td>
+<td>2,176</td>
+<td>9,191,817,216</td>
+<td>18,520,420,416</td>
+<td>3.871</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Encoder E</td>
+<td>929,960</td>
+<td>929,960</td>
+<td>20</td>
+<td>1,637,180,096</td>
+<td>3,299,318,113</td>
+<td>3.548</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generator G</td>
+<td>3,699,233</td>
+<td>3,699,233</td>
+<td>32</td>
+<td>32,809,992,192</td>
+<td>65,870,513,245</td>
+<td>14.111</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generation forward (2E + G)</td>
+<td>4,629,193</td>
+<td>4,629,193</td>
+<td>52</td>
+<td>36,084,352,384</td>
+<td>72,469,149,471</td>
+<td>17.659</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Generation forward (Decoder_s)</td>
+<td>19,887,494</td>
+<td>19,887,494</td>
+<td>0</td>
+<td>9,264,168,960</td>
+<td>18,574,991,360</td>
+<td>75.865</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Generation forward (Decoder_s)</td>
+<td>19,887,494</td>
+<td>19,887,494</td>
+<td>0</td>
+<td>9,264,168,960</td>
+<td>18,574,991,360</td>
+<td>75.865</td>
+</tr>
+<tr>
+<td>Detector</td>
+<td>ResNet-18 detector</td>
+<td>11,177,025</td>
+<td>11,177,025</td>
+<td>9,620</td>
+<td>1,813,561,856</td>
+<td>3,641,759,617</td>
+<td>42.637</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/csv/T36.csv">Full T36 CSV</a> · 13 records · <a
+href="data/source_provenance.json">Source registry</a>.</p>
+<h2 id="d.-generator-versus-detector">D. Generator versus detector</h2>
+<p>All 24 detector runs use one ResNet-18 architecture with a
+single-logit head: 11,177,025 parameters, 1.814 GMACs and 3.642 GFLOPs
+per 224 × 224 frame. Detector-side compute is therefore identical for
+every method and seed. The methods differ only upstream, in how the
+training bank is constructed.</p>
+<p>Per image, the generation forward costs 6.52 (E03), 5.09 (E04), 19.90
+(E05) and 5.10 (E06c and E06b) times the FLOPs of one detector forward
+(F35). These ratios compare architectures only. A generator runs once
+per synthetic image during offline bank construction, whereas the
+detector runs on every training and evaluation frame. The two quantities
+refer to different workloads and are not added. They also do not predict
+runtime on any device.</p>
+<p>Training-only modules (T37) exist only during generator training. The
+PCGAN image discriminator is the largest of them at 94.18 GFLOPs. The
+DSDG identity network (LightCNN-29v2) is frozen and pretrained. It and
+the DSDG attack classifier lie outside the frozen generator optimizer,
+which updates only the two encoders and the decoder, so both have zero
+trainable parameters. The PCGAN patch co-occurrence discriminator is
+reported with parameters only, because its input is a random set of
+crops without one canonical shape.</p>
+<p><strong>T37. Training-only discriminators and auxiliary
+networks</strong></p>
+<p>Used only during generator training; never part of the generation
+cost. Trainable means updated by the frozen training optimizer: the DSDG
+identity network (frozen, pretrained) and attack classifier are outside
+it (0 trainable). PCGAN PatchD is not profiled because its input is a
+random set of crops; its parameters come from the constructed module and
+the checkpoints.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Component</th>
+<th>Parameters</th>
+<th>Trainable</th>
+<th>MACs</th>
+<th>FLOPs</th>
+<th>FP32 weights (MB)</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E03</td>
+<td>Discriminator Disc/d1 (256 x 256)</td>
+<td>161,282</td>
+<td>161,282</td>
+<td>247,726,080</td>
+<td>506,268,224</td>
+<td>0.645</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Discriminator Disc/d2 (160 x 160)</td>
+<td>161,282</td>
+<td>161,282</td>
+<td>96,768,000</td>
+<td>197,761,376</td>
+<td>0.645</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Discriminator Disc/d3 (40 x 40)</td>
+<td>161,282</td>
+<td>161,282</td>
+<td>6,048,000</td>
+<td>12,360,626</td>
+<td>0.645</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D1 (resize to 32)</td>
+<td>187,297</td>
+<td>187,297</td>
+<td>4,073,472</td>
+<td>8,264,352</td>
+<td>0.749</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D2 (resize to 96)</td>
+<td>187,297</td>
+<td>187,297</td>
+<td>36,661,248</td>
+<td>74,374,048</td>
+<td>0.749</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D3 (256)</td>
+<td>187,297</td>
+<td>187,297</td>
+<td>260,702,208</td>
+<td>528,878,208</td>
+<td>0.749</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D4 (256, synthesis branch)</td>
+<td>187,297</td>
+<td>187,297</td>
+<td>260,702,208</td>
+<td>528,878,208</td>
+<td>0.749</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Image discriminator (ImageD)</td>
+<td>28,859,521</td>
+<td>28,859,521</td>
+<td>47,023,469,056</td>
+<td>94,182,027,138</td>
+<td>115.438</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Patch co-occurrence discriminator (PatchD)</td>
+<td>24,522,145</td>
+<td>24,522,145</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>98.089</td>
+<td>Not profiled</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Attack classifier (netCls)</td>
+<td>129</td>
+<td>0</td>
+<td>128</td>
+<td>257</td>
+<td>0.001</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Encoder (netE_vis, live)</td>
+<td>11,692,640</td>
+<td>11,692,640</td>
+<td>1,056,440,320</td>
+<td>2,125,074,304</td>
+<td>46.771</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Encoder_s (netE_nir, spoof)</td>
+<td>13,790,048</td>
+<td>13,790,048</td>
+<td>1,058,537,472</td>
+<td>2,129,268,864</td>
+<td>55.160</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>LightCNN-29v2 identity network (netIP, frozen)</td>
+<td>10,475,872</td>
+<td>0</td>
+<td>3,617,062,912</td>
+<td>7,247,102,208</td>
+<td>41.903</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Attack classifier (netCls)</td>
+<td>258</td>
+<td>0</td>
+<td>256</td>
+<td>514</td>
+<td>0.001</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Encoder (netE_vis, live)</td>
+<td>11,692,640</td>
+<td>11,692,640</td>
+<td>1,056,440,320</td>
+<td>2,125,074,304</td>
+<td>46.771</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Encoder_s (netE_nir, spoof)</td>
+<td>13,790,048</td>
+<td>13,790,048</td>
+<td>1,058,537,472</td>
+<td>2,129,268,864</td>
+<td>55.160</td>
+<td>Full forward</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>LightCNN-29v2 identity network (netIP, frozen)</td>
+<td>10,475,872</td>
+<td>0</td>
+<td>3,617,062,912</td>
+<td>7,247,102,208</td>
+<td>41.903</td>
+<td>Full forward</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/csv/T37.csv">Full T37 CSV</a> · 17 records · <a
+href="data/source_provenance.json">Source registry</a>.</p>
+<h2 id="e.-operator-coverage-and-limitations">E. Operator coverage and
+limitations</h2>
+<p>T38 splits FLOPs by operator category. Contractions account for more
+than 98.7% of FLOPs in every generation and detector forward, so MACs
+and FLOPs order the components identically here. T39 lists executed
+operator types, invocations and the agreement with an independent
+counting path for every profiled component. No component has an
+unsupported operator.</p>
+<p><strong>T38. FLOPs decomposition by operator category</strong></p>
+<p>MFLOPs (millions of FLOPs) per category; categories sum exactly to
+the total. Contractions are exactly 2 x MACs (convolution, transposed
+convolution, matrix products, FIR filtering); Bias holds bias additions
+inside or after them. The PCGAN fused bias-activation kernel is counted
+under Activation.</p>
+<div class="table-scroll" tabindex="0"><table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Component</th>
+<th>Contractions</th>
+<th>Bias</th>
+<th>Normalisation</th>
+<th>Activation</th>
+<th>Element-wise</th>
+<th>Resampling, pooling</th>
+<th>Reduction</th>
+<th>Total MFLOPs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E03</td>
+<td>Generator network</td>
+<td>23,445.504</td>
+<td>26.485</td>
+<td>104.860</td>
+<td>26.485</td>
+<td>131.072</td>
+<td>0.049</td>
+<td>0.025</td>
+<td>23,734.479</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Generation forward</td>
+<td>23,445.504</td>
+<td>26.485</td>
+<td>104.860</td>
+<td>26.485</td>
+<td>135.004</td>
+<td>1.425</td>
+<td>0.025</td>
+<td>23,739.787</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generator network</td>
+<td>18,383.634</td>
+<td>19.923</td>
+<td>76.286</td>
+<td>19.137</td>
+<td>0.786</td>
+<td>6.236</td>
+<td>0.000</td>
+<td>18,506.002</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generation forward</td>
+<td>18,383.634</td>
+<td>19.923</td>
+<td>76.286</td>
+<td>19.137</td>
+<td>15.204</td>
+<td>6.236</td>
+<td>0.000</td>
+<td>18,520.420</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Encoder E</td>
+<td>3,274.360</td>
+<td>0.133</td>
+<td>0.000</td>
+<td>21.137</td>
+<td>3.326</td>
+<td>0.000</td>
+<td>0.363</td>
+<td>3,299.318</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generator G</td>
+<td>65,619.984</td>
+<td>0.001</td>
+<td>0.000</td>
+<td>94.372</td>
+<td>95.835</td>
+<td>58.720</td>
+<td>1.600</td>
+<td>65,870.513</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generation forward (2E + G)</td>
+<td>72,168.705</td>
+<td>0.267</td>
+<td>0.000</td>
+<td>136.645</td>
+<td>102.486</td>
+<td>58.720</td>
+<td>2.326</td>
+<td>72,469.149</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Generation forward (Decoder_s)</td>
+<td>18,528.338</td>
+<td>0.401</td>
+<td>36.684</td>
+<td>6.513</td>
+<td>3.056</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>18,574.991</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Generation forward (Decoder_s)</td>
+<td>18,528.338</td>
+<td>0.401</td>
+<td>36.684</td>
+<td>6.513</td>
+<td>3.056</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>18,574.991</td>
+</tr>
+<tr>
+<td>Detector</td>
+<td>ResNet-18 detector</td>
+<td>3,627.124</td>
+<td>0.000</td>
+<td>9.944</td>
+<td>2.308</td>
+<td>0.753</td>
+<td>1.606</td>
+<td>0.025</td>
+<td>3,641.760</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/csv/T38.csv">Full T38 CSV</a> · 10 records · <a
+href="data/source_provenance.json">Source registry</a>.</p>
+<p><strong>T39. Operator coverage and independent
+cross-checks</strong></p>
+<p>Operator types and invocations recorded inside the forward boundary.
+Agreement compares contraction counts with an independent counting path.
+TF discriminators are checked by recomputing every logged contraction
+from its shapes (Rules only).</p>
+<div class="table-scroll" tabindex="0"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Component</th>
+<th>Framework</th>
+<th>Operator types</th>
+<th>Operator calls</th>
+<th>Unsupported</th>
+<th>Coverage</th>
+<th>Independent path</th>
+<th>Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E03</td>
+<td>Generator network</td>
+<td>TensorFlow 1</td>
+<td>20</td>
+<td>402</td>
+<td>0</td>
+<td>Full forward</td>
+<td>TF profiler (contractions)</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Generation forward</td>
+<td>TensorFlow 1</td>
+<td>28</td>
+<td>473</td>
+<td>0</td>
+<td>Full forward</td>
+<td>TF profiler (contractions)</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generator network</td>
+<td>TensorFlow 1</td>
+<td>14</td>
+<td>255</td>
+<td>0</td>
+<td>Full forward</td>
+<td>TF profiler (contractions)</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generation forward</td>
+<td>TensorFlow 1</td>
+<td>21</td>
+<td>509</td>
+<td>0</td>
+<td>Full forward</td>
+<td>TF profiler (contractions)</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Encoder E</td>
+<td>PyTorch</td>
+<td>18</td>
+<td>73</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generator G</td>
+<td>PyTorch</td>
+<td>23</td>
+<td>256</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generation forward (2E + G)</td>
+<td>PyTorch</td>
+<td>24</td>
+<td>402</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Generation forward (Decoder_s)</td>
+<td>PyTorch</td>
+<td>14</td>
+<td>110</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Generation forward (Decoder_s)</td>
+<td>PyTorch</td>
+<td>14</td>
+<td>110</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>Detector</td>
+<td>ResNet-18 detector</td>
+<td>PyTorch</td>
+<td>10</td>
+<td>90</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Discriminator Disc/d1 (256 x 256)</td>
+<td>TensorFlow 1</td>
+<td>15</td>
+<td>110</td>
+<td>0</td>
+<td>Full forward</td>
+<td>N/A</td>
+<td>Rules only</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Discriminator Disc/d2 (160 x 160)</td>
+<td>TensorFlow 1</td>
+<td>15</td>
+<td>110</td>
+<td>0</td>
+<td>Full forward</td>
+<td>N/A</td>
+<td>Rules only</td>
+</tr>
+<tr>
+<td>E03</td>
+<td>Discriminator Disc/d3 (40 x 40)</td>
+<td>TensorFlow 1</td>
+<td>15</td>
+<td>110</td>
+<td>0</td>
+<td>Full forward</td>
+<td>N/A</td>
+<td>Rules only</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D1 (resize to 32)</td>
+<td>TensorFlow 1</td>
+<td>9</td>
+<td>73</td>
+<td>0</td>
+<td>Full forward</td>
+<td>N/A</td>
+<td>Rules only</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D2 (resize to 96)</td>
+<td>TensorFlow 1</td>
+<td>9</td>
+<td>73</td>
+<td>0</td>
+<td>Full forward</td>
+<td>N/A</td>
+<td>Rules only</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D3 (256)</td>
+<td>TensorFlow 1</td>
+<td>9</td>
+<td>73</td>
+<td>0</td>
+<td>Full forward</td>
+<td>N/A</td>
+<td>Rules only</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Discriminator D4 (256, synthesis branch)</td>
+<td>TensorFlow 1</td>
+<td>9</td>
+<td>73</td>
+<td>0</td>
+<td>Full forward</td>
+<td>N/A</td>
+<td>Rules only</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Image discriminator (ImageD)</td>
+<td>PyTorch</td>
+<td>14</td>
+<td>166</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Patch co-occurrence discriminator (PatchD)</td>
+<td>PyTorch</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>Not profiled</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Attack classifier (netCls)</td>
+<td>PyTorch</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Encoder (netE_vis, live)</td>
+<td>PyTorch</td>
+<td>11</td>
+<td>84</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Encoder_s (netE_nir, spoof)</td>
+<td>PyTorch</td>
+<td>11</td>
+<td>84</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>LightCNN-29v2 identity network (netIP, frozen)</td>
+<td>PyTorch</td>
+<td>9</td>
+<td>112</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Attack classifier (netCls)</td>
+<td>PyTorch</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Encoder (netE_vis, live)</td>
+<td>PyTorch</td>
+<td>11</td>
+<td>84</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Encoder_s (netE_nir, spoof)</td>
+<td>PyTorch</td>
+<td>11</td>
+<td>84</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>LightCNN-29v2 identity network (netIP, frozen)</td>
+<td>PyTorch</td>
+<td>9</td>
+<td>112</td>
+<td>0</td>
+<td>Full forward</td>
+<td>FlopCounter + hooks</td>
+<td>Agree</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/csv/T39.csv">Full T39 CSV</a> · 27 records · <a
+href="data/source_provenance.json">Source registry</a>.</p>
+<p>T40 separates checkpoint files from weight sizes. E05 checkpoints
+contain all four networks, so their file size is about 12.5 times the
+FP32 generation weights. TF1 bundles for E03 and E04 add discriminators
+and optimizer or moving-average state. The DSDG files hold only the
+decoder state, so their size is close to the FP32 weights.</p>
+<p><strong>T40. Checkpoint identity and file size versus weight
+size</strong></p>
+<p>Checkpoint files are reference values only and are not weight sizes.
+The parameter column is the generation network (detector for the last
+row).</p>
+<div class="table-scroll" tabindex="0"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Artifact</th>
+<th>Checkpoints verified</th>
+<th>Parameters</th>
+<th>FP32 weights (MB)</th>
+<th>Checkpoint file (MB)</th>
+<th>Checkpoint contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E03</td>
+<td>Generator checkpoint (TF1 bundle)</td>
+<td>3</td>
+<td>811,981</td>
+<td>3.248</td>
+<td>25.021</td>
+<td>Generator, three discriminators, 170 EMA shadows, other training
+variables (747 in total)</td>
+</tr>
+<tr>
+<td>E04*</td>
+<td>Generator checkpoint (TF1 bundle)</td>
+<td>3</td>
+<td>1,014,714</td>
+<td>4.059</td>
+<td>24.031</td>
+<td>Generator, four discriminators, 288 optimizer slots (500
+variables)</td>
+</tr>
+<tr>
+<td>E05</td>
+<td>Generator checkpoint (PyTorch)</td>
+<td>3</td>
+<td>4,629,193</td>
+<td>18.517</td>
+<td>232.114</td>
+<td>Encoder, generator, ImageD, PatchD (+ buffers)</td>
+</tr>
+<tr>
+<td>E06c</td>
+<td>Generator checkpoint (PyTorch)</td>
+<td>3</td>
+<td>19,887,494</td>
+<td>79.550</td>
+<td>79.578</td>
+<td>Decoder_s state dict only</td>
+</tr>
+<tr>
+<td>E06b (B)</td>
+<td>Generator checkpoint (PyTorch)</td>
+<td>3</td>
+<td>19,887,494</td>
+<td>79.550</td>
+<td>79.578</td>
+<td>Decoder_s state dict only</td>
+</tr>
+<tr>
+<td>Detector</td>
+<td>Selected M10 detector checkpoints</td>
+<td>24</td>
+<td>11,177,025</td>
+<td>44.708</td>
+<td>44.783</td>
+<td>ResNet-18 state, BN statistics and run metadata</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/csv/T40.csv">Full T40 CSV</a> · 6 records · <a
+href="data/source_provenance.json">Source registry</a>.</p>
+<p><strong>T41. Not-applicable and non-neural
+classifications</strong></p>
+<p>MACs and FLOPs are not applicable. They are not zero.</p>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Classification</th>
+<th>Parameters</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E00</td>
+<td>N/A: no generator</td>
+<td>N/A</td>
+<td>E00 trains the detector on real TRAIN data only; generator
+parameters, MACs, FLOPs and size do not exist.</td>
+</tr>
+<tr>
+<td>E01</td>
+<td>N/A: non-neural</td>
+<td>0</td>
+<td>no learned parameters; the eight operators run in heterogeneous CPU
+libraries (LittleCMS colour transforms, OpenCV filters, PIL resampling,
+numpy) for which no audited arithmetic-count convention exists. Compute
+is not zero.</td>
+</tr>
+<tr>
+<td>E02</td>
+<td>N/A: non-neural</td>
+<td>0</td>
+<td>no learned parameters. The arithmetic of numpy pocketfft depends on
+its mixed-radix factorisation and is not established
+implementation-faithfully, so no total is given; the transforms are O(N
+log N) per 256 x 256 channel. Compute is not zero.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tables/csv/T41.csv">Full T41 CSV</a> · 3 records · <a
+href="data/source_provenance.json">Source registry</a>.</p>
+<p>The analysis has the following limitations.</p>
+<ol type="1">
+<li><strong>The convention determines FLOPs.</strong> Transcendental
+functions count one FLOP per element, and normalisation counts its
+formula operations. Another convention can change the non-contraction
+FLOPs (at most 1.3% of any total here) but not the MACs.</li>
+<li><strong>E01 and E02 are not counted.</strong> Their compute is not
+zero. E01 runs eight heterogeneous operators in LittleCMS, OpenCV, PIL
+and numpy. E02 applies nine 256 × 256 complex two-dimensional FFTs per
+image (three channels, each with two forward transforms and one inverse)
+together with element-wise amplitude substitution. These run in float64
+numpy, whose mixed-radix pocketfft arithmetic is not established
+implementation-faithfully. The FFTs scale as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(N\log N)</annotation></semantics></math>
+in the number of pixels, but no total is reported.</li>
+<li><strong>TensorFlow graphs are counted as constructed.</strong>
+Grappler and kernel fusion can change the executed kernels without
+changing the counted arithmetic.</li>
+<li><strong>E04 is a CONTROLLED_ADAPTATION.</strong> Its counts describe
+the adaptation actually trained here, not the unreleased native
+Physics-STD configuration.</li>
+<li><strong>Counts are not runtime.</strong> They imply no latency,
+throughput, memory or energy ranking, and no such measurement was
+made.</li>
+</ol>
+<h2 id="f.-figures">F. Figures</h2>
+<figure>
+<img src="figures/png/F32.png"
+alt="F32. Learned generator and detector parameters. Parameters of the network executed for one synthetic image (E05: encoder plus generator) and of the shared ResNet-18 detector. Training-only discriminators and auxiliary networks are excluded (T37). E00 has no generator; E01 and E02 have no learned parameters and their compute is not counted. Source tables T35." />
+<figcaption aria-hidden="true">F32. Learned generator and detector
+parameters. Parameters of the network executed for one synthetic image
+(E05: encoder plus generator) and of the shared ResNet-18 detector.
+Training-only discriminators and auxiliary networks are excluded (T37).
+E00 has no generator; E01 and E02 have no learned parameters and their
+compute is not counted. Source tables T35.</figcaption>
+</figure>
+<figure>
+<img src="figures/png/F33.png"
+alt="F33. MACs and FLOPs per generated image. One generation forward per synthetic image under GPAT-CPX-1, and one detector forward per 224 x 224 frame. FLOPs = 2 x MACs + bias + all non-contraction arithmetic. N/A rows are not counted and are not zero. Source tables T35." />
+<figcaption aria-hidden="true">F33. MACs and FLOPs per generated image.
+One generation forward per synthetic image under GPAT-CPX-1, and one
+detector forward per 224 x 224 frame. FLOPs = 2 x MACs + bias + all
+non-contraction arithmetic. N/A rows are not counted and are not zero.
+Source tables T35.</figcaption>
+</figure>
+<figure>
+<img src="figures/png/F34.png"
+alt="F34. Standardised model weight size. Parameter storage at 4 bytes (FP32) and 2 bytes (FP16) per parameter. Buffers and checkpoint files are excluded; checkpoint file sizes are reference values in T40 and are not weight sizes. Source tables T35 and T40." />
+<figcaption aria-hidden="true">F34. Standardised model weight size.
+Parameter storage at 4 bytes (FP32) and 2 bytes (FP16) per parameter.
+Buffers and checkpoint files are excluded; checkpoint file sizes are
+reference values in T40 and are not weight sizes. Source tables T35 and
+T40.</figcaption>
+</figure>
+<figure>
+<img src="figures/png/F35.png"
+alt="F35. Generator relative to the downstream detector. Ratios of the generation network to the shared ResNet-18 detector (dashed line = 1). The generator runs once per synthetic image offline; the detector runs on every training and evaluation frame. The ratio is architectural only and does not predict runtime. Source tables T35." />
+<figcaption aria-hidden="true">F35. Generator relative to the downstream
+detector. Ratios of the generation network to the shared ResNet-18
+detector (dashed line = 1). The generator runs once per synthetic image
+offline; the detector runs on every training and evaluation frame. The
+ratio is architectural only and does not predict runtime. Source tables
+T35.</figcaption>
+</figure>
+<figure>
+<img src="figures/png/F36.png"
+alt="F36. Where the FLOPs are. Left: share of FLOPs in convolution, transposed convolution, matrix-product and FIR contractions. Right: all remaining arithmetic per generation forward and per detector forward. The per-category split is in T38. Source tables T35 and T38." />
+<figcaption aria-hidden="true">F36. Where the FLOPs are. Left: share of
+FLOPs in convolution, transposed convolution, matrix-product and FIR
+contractions. Right: all remaining arithmetic per generation forward and
+per detector forward. The per-category split is in T38. Source tables
+T35 and T38.</figcaption>
+</figure>
+<h2 id="g.-interpretation">G. Interpretation</h2>
+<p>The complexity values are descriptive properties of fixed
+architectures. They were not used to select, rank, modify or tune any
+method. No relationship between generator complexity and detector
+performance is claimed or tested. With eight methods, three seeds and
+many co-varying design differences, such an association could not be
+attributed to complexity. The TEST results in Chapter 10 are unchanged
+by this chapter and were not consulted to interpret it. The detector
+forward is identical across all 24 runs, so detection-time compute does
+not distinguish the methods. Any difference in end-to-end cost lies in
+offline bank construction, whose per-image architectural cost is given
+in T35. Future GPAT work remains governed by its own design-freeze and
+evaluation authorities. This chapter provides no evidence for or against
+any GPAT design choice.</p>
 </main></div></body></html>

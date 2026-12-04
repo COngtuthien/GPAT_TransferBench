@@ -1,0 +1,28 @@
+method,component,framework,operator_types,invocations,unsupported,coverage,second_path,agreement
+E03,Generator network,TensorFlow 1,20,402,0,Full forward,TF profiler (contractions),Agree
+E03,Generation forward,TensorFlow 1,28,473,0,Full forward,TF profiler (contractions),Agree
+E04,Generator network,TensorFlow 1,14,255,0,Full forward,TF profiler (contractions),Agree
+E04,Generation forward,TensorFlow 1,21,509,0,Full forward,TF profiler (contractions),Agree
+E05,Encoder E,PyTorch,18,73,0,Full forward,FlopCounter + hooks,Agree
+E05,Generator G,PyTorch,23,256,0,Full forward,FlopCounter + hooks,Agree
+E05,Generation forward (2E + G),PyTorch,24,402,0,Full forward,FlopCounter + hooks,Agree
+E06c,Generation forward (Decoder_s),PyTorch,14,110,0,Full forward,FlopCounter + hooks,Agree
+E06b,Generation forward (Decoder_s),PyTorch,14,110,0,Full forward,FlopCounter + hooks,Agree
+Detector,ResNet-18 detector,PyTorch,10,90,0,Full forward,FlopCounter + hooks,Agree
+E03,Discriminator Disc/d1 (256 x 256),TensorFlow 1,15,110,0,Full forward,N/A,Rules only
+E03,Discriminator Disc/d2 (160 x 160),TensorFlow 1,15,110,0,Full forward,N/A,Rules only
+E03,Discriminator Disc/d3 (40 x 40),TensorFlow 1,15,110,0,Full forward,N/A,Rules only
+E04,Discriminator D1 (resize to 32),TensorFlow 1,9,73,0,Full forward,N/A,Rules only
+E04,Discriminator D2 (resize to 96),TensorFlow 1,9,73,0,Full forward,N/A,Rules only
+E04,Discriminator D3 (256),TensorFlow 1,9,73,0,Full forward,N/A,Rules only
+E04,"Discriminator D4 (256, synthesis branch)",TensorFlow 1,9,73,0,Full forward,N/A,Rules only
+E05,Image discriminator (ImageD),PyTorch,14,166,0,Full forward,FlopCounter + hooks,Agree
+E05,Patch co-occurrence discriminator (PatchD),PyTorch,N/A,N/A,N/A,Not profiled,N/A,N/A
+E06c,Attack classifier (netCls),PyTorch,3,3,0,Full forward,FlopCounter + hooks,Agree
+E06c,"Encoder (netE_vis, live)",PyTorch,11,84,0,Full forward,FlopCounter + hooks,Agree
+E06c,"Encoder_s (netE_nir, spoof)",PyTorch,11,84,0,Full forward,FlopCounter + hooks,Agree
+E06c,"LightCNN-29v2 identity network (netIP, frozen)",PyTorch,9,112,0,Full forward,FlopCounter + hooks,Agree
+E06b,Attack classifier (netCls),PyTorch,3,3,0,Full forward,FlopCounter + hooks,Agree
+E06b,"Encoder (netE_vis, live)",PyTorch,11,84,0,Full forward,FlopCounter + hooks,Agree
+E06b,"Encoder_s (netE_nir, spoof)",PyTorch,11,84,0,Full forward,FlopCounter + hooks,Agree
+E06b,"LightCNN-29v2 identity network (netIP, frozen)",PyTorch,9,112,0,Full forward,FlopCounter + hooks,Agree

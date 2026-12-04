@@ -7,15 +7,17 @@
 - Banks**:** 21
 - Exact metric records**:** 1,344
 - Numerical source comparisons**:** 1,912
-- Rounded cells compared**:** 942
-- Rendered table cells equal**:** 4,205
-- Chapters**:** 20
-- Display omml equations**:** 28
-- Inline and display omml objects**:** 73
-- Tables**:** 34
-- Figures png and svg**:** 31
+- Rounded cells compared**:** 1,085
+- Rendered table cells equal**:** 5,014
+- Chapters**:** 21
+- Display omml equations**:** 37
+- Inline and display omml objects**:** 96
+- Tables**:** 41
+- Figures png and svg**:** 36
 - Source hash checks**:** 308
 - Archive hash matches**:** 14
+- Complexity source hash checks**:** 7
+- Complexity validation checks**:** 271
 - Original paper references**:** 6
 - Test training or inference operations**:** 0
 

@@ -212,6 +212,8 @@ def main():
        'False negatives are attacks accepted as bona fide. False positives are bona fide videos rejected as attacks.',['T13'])
     for f in M.values():
         f['caption'] += ' E04* denotes CONTROLLED_ADAPTATION wherever abbreviated.' if 'E04*' in f['caption'] or f['title'] not in ('Confusion matrix with spoof as positive','Dataset split composition') else ''
+    from generate_complexity_figures import complexity_figures
+    complexity_figures(M)
     (OUT/'figures/figure_manifest.json').write_text(json.dumps(M,indent=2,ensure_ascii=False)+'\n')
 
 if __name__=='__main__':

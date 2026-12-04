@@ -1,0 +1,1370 @@
+{
+ "schema": "gpat_complexity_validation_v1",
+ "status": "PASS",
+ "checks_total": 271,
+ "checks_passed": 271,
+ "contraction_invocations_recomputed": 409,
+ "closed_form": {
+  "resnet18_macs": 1813561856,
+  "resnet18_params": 11177025,
+  "decoder_s_macs": 9264168960,
+  "decoder_s_params": 19887494
+ },
+ "checks": [
+  {
+   "check": "protocol convention id equals profiler",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "protocol: 1 MAC = 2 FLOPs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "protocol bilinear rule equals profiler (7)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "protocol element-wise coefficient equals profiler tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "protocol hash recorded in results",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "normalisation rule: inference 4n + 2C",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "normalisation rule: statistics 8n + 4G (affine)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "every raw record produced by the committed profiler",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "raw record hashes equal the registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "raw record hashes equal the host listing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no data access in any profiling process",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "training guards installed in every PyTorch process",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "CPU profiling except E05",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ResNet-18 MACs equal the closed form",
+   "pass": true,
+   "detail": "1813561856 vs 1813561856"
+  },
+  {
+   "check": "ResNet-18 parameters equal the closed form",
+   "pass": true,
+   "detail": "11177025"
+  },
+  {
+   "check": "ResNet-18 parameters equal torchvision 11,689,512 - 513,000 + 513",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ResNet-18 contraction FLOPs = 2 x MACs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b Decoder_s MACs equal the closed form",
+   "pass": true,
+   "detail": "9264168960 vs 9264168960"
+  },
+  {
+   "check": "E06b Decoder_s parameters equal the closed form",
+   "pass": true,
+   "detail": "19887494"
+  },
+  {
+   "check": "E06c Decoder_s MACs equal the closed form",
+   "pass": true,
+   "detail": "9264168960 vs 9264168960"
+  },
+  {
+   "check": "E06c Decoder_s parameters equal the closed form",
+   "pass": true,
+   "detail": "19887494"
+  },
+  {
+   "check": "DSDG parameters equal the frozen NETG_PARAMETERS constant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 Encoder parameters equal the frozen training COUNTS",
+   "pass": true,
+   "detail": "929960 vs 929960"
+  },
+  {
+   "check": "E05 Generator parameters equal the frozen training COUNTS",
+   "pass": true,
+   "detail": "3699233 vs 3699233"
+  },
+  {
+   "check": "E05 ImageD parameters equal the frozen training COUNTS",
+   "pass": true,
+   "detail": "28859521 vs 28859521"
+  },
+  {
+   "check": "E05 PatchD parameters equal the frozen training COUNTS",
+   "pass": true,
+   "detail": "24522145 vs 24522145"
+  },
+  {
+   "check": "DSDG optimizer parameter set is netE_nir, netE_vis, netG (bec9331)",
+   "pass": true,
+   "detail": "{'netE_vis', 'netE_nir', 'netG'}"
+  },
+  {
+   "check": "E06b trainable parameters follow the optimizer set (netCls and netIP 0)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c trainable parameters follow the optimizer set (netCls and netIP 0)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 optimizer groups cover all four modules (all parameters trainable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "detector.json:resnet18_detector MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "1813561856 vs 1813561856"
+  },
+  {
+   "check": "detector.json:resnet18_detector FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "detector.json:resnet18_detector no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_decoder_generation_forward MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "9264168960 vs 9264168960"
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_decoder_generation_forward FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_decoder_generation_forward no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_spoof MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "1058537472 vs 1058537472"
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_spoof FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_spoof no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_live MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "1056440320 vs 1056440320"
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_live FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_live no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_attack_classifier MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "256 vs 256"
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_attack_classifier FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_attack_classifier no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_identity_network MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "3617062912 vs 3617062912"
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_identity_network FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_identity_network no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_decoder_generation_forward MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "9264168960 vs 9264168960"
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_decoder_generation_forward FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_decoder_generation_forward no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_spoof MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "1058537472 vs 1058537472"
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_spoof FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_spoof no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_live MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "1056440320 vs 1056440320"
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_live FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_live no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_attack_classifier MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "128 vs 128"
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_attack_classifier FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_attack_classifier no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_identity_network MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "3617062912 vs 3617062912"
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_identity_network FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_identity_network no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_generator_network MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "11722752000 vs 11722752000"
+  },
+  {
+   "check": "e03.json:stdn_generator_network FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_generator_network no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_generation_forward MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "11722752000 vs 11722752000"
+  },
+  {
+   "check": "e03.json:stdn_generation_forward FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_generation_forward no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d1 MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "247726080 vs 247726080"
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d1 FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d1 no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d2 MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "96768000 vs 96768000"
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d2 FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d2 no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d3 MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "6048000 vs 6048000"
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d3 FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e03.json:stdn_discriminator_d3 no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_generator_network MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "9191817216 vs 9191817216"
+  },
+  {
+   "check": "e04.json:physstd_generator_network FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_generator_network no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_generation_forward MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "9191817216 vs 9191817216"
+  },
+  {
+   "check": "e04.json:physstd_generation_forward FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_generation_forward no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D1 MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "4073472 vs 4073472"
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D1 FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D1 no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D2 MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "36661248 vs 36661248"
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D2 FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D2 no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D3 MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "260702208 vs 260702208"
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D3 FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D3 no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D4 MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "260702208 vs 260702208"
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D4 FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e04.json:physstd_discriminator_D4 no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_encoder MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "1637180096 vs 1637180096"
+  },
+  {
+   "check": "e05.json:pcgan_encoder FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_encoder no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_generator MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "32809992192 vs 32809992192"
+  },
+  {
+   "check": "e05.json:pcgan_generator FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_generator no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_generation_forward MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "36084352384 vs 36084352384"
+  },
+  {
+   "check": "e05.json:pcgan_generation_forward FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_generation_forward no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_image_discriminator MACs recomputed from logged shapes",
+   "pass": true,
+   "detail": "47023469056 vs 47023469056"
+  },
+  {
+   "check": "e05.json:pcgan_image_discriminator FLOPs = 2 MACs + bias + other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_image_discriminator no unsupported operator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 generation MACs = 2 x encoder + generator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 generation FLOPs = 2 x encoder + generator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 generation parameters = encoder + generator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 generation buffers and bytes = encoder + generator (encoder counted once)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 network MACs = generation-forward MACs (synthesis has no contraction)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 generation forward = network stage + synthesis stage",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 network MACs = generation-forward MACs (synthesis has no contraction)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 generation forward = network stage + synthesis stage",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "detector.json:resnet18_detector named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_decoder_generation_forward named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_spoof named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_encoder_live named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_attack_classifier named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_identity_network named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_decoder_generation_forward named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_spoof named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_encoder_live named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_attack_classifier named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_identity_network named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_encoder named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_generator named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_image_discriminator named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_patch_discriminator named_parameters = state_dict parameter entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 42 Encoder: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 42 Generator: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 42 ImageD: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 42 PatchD: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 1337 Encoder: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 1337 Generator: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 1337 ImageD: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 1337 PatchD: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 2026 Encoder: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 2026 Generator: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 2026 ImageD: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 2026 PatchD: checkpoint = params + persistent buffers + same keys",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 strict load of all four modules",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b seed 42 checkpoint strict load and element count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b seed 1337 checkpoint strict load and element count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b seed 2026 checkpoint strict load and element count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c seed 42 checkpoint strict load and element count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c seed 1337 checkpoint strict load and element count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c seed 2026 checkpoint strict load and element count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 42 checkpoint covers every graph variable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 42 index generator parameters = profiled parameters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 42 index discriminator parameters = profiled discriminators",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 1337 checkpoint covers every graph variable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 1337 index generator parameters = profiled parameters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 1337 index discriminator parameters = profiled discriminators",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 2026 checkpoint covers every graph variable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 2026 index generator parameters = profiled parameters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 seed 2026 index discriminator parameters = profiled discriminators",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 42 checkpoint covers every graph variable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 42 index generator parameters = profiled parameters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 42 index discriminator parameters = profiled discriminators",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 1337 checkpoint covers every graph variable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 1337 index generator parameters = profiled parameters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 1337 index discriminator parameters = profiled discriminators",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 2026 checkpoint covers every graph variable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 2026 index generator parameters = profiled parameters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 seed 2026 index discriminator parameters = profiled discriminators",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "24 detector checkpoints: file SHA256, state SHA256, strict load, one architecture",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "detector identity rows are the 24 M10 runs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03: three seeds verified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04: three seeds verified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05: three seeds verified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 42 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 1337 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 seed 2026 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c: three seeds verified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c seed 42 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c seed 1337 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c seed 2026 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b: three seeds verified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b seed 42 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b seed 1337 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b seed 2026 checkpoint SHA256 equals the closure registry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E00:no_generator N/A row carries a reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E01:fas_aug_pipeline weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E02:freqsub_pipeline weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03:stdn_generator_network weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03:stdn_generation_forward weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_generator_network weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_generation_forward weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05:pcgan_encoder weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05:pcgan_generator weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05:pcgan_generation_forward weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c:dsdg_decoder_generation_forward weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b:dsdg_decoder_generation_forward weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "SHARED:resnet18_detector weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03:stdn_discriminator_d1 weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03:stdn_discriminator_d2 weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03:stdn_discriminator_d3 weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_discriminator_D1 weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_discriminator_D2 weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_discriminator_D3 weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_discriminator_D4 weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05:pcgan_image_discriminator weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05:pcgan_patch_discriminator weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c:dsdg_attack_classifier weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c:dsdg_encoder_live weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c:dsdg_encoder_spoof weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c:dsdg_identity_network weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b:dsdg_attack_classifier weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b:dsdg_encoder_live weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b:dsdg_encoder_spoof weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b:dsdg_identity_network weight bytes and units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E01 non-neural: 0 parameters, MACs/FLOPs N/A (never 0)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E02 non-neural: 0 parameters, MACs/FLOPs N/A (never 0)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E00 has no generator values",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "detector.json:resnet18_detector MACs linear and FLOPs affine in batch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "e05.json:pcgan_encoder MACs linear and FLOPs affine in batch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json:dsdg_decoder_generation_forward MACs linear and FLOPs affine in batch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06b.json production batch 100 = 100 x batch 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json:dsdg_decoder_generation_forward MACs linear and FLOPs affine in batch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dsdg_E06c.json production batch 100 = 100 x batch 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "PyTorch rule fixtures pass (conv, grouped, depthwise, transposed, linear, norms, pools, interpolation)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "PyTorch fixtures: FlopCounterMode = 2 x MACs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "PyTorch fixtures: batch and resolution scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "unsupported operators are detected, not hidden",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "TF rule fixtures pass",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "TF profiler Conv2D/Conv2DBackpropInput/MatMul = 2 x MACs on fixtures",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "FIR rule: custom CUDA upfirdn2d equals native reference numerically",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "FIR rule identities hold on every fixture",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fused_bias_act rule equals the native formula count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "every profiled generation, detector and PyTorch auxiliary component agrees with its second path",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03:stdn_generator_network TF profiler differences are confined to Mul and reconcile with excluded constant/integer work",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03:stdn_generation_forward TF profiler differences are confined to Mul and reconcile with excluded constant/integer work",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_generator_network TF profiler differences are confined to Mul and reconcile with excluded constant/integer work",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04:physstd_generation_forward TF profiler differences are confined to Mul and reconcile with excluded constant/integer work",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 every profiled repository file equals its execution-clone commit blob",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 model-definition files identical in the execution clone and snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 every snapshot difference is identity tooling with a recorded reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 configuration identical to snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E03 pinned upstream files verified on host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 every profiled repository file equals its execution-clone commit blob",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 model-definition files identical in the execution clone and snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 every snapshot difference is identity tooling with a recorded reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 configuration identical to snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E04 pinned upstream files verified on host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 every profiled repository file equals its execution-clone commit blob",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 model-definition files identical in the execution clone and snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 every snapshot difference is identity tooling with a recorded reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 configuration identical to snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E05 pinned upstream files verified on host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c every profiled repository file equals its execution-clone commit blob",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c model-definition files identical in the execution clone and snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c every snapshot difference is identity tooling with a recorded reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c configuration identical to snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06c pinned upstream files verified on host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b every profiled repository file equals its execution-clone commit blob",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b model-definition files identical in the execution clone and snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b every snapshot difference is identity tooling with a recorded reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b configuration identical to snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b pinned upstream files verified on host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "SHARED every profiled repository file equals its execution-clone commit blob",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "SHARED model-definition files identical in the execution clone and snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "SHARED every snapshot difference is identity tooling with a recorded reason",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "SHARED configuration identical to snapshot bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "SHARED pinned upstream files verified on host",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "E06b and E06c share the generation architecture",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "CSV and JSON registry rows agree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "M10/M11/M12 evidence, configs and code unchanged since bec9331",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "M11 closure status unchanged",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

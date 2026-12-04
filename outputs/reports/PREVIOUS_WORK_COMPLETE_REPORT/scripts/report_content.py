@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from collect_verified_results import OUT, BASE, NAMES, scalar
+from complexity_tables import HEADERS as CX_HEADERS
 
 TITLE = 'GPAT-TransferBench v1.0'
 SUBTITLE = 'Complete previous-work scientific results compendium'
@@ -35,6 +36,8 @@ def csv_rows(path):
 
 def display(row, column, tab):
     val=row.get(column,'N/A')
+    if isinstance(val,(int,float)) and column in tab.get('thousands',()):
+        return f'{val:,}' if isinstance(val,int) else f'{val:,.3f}'
     if column in tab['stats']:
         return f"{100*row[column+'_mean']:.3f} ± {100*row[column+'_sd']:.3f}"
     if isinstance(val,(int,float)) and column in tab['percent']:
@@ -53,8 +56,9 @@ def escape(value):
 def report_table(key, tab):
     rows=csv_rows(tab['path'])
     cols=tab['columns']
-    cap=20 if key in ('T04','T24') or int(key[1:])>=25 else len(rows)
-    header=lambda c:HEADERS.get(c,c.replace('_',' ').capitalize())
+    cap=20 if key in ('T04','T24') or 25<=int(key[1:])<=34 else len(rows)
+    names={**HEADERS,**CX_HEADERS} if tab.get('complexity') else HEADERS
+    header=lambda c:names.get(c,c.replace('_',' ').capitalize())
     parts=[f"**{key}. {tab['title']}**\n", (tab['note'] or 'Frozen evidence by the row identifiers shown.')+'\n',
            '| '+' | '.join(header(c) for c in cols)+' |','| '+' | '.join('---' for _ in cols)+' |']
     for row in rows[:cap]:
@@ -64,6 +68,22 @@ def report_table(key, tab):
                  (f' Original M11 evidence: {original}.' if original else '')+
                  (f' Preview shows the first {cap} records.' if cap<len(rows) else ''))
     return '\n\n'+'\n'.join(parts)+'\n\n'
+
+def complexity_values(text):
+    """Fill {{cx:METHOD/COMPONENT/FIELD/FORMAT}} and {{cxr:...}} (ratio to the detector) from the registry."""
+    cx=load('complexity/complexity_results.json')
+    rows={(r['method_id'],r['component_id']):r for r in cx['rows']+cx['training_only_rows']}
+    detector=rows['SHARED','resnet18_detector']
+    validation=load('complexity/audit/COMPLEXITY_VALIDATION.json')
+    assert validation['status']=='PASS' and cx['status']=='PROFILED'
+    def value(m):
+        kind,(method,component,field,spec)=m.group(1),m.group(2).split('/')
+        v=rows[method,component][field]
+        if kind=='cxr':
+            v=v/detector[field]
+        return format(v,spec)
+    text=re.sub(r'\{\{(cxr?):([^}]+)\}\}',value,text)
+    return text.replace('{{cx_validation}}',f"{validation['checks_passed']}/{validation['checks_total']}")
 
 def content(write_provenance=False):
     d=load('data/report_data.json')
@@ -87,6 +107,7 @@ def content(write_provenance=False):
                           f"The mean change was {r['delta_ACER_pp']:+.3f} percentage points.")
     text=(OUT/'methods/report_narrative.md').read_text()
     text=text.replace('{{headlines}}',headlines).replace('{{comparisons}}',' '.join(comparison))
+    text=complexity_values(text)
     text=text.replace('{{missing}}','\n'.join(f'- **{k}.** {v}' for k,v in d['missing']))
     equations=[]
     def eq(m):

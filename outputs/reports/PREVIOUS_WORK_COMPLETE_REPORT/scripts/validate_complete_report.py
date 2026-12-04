@@ -129,9 +129,20 @@ def verify():
     assert figures['F11']['tables']==['T12']
     assert set(p['figures'])==set(figures)
     assert set(p['tables'])==set(manifest)
-    for entry in [*manifest.values(),*figures.values()]:
-        assert entry['source_paths'] and all(x in p['sources'] for x in entry['source_paths'])
-    assert all(x['source'] in p['sources'] for x in p['equations'])
+    cx_sources=p['complexity_sources']
+    for path,info in cx_sources.items():
+        assert digest(ROOT/path)==info['sha256'],path
+        assert path.startswith('outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/') and path not in p['sources']
+    cx_tables={k for k,v in manifest.items() if v.get('complexity')}
+    assert cx_tables=={f'T{i}' for i in range(35,42)}
+    for key,entry in [*manifest.items(),*figures.items()]:
+        allowed=cx_sources if key in cx_tables or int(key[1:])>=32 and key.startswith('F') else p['sources']
+        assert entry['source_paths'] and all(x in allowed for x in entry['source_paths']),key
+    assert all(x['source'] in p['sources'] or x['source'] in cx_sources for x in p['equations'])
+    cx_equations=[x for x in p['equations'] if x['source'] in cx_sources]
+    assert len(cx_equations)==9 and min(x['number'] for x in cx_equations)==29
+    cx_validation=json.loads((OUT/'complexity/audit/COMPLEXITY_VALIDATION.json').read_text())
+    assert cx_validation['status']=='PASS' and cx_validation['checks_passed']==cx_validation['checks_total']
     assert all(set(x['sources'])<=p['sources'].keys() for x in p['claims'].values())
     assert all(set(x['sources'])<=p['sources'].keys() for x in p['methods'].values())
     for path,info in p['sources'].items():
@@ -144,7 +155,8 @@ def verify():
 
     html_tree=html.parse(str(OUT/(DOC+'.html')))
     h=[' '.join(x.text_content().split()) for x in html_tree.xpath('//main/h1')]
-    assert len(h)==20 and len(html_tree.xpath('//nav//a'))==20
+    assert len(h)==21 and len(html_tree.xpath('//nav//a'))==21
+    assert h[-1]=='21. Hardware-Independent Computational Complexity Analysis'
     assert not html_tree.xpath('//script|//iframe|//link[@rel="stylesheet"]')
     for url in html_tree.xpath('//img/@src|//source/@src'):
         assert (OUT/url).is_file() and '://' not in url,url
@@ -167,7 +179,7 @@ def verify():
     assert len(xt('//m:nary'))>=4
     assert len(xt('//w:drawing'))==len(figures)
     assert any('TOC' in v for v in xt('//w:instrText/text()'))
-    assert len(xt('//w:sdtContent//w:hyperlink[@w:anchor]'))==20
+    assert len(xt('//w:sdtContent//w:hyperlink[@w:anchor]'))==21
     assert xt('//w:sectPr/w:pgSz[@w:orient="landscape"]')
     assert len(xt('//w:trPr/w:tblHeader'))==len(manifest)
     html_fig={x.text_content().split('.')[0]:x.text_content() for x in html_tree.xpath('//figcaption')}
@@ -202,16 +214,41 @@ def verify():
                 elif column in spec['percent'] and expected.get(column) not in ('','NOT RECORDED'):
                     assert value==f'{100*float(expected[column]):.3f}',(key,column,value)
                     cells+=1
+    cx=json.loads((OUT/'complexity/complexity_results.json').read_text())
+    t35=actual_html[keys.index('T35')]
+    assert len(t35)==len(cx['rows'])+1
+    na=lambda v,scale:'N/A' if v is None else f'{v/scale:.3f}'
+    for r,cells_ in zip(cx['rows'],t35[1:]):
+        expected=[na(r['params_total'],1e6),na(r['params_trainable'],1e6),na(r['macs'],1e9),na(r['flops'],1e9),
+                  na(r['fp32_bytes'],1e6),na(r['fp16_bytes'],1e6)]
+        assert cells_[2:8]==expected,(r['component_id'],cells_,expected)
+        assert (cells_[8]=='Full forward')==(r['coverage_status']=='FULL_FORWARD')
+        if r['macs'] is None:
+            assert cells_[4]==cells_[5]=='N/A'
+        cells+=6
+    t36=actual_html[keys.index('T36')]
+    for r,cells_ in zip(cx['rows'],t36[1:]):
+        for column,value in zip(['params_total','params_trainable','buffers_numel','macs','flops'],cells_[2:7]):
+            assert value==('N/A' if r[column] is None else f'{r[column]:,}'),(r['component_id'],column,value)
+            cells+=1
     wb=load_workbook(OUT/'tables/xlsx/Previous_Work_Verified_Tables.xlsx',read_only=True)
     for sheet in wb:
         key=sheet.title.split()[0]
         assert sheet.max_row==manifest[key]['rows']+1
+    wb.close()
+    wb=load_workbook(OUT/'tables/xlsx/Previous_Work_Verified_Tables.xlsx')
+    sheet=next(s for s in wb if s.title.startswith('T36 '))
+    header=[c.value for c in sheet[1]]
+    macs=[r[header.index('macs')] for r in sheet.iter_rows(min_row=2)]
+    assert [c.value if c.value!='N/A' else None for c in macs]==[r['macs'] for r in cx['rows']]
+    assert all(c.number_format=='#,##0' for c in macs if isinstance(c.value,int))
     stats={'status':'PASS','detectors':len(d['detector']),'generator_runs':len(d['generators']),'banks':len(d['banks']),
            'exact_metric_records':len(source_metrics),'numerical_source_comparisons':tests,'rounded_cells_compared':cells,
            'rendered_table_cells_equal':sum(len(row) for table in actual_html for row in table),'chapters':len(h),
            'display_omml_equations':len(omml),'inline_and_display_omml_objects':len(xt('//m:oMath')),
            'tables':len(manifest),'figures_png_and_svg':len(figures),'source_hash_checks':len(p['sources']),
-           'archive_hash_matches':len(p['archive']),'original_paper_references':6,'test_training_or_inference_operations':0}
+           'archive_hash_matches':len(p['archive']),'complexity_source_hash_checks':len(cx_sources),
+           'complexity_validation_checks':cx_validation['checks_passed'],'original_paper_references':6,'test_training_or_inference_operations':0}
     dump('audit/numerical_consistency.json',stats)
     log=['# Independent automated report validation','','**PASS**','']
     for key,value in stats.items():

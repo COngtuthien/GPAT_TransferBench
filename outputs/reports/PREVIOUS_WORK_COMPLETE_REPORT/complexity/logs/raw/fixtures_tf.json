@@ -1,0 +1,114 @@
+{
+ "schema": "gpat_complexity_raw_v1",
+ "convention": "GPAT-CPX-1",
+ "script_version": "1.0.0",
+ "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+ "target": "fixtures_tf",
+ "method": null,
+ "repo": null,
+ "repo_head": null,
+ "argv": [
+  "/home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py",
+  "fixtures_tf",
+  "--out",
+  "/home/student20261/workdir/complexity_profiling_20261205_final/raw/fixtures_tf.json"
+ ],
+ "environment": {
+  "python": "3.8.20",
+  "executable": "/home/student20261/miniconda3/envs/gpat-m6-e03/bin/python",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.17",
+  "machine": "x86_64",
+  "processor_count": 20,
+  "CUDA_VISIBLE_DEVICES": "",
+  "tensorflow": "1.15.5",
+  "numpy": "1.23.5"
+ },
+ "data_access": {
+  "face_images": 0,
+  "bank_rows": 0,
+  "val_records": 0,
+  "test_records": 0,
+  "checkpoint_writes": 0,
+  "inputs": "synthetic tensors only"
+ },
+ "wall_seconds_not_a_metric": 0.594,
+ "cases": [
+  {
+   "case": "conv3x3_same",
+   "macs": 1179648,
+   "expected_macs": 1179648,
+   "flops": 2359296,
+   "expected_flops": 2359296,
+   "tf_profiler": {
+    "Conv2D": 2359296
+   },
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "conv_s2_bias_bn_inference_lrelu",
+   "macs": 294912,
+   "expected_macs": 294912,
+   "flops": 614432,
+   "expected_flops": 614432,
+   "tf_profiler": {
+    "Conv2D": 589824,
+    "BiasAdd": 4096
+   },
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "conv2d_transpose_s2",
+   "macs": 73728,
+   "expected_macs": 73728,
+   "flops": 147456,
+   "expected_flops": 147456,
+   "tf_profiler": {
+    "Conv2DBackpropInput": 147456
+   },
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "matmul",
+   "macs": 98304,
+   "expected_macs": 98304,
+   "flops": 196608,
+   "expected_flops": 196608,
+   "tf_profiler": {
+    "MatMul": 196608
+   },
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "resize_bilinear_avgpool",
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 98304,
+   "expected_flops": 98304,
+   "tf_profiler": {
+    "AvgPool": 12288
+   },
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  },
+  {
+   "case": "sigmoid_mul_sub_clip",
+   "macs": 0,
+   "expected_macs": 0,
+   "flops": 960,
+   "expected_flops": 960,
+   "tf_profiler": {
+    "Maximum": 192,
+    "Minimum": 192,
+    "Mul": 192,
+    "Sub": 192
+   },
+   "pass": true,
+   "coverage": "FULL_FORWARD"
+  }
+ ],
+ "all_pass": true
+}

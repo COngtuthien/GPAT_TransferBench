@@ -1,0 +1,3630 @@
+{
+ "schema": "gpat_complexity_raw_v1",
+ "convention": "GPAT-CPX-1",
+ "script_version": "1.0.0",
+ "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+ "target": "dsdg",
+ "method": "E06c",
+ "repo": "/home/student20261/workdir/m8_learned_banks/clones/prod_E06c_4f5d13b3177748922470bf11599a4e7f677d7b04",
+ "repo_head": "4f5d13b3177748922470bf11599a4e7f677d7b04",
+ "argv": [
+  "/home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py",
+  "dsdg",
+  "--method",
+  "E06c",
+  "--repo",
+  "/home/student20261/workdir/m8_learned_banks/clones/prod_E06c_4f5d13b3177748922470bf11599a4e7f677d7b04",
+  "--runtime-root",
+  "/home/student20261/workdir/GPAT_TransferBench_runtime",
+  "--out",
+  "/home/student20261/workdir/complexity_profiling_20261205_final/raw/dsdg_E06c.json"
+ ],
+ "environment": {
+  "python": "3.11.16",
+  "executable": "/home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor_count": 20,
+  "CUDA_VISIBLE_DEVICES": "",
+  "torch": "2.12.1+cu130",
+  "numpy": "2.4.6"
+ },
+ "data_access": {
+  "face_images": 0,
+  "bank_rows": 0,
+  "val_records": 0,
+  "test_records": 0,
+  "checkpoint_writes": 0,
+  "inputs": "synthetic tensors only"
+ },
+ "wall_seconds_not_a_metric": 6.14,
+ "components": [
+  {
+   "method_id": "E06c",
+   "component_id": "dsdg_decoder_generation_forward",
+   "role": "generation_forward",
+   "description": "Decoder_s(hdim=128) under DataParallel: z = cat(noise_s, noise, noise) -> 6-channel 256x256 sigmoid output (spoof channels 0:3 retained, live channels 3:6 computed and discarded)",
+   "framework": "torch",
+   "device": "cpu",
+   "entry_point": "networks.define_G -> netG (generated.py:40-54)",
+   "inputs": [
+    {
+     "name": "z",
+     "shape": [
+      1,
+      384
+     ],
+     "dtype": "float32",
+     "layout": "NC",
+     "composition": "cat(noise_s [128], noise [128], noise [128]) from torch.randn"
+    }
+   ],
+   "batch_size": 1,
+   "production_batch_size": 100,
+   "mode": "eval (inference), torch.no_grad, FP32",
+   "params": {
+    "total": 19887494,
+    "trainable": 19887494,
+    "non_trainable": 0,
+    "unique_storage": 19887494,
+    "parameter_tensors": 21,
+    "parameter_names_including_aliases": 21,
+    "shared_aliases": 0,
+    "dtypes": {
+     "torch.float32": 19887494
+    },
+    "actual_parameter_bytes": 79549976,
+    "buffers_numel": 0,
+    "buffers_bytes": 0,
+    "persistent_buffers_numel": 0,
+    "buffers": {},
+    "path2_state_dict_parameter_elements": 19887494,
+    "path2_state_dict_buffer_elements": 0,
+    "path1_equals_path2": true
+   },
+   "profile": {
+    "macs": 9264168960,
+    "flops": 18574991360,
+    "flops_contraction_2xmacs": 18528337920,
+    "flops_bias_and_fused_epilogue": 401408,
+    "flops_non_contraction": 46252032,
+    "rng_elements": 0,
+    "executed_operator_invocations": 110,
+    "by_category": {
+     "activation": {
+      "invocations": 16,
+      "macs": 0,
+      "flops": 6512640
+     },
+     "convolution": {
+      "invocations": 18,
+      "macs": 9261023232,
+      "flops": 18522439680
+     },
+     "data_movement": {
+      "invocations": 54,
+      "macs": 0,
+      "flops": 0
+     },
+     "elementwise": {
+      "invocations": 7,
+      "macs": 0,
+      "flops": 3055616
+     },
+     "matmul": {
+      "invocations": 1,
+      "macs": 3145728,
+      "flops": 6299648
+     },
+     "normalization": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 36683776
+     }
+    },
+    "by_operator": {
+     "aten._record_function_enter_new": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "netG"
+      ]
+     },
+     "aten._record_function_exit": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "netG"
+      ]
+     },
+     "aten.add": {
+      "invocations": 7,
+      "macs": 0,
+      "flops": 3055616,
+      "category": "elementwise",
+      "modules": [
+       "netG.module.main.0.0",
+       "netG.module.main.10.0",
+       "netG.module.main.2.0",
+       "netG.module.main.4.0",
+       "netG.module.main.6.0",
+       "netG.module.main.8.0"
+      ]
+     },
+     "aten.addmm": {
+      "invocations": 1,
+      "macs": 3145728,
+      "flops": 6299648,
+      "category": "matmul",
+      "modules": [
+       "netG.module.fc.0"
+      ]
+     },
+     "aten.convolution": {
+      "invocations": 18,
+      "macs": 9261023232,
+      "flops": 18522439680,
+      "category": "convolution",
+      "modules": [
+       "netG.module.main.0.0.conv1",
+       "netG.module.main.0.0.conv2",
+       "netG.module.main.2.0.conv1",
+       "netG.module.main.2.0.conv2",
+       "netG.module.main.4.0.conv1",
+       "netG.module.main.4.0.conv2"
+      ]
+     },
+     "aten.empty": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "netG.module.main.0.0.bn1",
+       "netG.module.main.0.0.bn2",
+       "netG.module.main.2.0.bn1",
+       "netG.module.main.2.0.bn2",
+       "netG.module.main.4.0.bn1",
+       "netG.module.main.4.0.bn2"
+      ]
+     },
+     "aten.leaky_relu_": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 6111232,
+      "category": "activation",
+      "modules": [
+       "netG.module.main.0.0.relu1",
+       "netG.module.main.0.0.relu2",
+       "netG.module.main.2.0.relu1",
+       "netG.module.main.2.0.relu2",
+       "netG.module.main.4.0.relu1",
+       "netG.module.main.4.0.relu2"
+      ]
+     },
+     "aten.native_batch_norm": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 36683776,
+      "category": "normalization",
+      "modules": [
+       "netG.module.main.0.0.bn1",
+       "netG.module.main.0.0.bn2",
+       "netG.module.main.2.0.bn1",
+       "netG.module.main.2.0.bn2",
+       "netG.module.main.4.0.bn1",
+       "netG.module.main.4.0.bn2"
+      ]
+     },
+     "aten.relu_": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 8192,
+      "category": "activation",
+      "modules": [
+       "netG.module.fc.1"
+      ]
+     },
+     "aten.sigmoid": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 393216,
+      "category": "activation",
+      "modules": [
+       "netG.module"
+      ]
+     },
+     "aten.slice": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "<top>"
+      ]
+     },
+     "aten.t": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "netG.module.fc.0"
+      ]
+     },
+     "aten.upsample_nearest2d": {
+      "invocations": 6,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "netG.module.main.1",
+       "netG.module.main.11",
+       "netG.module.main.3",
+       "netG.module.main.5",
+       "netG.module.main.7",
+       "netG.module.main.9"
+      ]
+     },
+     "aten.view": {
+      "invocations": 30,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "netG.module",
+       "netG.module.main.0.0.bn1",
+       "netG.module.main.0.0.bn2",
+       "netG.module.main.2.0.bn1",
+       "netG.module.main.2.0.bn2",
+       "netG.module.main.4.0.bn1"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "aten.addmm",
+      "module": "netG.module.fc.0",
+      "macs": 3145728,
+      "flops": 6299648,
+      "shape": {
+       "a": [
+        1,
+        384
+       ],
+       "b": [
+        384,
+        8192
+       ],
+       "output": [
+        1,
+        8192
+       ],
+       "bias": true
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.0.0.conv1",
+      "macs": 37748736,
+      "flops": 75497472,
+      "shape": {
+       "input": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.0.0.conv2",
+      "macs": 37748736,
+      "flops": 75497472,
+      "shape": {
+       "input": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.2.0.conv1",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.2.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.4.0.conv1",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        512,
+        16,
+        16
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.4.0.conv2",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        512,
+        16,
+        16
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.6.0.conv_expand",
+      "macs": 134217728,
+      "flops": 268435456,
+      "shape": {
+       "input": [
+        1,
+        512,
+        32,
+        32
+       ],
+       "weight": [
+        256,
+        512,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        256,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.6.0.conv1",
+      "macs": 1207959552,
+      "flops": 2415919104,
+      "shape": {
+       "input": [
+        1,
+        512,
+        32,
+        32
+       ],
+       "weight": [
+        256,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.6.0.conv2",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        256,
+        32,
+        32
+       ],
+       "weight": [
+        256,
+        256,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.8.0.conv_expand",
+      "macs": 134217728,
+      "flops": 268435456,
+      "shape": {
+       "input": [
+        1,
+        256,
+        64,
+        64
+       ],
+       "weight": [
+        128,
+        256,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        128,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.8.0.conv1",
+      "macs": 1207959552,
+      "flops": 2415919104,
+      "shape": {
+       "input": [
+        1,
+        256,
+        64,
+        64
+       ],
+       "weight": [
+        128,
+        256,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        128,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.8.0.conv2",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        128,
+        64,
+        64
+       ],
+       "weight": [
+        128,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        128,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.10.0.conv_expand",
+      "macs": 134217728,
+      "flops": 268435456,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        128
+       ],
+       "weight": [
+        64,
+        128,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.10.0.conv1",
+      "macs": 1207959552,
+      "flops": 2415919104,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        128
+       ],
+       "weight": [
+        64,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.10.0.conv2",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "weight": [
+        64,
+        64,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.10.1.conv1",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "weight": [
+        64,
+        64,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.10.1.conv2",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "weight": [
+        64,
+        64,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        128,
+        128
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "netG.module.main.12",
+      "macs": 629145600,
+      "flops": 1258684416,
+      "shape": {
+       "input": [
+        1,
+        64,
+        256,
+        256
+       ],
+       "weight": [
+        6,
+        64,
+        5,
+        5
+       ],
+       "output": [
+        1,
+        6,
+        256,
+        256
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     }
+    ],
+    "outputs": [
+     {
+      "shape": [
+       1,
+       6,
+       256,
+       256
+      ],
+      "dtype": "torch.float32"
+     }
+    ]
+   },
+   "crosscheck": {
+    "flop_counter_mode": {
+     "total": 18528337920,
+     "per_operator": {
+      "aten.addmm": 6291456,
+      "aten.convolution": 18522046464
+     }
+    },
+    "module_hooks": {
+     "nn.Linear": 3145728,
+     "nn.Conv": 9261023232
+    }
+   },
+   "batch_scaling": {
+    "1": {
+     "macs": 9264168960,
+     "flops": 18574991360
+    },
+    "2": {
+     "macs": 18528337920,
+     "flops": 37149982720
+    },
+    "4": {
+     "macs": 37056675840,
+     "flops": 74299965440
+    },
+    "macs_linear_in_batch": true,
+    "flops_per_additional_sample": 18574991360,
+    "flops_batch_independent_term": 0,
+    "flops_affine_in_batch": true
+   },
+   "production_batch_profile": {
+    "macs": 926416896000,
+    "flops": 1857499136000,
+    "per_sample_macs": 9264168960.0,
+    "per_sample_flops": 18574991360.0
+   },
+   "boundary_included": [
+    "fc 384 -> 8192 + ReLU",
+    "seven residual blocks with InstanceNorm",
+    "six nearest up-samplings",
+    "output conv 64 -> 6",
+    "sigmoid"
+   ],
+   "boundary_excluded": [
+    "latent sampling (2 x 128 normal draws per image; RNG)",
+    "uint8 conversion and PNG encoding"
+   ],
+   "generation_network_is_whole_forward": true
+  },
+  {
+   "method_id": "E06c",
+   "component_id": "dsdg_encoder_spoof",
+   "role": "training_only_auxiliary",
+   "description": "Encoder_s (netE_nir): spoof image -> identity and attack latents",
+   "framework": "torch",
+   "device": "cpu",
+   "entry_point": "networks.define_G / define_IP (pinned FaceX-Zoo DSDG source)",
+   "inputs": [
+    {
+     "name": "x",
+     "shape": [
+      1,
+      3,
+      256,
+      256
+     ],
+     "dtype": "float32",
+     "layout": "NCHW"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "eval (inference), torch.no_grad",
+   "params": {
+    "total": 13790048,
+    "trainable": 13790048,
+    "non_trainable": 0,
+    "unique_storage": 13790048,
+    "parameter_tensors": 17,
+    "parameter_names_including_aliases": 17,
+    "shared_aliases": 0,
+    "dtypes": {
+     "torch.float32": 13790048
+    },
+    "actual_parameter_bytes": 55160192,
+    "buffers_numel": 0,
+    "buffers_bytes": 0,
+    "persistent_buffers_numel": 0,
+    "buffers": {},
+    "path2_state_dict_parameter_elements": 13790048,
+    "path2_state_dict_buffer_elements": 0,
+    "path1_equals_path2": true
+   },
+   "profile": {
+    "macs": 1058537472,
+    "flops": 2129268864,
+    "flops_contraction_2xmacs": 2117074944,
+    "flops_bias_and_fused_epilogue": 512,
+    "flops_non_contraction": 12193408,
+    "rng_elements": 0,
+    "executed_operator_invocations": 84,
+    "by_category": {
+     "activation": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 1523712
+     },
+     "convolution": {
+      "invocations": 15,
+      "macs": 1054343168,
+      "flops": 2108686336
+     },
+     "data_movement": {
+      "invocations": 36,
+      "macs": 0,
+      "flops": 0
+     },
+     "elementwise": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 499712
+     },
+     "matmul": {
+      "invocations": 1,
+      "macs": 4194304,
+      "flops": 8389120
+     },
+     "normalization": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 9154176
+     },
+     "pooling": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1015808
+     }
+    },
+    "by_operator": {
+     "aten.add": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 499712,
+      "category": "elementwise",
+      "modules": [
+       "dsdg_encoder_spoof.main.10.0",
+       "dsdg_encoder_spoof.main.12.0",
+       "dsdg_encoder_spoof.main.4.0",
+       "dsdg_encoder_spoof.main.6.0",
+       "dsdg_encoder_spoof.main.8.0"
+      ]
+     },
+     "aten.addmm": {
+      "invocations": 1,
+      "macs": 4194304,
+      "flops": 8389120,
+      "category": "matmul",
+      "modules": [
+       "dsdg_encoder_spoof.fc"
+      ]
+     },
+     "aten.avg_pool2d": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1015808,
+      "category": "pooling",
+      "modules": [
+       "dsdg_encoder_spoof.main.11",
+       "dsdg_encoder_spoof.main.3",
+       "dsdg_encoder_spoof.main.5",
+       "dsdg_encoder_spoof.main.7",
+       "dsdg_encoder_spoof.main.9"
+      ]
+     },
+     "aten.convolution": {
+      "invocations": 15,
+      "macs": 1054343168,
+      "flops": 2108686336,
+      "category": "convolution",
+      "modules": [
+       "dsdg_encoder_spoof.main.0",
+       "dsdg_encoder_spoof.main.4.0.conv1",
+       "dsdg_encoder_spoof.main.4.0.conv2",
+       "dsdg_encoder_spoof.main.4.0.conv_expand",
+       "dsdg_encoder_spoof.main.6.0.conv1",
+       "dsdg_encoder_spoof.main.6.0.conv_expand"
+      ]
+     },
+     "aten.empty": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_spoof.main.1",
+       "dsdg_encoder_spoof.main.4.0.bn1",
+       "dsdg_encoder_spoof.main.4.0.bn2",
+       "dsdg_encoder_spoof.main.6.0.bn1",
+       "dsdg_encoder_spoof.main.6.0.bn2",
+       "dsdg_encoder_spoof.main.8.0.bn1"
+      ]
+     },
+     "aten.leaky_relu": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 524288,
+      "category": "activation",
+      "modules": [
+       "dsdg_encoder_spoof.main.2"
+      ]
+     },
+     "aten.leaky_relu_": {
+      "invocations": 10,
+      "macs": 0,
+      "flops": 999424,
+      "category": "activation",
+      "modules": [
+       "dsdg_encoder_spoof.main.4.0.relu1",
+       "dsdg_encoder_spoof.main.4.0.relu2",
+       "dsdg_encoder_spoof.main.6.0.relu1",
+       "dsdg_encoder_spoof.main.6.0.relu2",
+       "dsdg_encoder_spoof.main.8.0.relu1",
+       "dsdg_encoder_spoof.main.8.0.relu2"
+      ]
+     },
+     "aten.native_batch_norm": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 9154176,
+      "category": "normalization",
+      "modules": [
+       "dsdg_encoder_spoof.main.1",
+       "dsdg_encoder_spoof.main.4.0.bn1",
+       "dsdg_encoder_spoof.main.4.0.bn2",
+       "dsdg_encoder_spoof.main.6.0.bn1",
+       "dsdg_encoder_spoof.main.6.0.bn2",
+       "dsdg_encoder_spoof.main.8.0.bn1"
+      ]
+     },
+     "aten.split": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_spoof"
+      ]
+     },
+     "aten.t": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_spoof.fc"
+      ]
+     },
+     "aten.view": {
+      "invocations": 23,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_spoof.main.1",
+       "dsdg_encoder_spoof.main.4.0.bn1",
+       "dsdg_encoder_spoof.main.4.0.bn2",
+       "dsdg_encoder_spoof.main.6.0.bn1",
+       "dsdg_encoder_spoof.main.6.0.bn2",
+       "dsdg_encoder_spoof.main.8.0.bn1"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.0",
+      "macs": 39321600,
+      "flops": 78643200,
+      "shape": {
+       "input": [
+        1,
+        3,
+        256,
+        256
+       ],
+       "weight": [
+        32,
+        3,
+        5,
+        5
+       ],
+       "output": [
+        1,
+        32,
+        128,
+        128
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.4.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        32,
+        64,
+        64
+       ],
+       "weight": [
+        64,
+        32,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.4.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        32,
+        64,
+        64
+       ],
+       "weight": [
+        64,
+        32,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.4.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "weight": [
+        64,
+        64,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.6.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        64,
+        32,
+        32
+       ],
+       "weight": [
+        128,
+        64,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.6.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        64,
+        32,
+        32
+       ],
+       "weight": [
+        128,
+        64,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.6.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "weight": [
+        128,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.8.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.8.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.8.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        256,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.10.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        256,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        256,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.10.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        256,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        256,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.10.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.12.0.conv1",
+      "macs": 37748736,
+      "flops": 75497472,
+      "shape": {
+       "input": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_spoof.main.12.0.conv2",
+      "macs": 37748736,
+      "flops": 75497472,
+      "shape": {
+       "input": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.addmm",
+      "module": "dsdg_encoder_spoof.fc",
+      "macs": 4194304,
+      "flops": 8389120,
+      "shape": {
+       "a": [
+        1,
+        8192
+       ],
+       "b": [
+        8192,
+        512
+       ],
+       "output": [
+        1,
+        512
+       ],
+       "bias": true
+      }
+     }
+    ],
+    "outputs": [
+     {
+      "shape": [
+       1,
+       128
+      ],
+      "dtype": "torch.float32"
+     },
+     {
+      "shape": [
+       1,
+       128
+      ],
+      "dtype": "torch.float32"
+     },
+     {
+      "shape": [
+       1,
+       128
+      ],
+      "dtype": "torch.float32"
+     },
+     {
+      "shape": [
+       1,
+       128
+      ],
+      "dtype": "torch.float32"
+     }
+    ]
+   },
+   "crosscheck": {
+    "flop_counter_mode": {
+     "total": 2117074944,
+     "per_operator": {
+      "aten.convolution": 2108686336,
+      "aten.addmm": 8388608
+     }
+    },
+    "module_hooks": {
+     "nn.Conv": 1054343168,
+     "nn.Linear": 4194304
+    }
+   },
+   "trained_in_generator_training": true
+  },
+  {
+   "method_id": "E06c",
+   "component_id": "dsdg_encoder_live",
+   "role": "training_only_auxiliary",
+   "description": "Encoder (netE_vis): live image -> identity latent",
+   "framework": "torch",
+   "device": "cpu",
+   "entry_point": "networks.define_G / define_IP (pinned FaceX-Zoo DSDG source)",
+   "inputs": [
+    {
+     "name": "x",
+     "shape": [
+      1,
+      3,
+      256,
+      256
+     ],
+     "dtype": "float32",
+     "layout": "NCHW"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "eval (inference), torch.no_grad",
+   "params": {
+    "total": 11692640,
+    "trainable": 11692640,
+    "non_trainable": 0,
+    "unique_storage": 11692640,
+    "parameter_tensors": 17,
+    "parameter_names_including_aliases": 17,
+    "shared_aliases": 0,
+    "dtypes": {
+     "torch.float32": 11692640
+    },
+    "actual_parameter_bytes": 46770560,
+    "buffers_numel": 0,
+    "buffers_bytes": 0,
+    "persistent_buffers_numel": 0,
+    "buffers": {},
+    "path2_state_dict_parameter_elements": 11692640,
+    "path2_state_dict_buffer_elements": 0,
+    "path1_equals_path2": true
+   },
+   "profile": {
+    "macs": 1056440320,
+    "flops": 2125074304,
+    "flops_contraction_2xmacs": 2112880640,
+    "flops_bias_and_fused_epilogue": 256,
+    "flops_non_contraction": 12193408,
+    "rng_elements": 0,
+    "executed_operator_invocations": 84,
+    "by_category": {
+     "activation": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 1523712
+     },
+     "convolution": {
+      "invocations": 15,
+      "macs": 1054343168,
+      "flops": 2108686336
+     },
+     "data_movement": {
+      "invocations": 36,
+      "macs": 0,
+      "flops": 0
+     },
+     "elementwise": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 499712
+     },
+     "matmul": {
+      "invocations": 1,
+      "macs": 2097152,
+      "flops": 4194560
+     },
+     "normalization": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 9154176
+     },
+     "pooling": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1015808
+     }
+    },
+    "by_operator": {
+     "aten.add": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 499712,
+      "category": "elementwise",
+      "modules": [
+       "dsdg_encoder_live.main.10.0",
+       "dsdg_encoder_live.main.12.0",
+       "dsdg_encoder_live.main.4.0",
+       "dsdg_encoder_live.main.6.0",
+       "dsdg_encoder_live.main.8.0"
+      ]
+     },
+     "aten.addmm": {
+      "invocations": 1,
+      "macs": 2097152,
+      "flops": 4194560,
+      "category": "matmul",
+      "modules": [
+       "dsdg_encoder_live.fc"
+      ]
+     },
+     "aten.avg_pool2d": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1015808,
+      "category": "pooling",
+      "modules": [
+       "dsdg_encoder_live.main.11",
+       "dsdg_encoder_live.main.3",
+       "dsdg_encoder_live.main.5",
+       "dsdg_encoder_live.main.7",
+       "dsdg_encoder_live.main.9"
+      ]
+     },
+     "aten.convolution": {
+      "invocations": 15,
+      "macs": 1054343168,
+      "flops": 2108686336,
+      "category": "convolution",
+      "modules": [
+       "dsdg_encoder_live.main.0",
+       "dsdg_encoder_live.main.4.0.conv1",
+       "dsdg_encoder_live.main.4.0.conv2",
+       "dsdg_encoder_live.main.4.0.conv_expand",
+       "dsdg_encoder_live.main.6.0.conv1",
+       "dsdg_encoder_live.main.6.0.conv_expand"
+      ]
+     },
+     "aten.empty": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_live.main.1",
+       "dsdg_encoder_live.main.4.0.bn1",
+       "dsdg_encoder_live.main.4.0.bn2",
+       "dsdg_encoder_live.main.6.0.bn1",
+       "dsdg_encoder_live.main.6.0.bn2",
+       "dsdg_encoder_live.main.8.0.bn1"
+      ]
+     },
+     "aten.leaky_relu": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 524288,
+      "category": "activation",
+      "modules": [
+       "dsdg_encoder_live.main.2"
+      ]
+     },
+     "aten.leaky_relu_": {
+      "invocations": 10,
+      "macs": 0,
+      "flops": 999424,
+      "category": "activation",
+      "modules": [
+       "dsdg_encoder_live.main.4.0.relu1",
+       "dsdg_encoder_live.main.4.0.relu2",
+       "dsdg_encoder_live.main.6.0.relu1",
+       "dsdg_encoder_live.main.6.0.relu2",
+       "dsdg_encoder_live.main.8.0.relu1",
+       "dsdg_encoder_live.main.8.0.relu2"
+      ]
+     },
+     "aten.native_batch_norm": {
+      "invocations": 11,
+      "macs": 0,
+      "flops": 9154176,
+      "category": "normalization",
+      "modules": [
+       "dsdg_encoder_live.main.1",
+       "dsdg_encoder_live.main.4.0.bn1",
+       "dsdg_encoder_live.main.4.0.bn2",
+       "dsdg_encoder_live.main.6.0.bn1",
+       "dsdg_encoder_live.main.6.0.bn2",
+       "dsdg_encoder_live.main.8.0.bn1"
+      ]
+     },
+     "aten.split": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_live"
+      ]
+     },
+     "aten.t": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_live.fc"
+      ]
+     },
+     "aten.view": {
+      "invocations": 23,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_encoder_live.main.1",
+       "dsdg_encoder_live.main.4.0.bn1",
+       "dsdg_encoder_live.main.4.0.bn2",
+       "dsdg_encoder_live.main.6.0.bn1",
+       "dsdg_encoder_live.main.6.0.bn2",
+       "dsdg_encoder_live.main.8.0.bn1"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.0",
+      "macs": 39321600,
+      "flops": 78643200,
+      "shape": {
+       "input": [
+        1,
+        3,
+        256,
+        256
+       ],
+       "weight": [
+        32,
+        3,
+        5,
+        5
+       ],
+       "output": [
+        1,
+        32,
+        128,
+        128
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.4.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        32,
+        64,
+        64
+       ],
+       "weight": [
+        64,
+        32,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.4.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        32,
+        64,
+        64
+       ],
+       "weight": [
+        64,
+        32,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.4.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "weight": [
+        64,
+        64,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.6.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        64,
+        32,
+        32
+       ],
+       "weight": [
+        128,
+        64,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.6.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        64,
+        32,
+        32
+       ],
+       "weight": [
+        128,
+        64,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.6.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "weight": [
+        128,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        128,
+        32,
+        32
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.8.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.8.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.8.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        256,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.10.0.conv_expand",
+      "macs": 8388608,
+      "flops": 16777216,
+      "shape": {
+       "input": [
+        1,
+        256,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        256,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.10.0.conv1",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        256,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        256,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.10.0.conv2",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        8,
+        8
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.12.0.conv1",
+      "macs": 37748736,
+      "flops": 75497472,
+      "shape": {
+       "input": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_encoder_live.main.12.0.conv2",
+      "macs": 37748736,
+      "flops": 75497472,
+      "shape": {
+       "input": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "weight": [
+        512,
+        512,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        512,
+        4,
+        4
+       ],
+       "bias": false,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.addmm",
+      "module": "dsdg_encoder_live.fc",
+      "macs": 2097152,
+      "flops": 4194560,
+      "shape": {
+       "a": [
+        1,
+        8192
+       ],
+       "b": [
+        8192,
+        256
+       ],
+       "output": [
+        1,
+        256
+       ],
+       "bias": true
+      }
+     }
+    ],
+    "outputs": [
+     {
+      "shape": [
+       1,
+       128
+      ],
+      "dtype": "torch.float32"
+     },
+     {
+      "shape": [
+       1,
+       128
+      ],
+      "dtype": "torch.float32"
+     }
+    ]
+   },
+   "crosscheck": {
+    "flop_counter_mode": {
+     "total": 2112880640,
+     "per_operator": {
+      "aten.convolution": 2108686336,
+      "aten.addmm": 4194304
+     }
+    },
+    "module_hooks": {
+     "nn.Conv": 1054343168,
+     "nn.Linear": 2097152
+    }
+   },
+   "trained_in_generator_training": true
+  },
+  {
+   "method_id": "E06c",
+   "component_id": "dsdg_attack_classifier",
+   "role": "training_only_auxiliary",
+   "description": "Cls (netCls): attack latent -> 1 attack logits",
+   "framework": "torch",
+   "device": "cpu",
+   "entry_point": "networks.define_G / define_IP (pinned FaceX-Zoo DSDG source)",
+   "inputs": [
+    {
+     "name": "x",
+     "shape": [
+      1,
+      128
+     ],
+     "dtype": "float32",
+     "layout": "NC"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "eval (inference), torch.no_grad",
+   "params": {
+    "total": 129,
+    "trainable": 129,
+    "non_trainable": 0,
+    "unique_storage": 129,
+    "parameter_tensors": 2,
+    "parameter_names_including_aliases": 2,
+    "shared_aliases": 0,
+    "dtypes": {
+     "torch.float32": 129
+    },
+    "actual_parameter_bytes": 516,
+    "buffers_numel": 0,
+    "buffers_bytes": 0,
+    "persistent_buffers_numel": 0,
+    "buffers": {},
+    "path2_state_dict_parameter_elements": 129,
+    "path2_state_dict_buffer_elements": 0,
+    "path1_equals_path2": true
+   },
+   "profile": {
+    "macs": 128,
+    "flops": 257,
+    "flops_contraction_2xmacs": 256,
+    "flops_bias_and_fused_epilogue": 1,
+    "flops_non_contraction": 0,
+    "rng_elements": 128,
+    "executed_operator_invocations": 3,
+    "by_category": {
+     "data_movement": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0
+     },
+     "matmul": {
+      "invocations": 1,
+      "macs": 128,
+      "flops": 257
+     },
+     "rng": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0
+     }
+    },
+    "by_operator": {
+     "aten.addmm": {
+      "invocations": 1,
+      "macs": 128,
+      "flops": 257,
+      "category": "matmul",
+      "modules": [
+       "dsdg_attack_classifier.fc"
+      ]
+     },
+     "aten.rand": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "rng",
+      "modules": [
+       "<top>"
+      ]
+     },
+     "aten.t": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_attack_classifier.fc"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "aten.addmm",
+      "module": "dsdg_attack_classifier.fc",
+      "macs": 128,
+      "flops": 257,
+      "shape": {
+       "a": [
+        1,
+        128
+       ],
+       "b": [
+        128,
+        1
+       ],
+       "output": [
+        1,
+        1
+       ],
+       "bias": true
+      }
+     }
+    ],
+    "outputs": [
+     {
+      "shape": [
+       1,
+       1
+      ],
+      "dtype": "torch.float32"
+     }
+    ]
+   },
+   "crosscheck": {
+    "flop_counter_mode": {
+     "total": 256,
+     "per_operator": {
+      "aten.addmm": 256
+     }
+    },
+    "module_hooks": {
+     "nn.Linear": 128
+    }
+   },
+   "trained_in_generator_training": true
+  },
+  {
+   "method_id": "E06c",
+   "component_id": "dsdg_identity_network",
+   "role": "training_only_auxiliary",
+   "description": "LightCNN-29v2 (netIP): frozen pretrained identity features on 128x128 grayscale",
+   "framework": "torch",
+   "device": "cpu",
+   "entry_point": "networks.define_G / define_IP (pinned FaceX-Zoo DSDG source)",
+   "inputs": [
+    {
+     "name": "x",
+     "shape": [
+      1,
+      1,
+      128,
+      128
+     ],
+     "dtype": "float32",
+     "layout": "NCHW"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "eval (inference), torch.no_grad",
+   "params": {
+    "total": 10475872,
+    "trainable": 10475872,
+    "non_trainable": 0,
+    "unique_storage": 10475872,
+    "parameter_tensors": 60,
+    "parameter_names_including_aliases": 60,
+    "shared_aliases": 0,
+    "dtypes": {
+     "torch.float32": 10475872
+    },
+    "actual_parameter_bytes": 41903488,
+    "buffers_numel": 0,
+    "buffers_bytes": 0,
+    "persistent_buffers_numel": 0,
+    "buffers": {},
+    "path2_state_dict_parameter_elements": 10475872,
+    "path2_state_dict_buffer_elements": 0,
+    "path1_equals_path2": true
+   },
+   "profile": {
+    "macs": 3617062912,
+    "flops": 7247102208,
+    "flops_contraction_2xmacs": 7234125824,
+    "flops_bias_and_fused_epilogue": 6324480,
+    "flops_non_contraction": 6651904,
+    "rng_elements": 0,
+    "executed_operator_invocations": 112,
+    "by_category": {
+     "convolution": {
+      "invocations": 29,
+      "macs": 3614965760,
+      "flops": 7236255744
+     },
+     "data_movement": {
+      "invocations": 31,
+      "macs": 0,
+      "flops": 0
+     },
+     "elementwise": {
+      "invocations": 43,
+      "macs": 0,
+      "flops": 4186112
+     },
+     "matmul": {
+      "invocations": 1,
+      "macs": 2097152,
+      "flops": 4194560
+     },
+     "pooling": {
+      "invocations": 8,
+      "macs": 0,
+      "flops": 2465792
+     }
+    },
+    "by_operator": {
+     "aten.add": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 1024000,
+      "category": "elementwise",
+      "modules": [
+       "dsdg_identity_network",
+       "dsdg_identity_network.block1.0",
+       "dsdg_identity_network.block2.0",
+       "dsdg_identity_network.block2.1",
+       "dsdg_identity_network.block3.0",
+       "dsdg_identity_network.block3.1"
+      ]
+     },
+     "aten.addmm": {
+      "invocations": 1,
+      "macs": 2097152,
+      "flops": 4194560,
+      "category": "matmul",
+      "modules": [
+       "dsdg_identity_network.fc"
+      ]
+     },
+     "aten.avg_pool2d": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 1409024,
+      "category": "pooling",
+      "modules": [
+       "dsdg_identity_network"
+      ]
+     },
+     "aten.convolution": {
+      "invocations": 29,
+      "macs": 3614965760,
+      "flops": 7236255744,
+      "category": "convolution",
+      "modules": [
+       "dsdg_identity_network.block1.0.conv1.filter",
+       "dsdg_identity_network.block1.0.conv2.filter",
+       "dsdg_identity_network.block2.0.conv1.filter",
+       "dsdg_identity_network.conv1.filter",
+       "dsdg_identity_network.group1.conv.filter",
+       "dsdg_identity_network.group1.conv_a.filter"
+      ]
+     },
+     "aten.max_pool2d_with_indices": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 1056768,
+      "category": "pooling",
+      "modules": [
+       "dsdg_identity_network"
+      ]
+     },
+     "aten.maximum": {
+      "invocations": 29,
+      "macs": 0,
+      "flops": 3162112,
+      "category": "elementwise",
+      "modules": [
+       "dsdg_identity_network.block1.0.conv1",
+       "dsdg_identity_network.block1.0.conv2",
+       "dsdg_identity_network.block2.0.conv1",
+       "dsdg_identity_network.conv1",
+       "dsdg_identity_network.group1.conv",
+       "dsdg_identity_network.group1.conv_a"
+      ]
+     },
+     "aten.split": {
+      "invocations": 29,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_identity_network.block1.0.conv1",
+       "dsdg_identity_network.block1.0.conv2",
+       "dsdg_identity_network.block2.0.conv1",
+       "dsdg_identity_network.conv1",
+       "dsdg_identity_network.group1.conv",
+       "dsdg_identity_network.group1.conv_a"
+      ]
+     },
+     "aten.t": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_identity_network.fc"
+      ]
+     },
+     "aten.view": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "dsdg_identity_network"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.conv1.filter",
+      "macs": 39321600,
+      "flops": 80216064,
+      "shape": {
+       "input": [
+        1,
+        1,
+        128,
+        128
+       ],
+       "weight": [
+        96,
+        1,
+        5,
+        5
+       ],
+       "output": [
+        1,
+        96,
+        128,
+        128
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block1.0.conv1.filter",
+      "macs": 169869312,
+      "flops": 340131840,
+      "shape": {
+       "input": [
+        1,
+        48,
+        64,
+        64
+       ],
+       "weight": [
+        96,
+        48,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        96,
+        64,
+        64
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block1.0.conv2.filter",
+      "macs": 169869312,
+      "flops": 340131840,
+      "shape": {
+       "input": [
+        1,
+        48,
+        64,
+        64
+       ],
+       "weight": [
+        96,
+        48,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        96,
+        64,
+        64
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group1.conv_a.filter",
+      "macs": 18874368,
+      "flops": 38141952,
+      "shape": {
+       "input": [
+        1,
+        48,
+        64,
+        64
+       ],
+       "weight": [
+        96,
+        48,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        96,
+        64,
+        64
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group1.conv.filter",
+      "macs": 339738624,
+      "flops": 680263680,
+      "shape": {
+       "input": [
+        1,
+        48,
+        64,
+        64
+       ],
+       "weight": [
+        192,
+        48,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        192,
+        64,
+        64
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block2.0.conv1.filter",
+      "macs": 169869312,
+      "flops": 339935232,
+      "shape": {
+       "input": [
+        1,
+        96,
+        32,
+        32
+       ],
+       "weight": [
+        192,
+        96,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        192,
+        32,
+        32
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block2.0.conv2.filter",
+      "macs": 169869312,
+      "flops": 339935232,
+      "shape": {
+       "input": [
+        1,
+        96,
+        32,
+        32
+       ],
+       "weight": [
+        192,
+        96,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        192,
+        32,
+        32
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block2.1.conv1.filter",
+      "macs": 169869312,
+      "flops": 339935232,
+      "shape": {
+       "input": [
+        1,
+        96,
+        32,
+        32
+       ],
+       "weight": [
+        192,
+        96,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        192,
+        32,
+        32
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block2.1.conv2.filter",
+      "macs": 169869312,
+      "flops": 339935232,
+      "shape": {
+       "input": [
+        1,
+        96,
+        32,
+        32
+       ],
+       "weight": [
+        192,
+        96,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        192,
+        32,
+        32
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group2.conv_a.filter",
+      "macs": 18874368,
+      "flops": 37945344,
+      "shape": {
+       "input": [
+        1,
+        96,
+        32,
+        32
+       ],
+       "weight": [
+        192,
+        96,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        192,
+        32,
+        32
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group2.conv.filter",
+      "macs": 339738624,
+      "flops": 679870464,
+      "shape": {
+       "input": [
+        1,
+        96,
+        32,
+        32
+       ],
+       "weight": [
+        384,
+        96,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        384,
+        32,
+        32
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block3.0.conv1.filter",
+      "macs": 169869312,
+      "flops": 339836928,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        384,
+        192,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        384,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block3.0.conv2.filter",
+      "macs": 169869312,
+      "flops": 339836928,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        384,
+        192,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        384,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block3.1.conv1.filter",
+      "macs": 169869312,
+      "flops": 339836928,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        384,
+        192,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        384,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block3.1.conv2.filter",
+      "macs": 169869312,
+      "flops": 339836928,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        384,
+        192,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        384,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block3.2.conv1.filter",
+      "macs": 169869312,
+      "flops": 339836928,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        384,
+        192,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        384,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block3.2.conv2.filter",
+      "macs": 169869312,
+      "flops": 339836928,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        384,
+        192,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        384,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group3.conv_a.filter",
+      "macs": 18874368,
+      "flops": 37847040,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        384,
+        192,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        384,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group3.conv.filter",
+      "macs": 113246208,
+      "flops": 226557952,
+      "shape": {
+       "input": [
+        1,
+        192,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        192,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.0.conv1.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.0.conv2.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.1.conv1.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.1.conv2.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.2.conv1.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.2.conv2.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.3.conv1.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.block4.3.conv2.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group4.conv_a.filter",
+      "macs": 8388608,
+      "flops": 16842752,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        1,
+        1
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.convolution",
+      "module": "dsdg_identity_network.group4.conv.filter",
+      "macs": 75497472,
+      "flops": 151060480,
+      "shape": {
+       "input": [
+        1,
+        128,
+        16,
+        16
+       ],
+       "weight": [
+        256,
+        128,
+        3,
+        3
+       ],
+       "output": [
+        1,
+        256,
+        16,
+        16
+       ],
+       "bias": true,
+       "transposed": false,
+       "groups": 1
+      }
+     },
+     {
+      "op": "aten.addmm",
+      "module": "dsdg_identity_network.fc",
+      "macs": 2097152,
+      "flops": 4194560,
+      "shape": {
+       "a": [
+        1,
+        8192
+       ],
+       "b": [
+        8192,
+        256
+       ],
+       "output": [
+        1,
+        256
+       ],
+       "bias": true
+      }
+     }
+    ],
+    "outputs": [
+     {
+      "shape": [
+       1,
+       256
+      ],
+      "dtype": "torch.float32"
+     }
+    ]
+   },
+   "crosscheck": {
+    "flop_counter_mode": {
+     "total": 7234125824,
+     "per_operator": {
+      "aten.convolution": 7229931520,
+      "aten.addmm": 4194304
+     }
+    },
+    "module_hooks": {
+     "nn.Conv": 3614965760,
+     "nn.Linear": 2097152
+    }
+   },
+   "trained_in_generator_training": false
+  }
+ ],
+ "pinned_source": {
+  "family": "DSDG",
+  "root": "/home/student20261/workdir/m8_learned_banks/clones/prod_E06c_4f5d13b3177748922470bf11599a4e7f677d7b04/third_party/source_cache/facexzoo/addition_module/DSDG",
+  "commit": "16b793a7564a4b9308cf94e62bdb2ffacb3a725a",
+  "files": {
+   "generated.py": "77a7ba32c9b4a4c19798f62cb81327f36761dac79e3bb561ba4927f6961a71c1",
+   "misc/__init__.py": "fd6e5a4e1da02f9a8621fdc178004ec73d46dbae3610b99e224cfc880f2fd6b5",
+   "misc/util.py": "64aa2d0983988a37d160920275a317b886442a601908e5b3669e487cefe941c7",
+   "networks/__init__.py": "989737735aa0e0e0e36e1c8c7b0f56008f017f42626e3ca5b2519c6e845680c8",
+   "networks/generator.py": "c8516e2a3a33c609c605378a50b31ed9a77c483f2acbbc85d4846c1b607cd303",
+   "networks/light_cnn.py": "a66539b53cd9d8a081fd0a4e523b61aa39d9d0a42b2f68ad1146cfdd3e8eddba"
+  }
+ },
+ "determinism": {
+  "default_dtype": "torch.float32",
+  "matmul_tf32": false,
+  "cudnn_tf32": false,
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": true,
+  "matmul_precision": "highest",
+  "autocast": false,
+  "official_cudnn_benchmark_overridden": true
+ },
+ "checkpoint_identity": [
+  {
+   "method_id": "E06c",
+   "seed": 42,
+   "run_id": "27dcaf23aac18d7a",
+   "checkpoint_sha256": "665684fddf11ec28b95e2a98122c85bfc5352bb8ea69ecb60caac9418c0871d9",
+   "checkpoint_size_bytes": 79577600,
+   "epoch": 200,
+   "pickled_class": "Decoder_s",
+   "keys_shapes_equal": true,
+   "strict_load_ok": true,
+   "state_elements": 19887494,
+   "all_finite": true
+  },
+  {
+   "method_id": "E06c",
+   "seed": 1337,
+   "run_id": "49a179a4dca77f41",
+   "checkpoint_sha256": "43ffa30dc7eaa568bc0b573a34978f897f46156232ee1a7e71d7f994beb8f336",
+   "checkpoint_size_bytes": 79577600,
+   "epoch": 200,
+   "pickled_class": "Decoder_s",
+   "keys_shapes_equal": true,
+   "strict_load_ok": true,
+   "state_elements": 19887494,
+   "all_finite": true
+  },
+  {
+   "method_id": "E06c",
+   "seed": 2026,
+   "run_id": "86b631403e3c4ee1",
+   "checkpoint_sha256": "dc6c54b4357a51546c3abab3b957dd4b19044ae0188dde417df03446fc951878",
+   "checkpoint_size_bytes": 79577600,
+   "epoch": 200,
+   "pickled_class": "Decoder_s",
+   "keys_shapes_equal": true,
+   "strict_load_ok": true,
+   "state_elements": 19887494,
+   "all_finite": true
+  }
+ ],
+ "source_files": {
+  "methods/dsdg/bank_adapter.py": "6b4c6553c743482b68f40bc84728561dabc0be6c499a59e61c3fa536725edce3",
+  "methods/common/learned_bank.py": "cda769b797506ba4914989606d22628776c664bebaeba028e420d9f5f180f79a",
+  "methods/common/learned_bank_sources.json": "758371a55e8413b58f1631789866d1f3140654277a457707eec5c57dfb39da11",
+  "methods/dsdg/training_graph.py": "d355978de4cb0e6c8a068f3a1bc36e917885c18c7dba054f9ab13b0233a66892"
+ },
+ "training_guards": {
+  "installed": true,
+  "note": "optimizer construction/step, backward and torch.save raise in this process",
+  "triggered": 0
+ }
+}

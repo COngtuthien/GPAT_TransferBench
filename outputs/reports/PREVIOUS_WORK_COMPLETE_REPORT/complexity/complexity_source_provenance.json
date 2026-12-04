@@ -1,0 +1,601 @@
+{
+ "schema": "gpat_complexity_source_provenance_v1",
+ "report_snapshot_commit": "bec9331b68eb204983f6d2b7b81257cd6ae5d741",
+ "profiler": {
+  "path": "complexity/scripts/profile_model_complexity.py",
+  "sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926"
+ },
+ "host_runner": {
+  "path": "complexity/scripts/run_profiling_host.sh",
+  "sha256": "ec13d89016f57e5e1e5ec11c2713fd3bccc713027619be510c4383cd8e47e168"
+ },
+ "host": "GPU host of the frozen runs (RTX 3090 present; CPU used except E05); host-side work directory complexity_profiling_20261205_final",
+ "raw_records": {
+  "detector.json": {
+   "sha256": "22e790a6d9d8a45a039125790455bd9f6287f4855579967a9dca5f857c48426c",
+   "command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= /home/student20261/workdir/envs/gpat-m8-downstream/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py detector --repo /home/student20261/workdir/m10_launch/science_exec --closure /home/student20261/workdir/complexity_profiling_20261205_final/M10_TRAIN_VAL_MATRIX_CLOSURE.json --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/detector.json",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/workdir/envs/gpat-m8-downstream/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch": "2.12.1+cu130",
+    "torchvision": "0.27.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "repo_head": "0de4741720d52b77dae718febdd56e5c23ecb157"
+  },
+  "dsdg_E06b.json": {
+   "sha256": "ea37565a95f531745b30040183b1795ea99ce2919c5ce6591b2b8b8f0e985f0b",
+   "command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 /home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py dsdg --method E06b --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E06b_99ea8268fd0bbfd2cdeb51c1607307b9a1155ef6 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/dsdg_E06b.json",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch": "2.12.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "repo_head": "99ea8268fd0bbfd2cdeb51c1607307b9a1155ef6"
+  },
+  "dsdg_E06c.json": {
+   "sha256": "95e65f4d69e561fd0b639c73beb427a8ce0a9d0aabe3141c94f98e935dffa9e7",
+   "command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 /home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py dsdg --method E06c --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E06c_4f5d13b3177748922470bf11599a4e7f677d7b04 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/dsdg_E06c.json",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch": "2.12.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "repo_head": "4f5d13b3177748922470bf11599a4e7f677d7b04"
+  },
+  "e03.json": {
+   "sha256": "729b219c70ca354d73db727b00f2138c5056d9767ef18fc093b8bf923549f227",
+   "command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= TF_CPP_MIN_LOG_LEVEL=2 /home/student20261/miniconda3/envs/gpat-m6-e03/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py e03 --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E03_4c43b5182b3a14211f8ac5fdefdbed093bd755af --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/e03.json",
+   "environment": {
+    "python": "3.8.20",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e03/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.17",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "tensorflow": "1.15.5",
+    "numpy": "1.23.5"
+   },
+   "repo_head": "4c43b5182b3a14211f8ac5fdefdbed093bd755af"
+  },
+  "e04.json": {
+   "sha256": "4cd2675c24c405d1367e2158e1e4e8f79008e2624cb9546a4749f842c8ffbdd1",
+   "command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= TF_CPP_MIN_LOG_LEVEL=2 /home/student20261/miniconda3/envs/gpat-m6-e03/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py e04 --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E04_fabc1ef5069c05cd1d39e17057a90148fa296220 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/e04.json",
+   "environment": {
+    "python": "3.8.20",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e03/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.17",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "tensorflow": "1.15.5",
+    "numpy": "1.23.5"
+   },
+   "repo_head": "fabc1ef5069c05cd1d39e17057a90148fa296220"
+  },
+  "e05.json": {
+   "sha256": "40986685361f7d72011be8de88f9d6adc6a4eb65965c15b83b81540e788c1b00",
+   "command": "env -i HOME=/home/student20261 PATH=/home/student20261/miniconda3/envs/gpat-m6-e05/bin:/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 CUDA_HOME=/home/student20261/miniconda3/envs/gpat-m6-e05 TORCH_EXTENSIONS_DIR=/home/student20261/workdir/GPAT_TransferBench_runtime/builds/e05_pcgan/torch_extensions TORCH_CUDA_ARCH_LIST=8.6 NVIDIA_TF32_OVERRIDE=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONHASHSEED=0 /home/student20261/miniconda3/envs/gpat-m6-e05/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py e05 --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E05_125a8b3d5a1553e3fabbbc54cf4c2fdfb55e29a3 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/e05.json",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e05/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "torch": "2.12.1+cu130",
+    "torchvision": "0.27.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "repo_head": "125a8b3d5a1553e3fabbbc54cf4c2fdfb55e29a3"
+  },
+  "fixtures_tf.json": {
+   "sha256": "844b9306cf9076a603e45c3aa7fc150522325b5198b17116d74e7bbff3f1de2d",
+   "command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= TF_CPP_MIN_LOG_LEVEL=2 /home/student20261/miniconda3/envs/gpat-m6-e03/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py fixtures_tf --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/fixtures_tf.json",
+   "environment": {
+    "python": "3.8.20",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e03/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.17",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "tensorflow": "1.15.5",
+    "numpy": "1.23.5"
+   },
+   "repo_head": null
+  },
+  "fixtures_torch.json": {
+   "sha256": "a5ce5aea097d666d2a2ce5fbe31b955f512b98393c01be18a8f02aee316b3bb2",
+   "command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= /home/student20261/workdir/envs/gpat-m8-downstream/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py fixtures_torch --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/fixtures_torch.json",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/workdir/envs/gpat-m8-downstream/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch": "2.12.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "repo_head": null
+  }
+ },
+ "methods": {
+  "E03": {
+   "execution_clone_commit": "4c43b5182b3a14211f8ac5fdefdbed093bd755af",
+   "execution_clone_is_ancestor_of_snapshot": true,
+   "repo_files": {
+    "methods/stdn/bank_adapter.py": {
+     "sha256": "71ddcd2f7bed5b87c4015793f14e5b1350e69213eb189f951a161289abd06c5b",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/common/learned_bank.py": {
+     "sha256": "cda769b797506ba4914989606d22628776c664bebaeba028e420d9f5f180f79a",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": false,
+     "role": "identity_tooling",
+     "snapshot_difference": "additive E04 bank extension (commits 92ef74c, ce16e3a) after the E03/E05/E06 execution clones; the execution clone commit is an ancestor of bec9331 and the clone blob is the version that produced the banks; no model-construction code is read from this file"
+    },
+    "methods/common/learned_bank_sources.json": {
+     "sha256": "758371a55e8413b58f1631789866d1f3140654277a457707eec5c57dfb39da11",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "identity_tooling"
+    }
+   },
+   "pinned_upstream_files": {
+    "model/config.py": {
+     "committed_sha256": "31dbee51353a355f4d45143bfc3beb3e9695df60e5d83fd09520a709bcdb6a01",
+     "verified_on_host": true
+    },
+    "model/dataset.py": {
+     "committed_sha256": "11509d80d31a0cd2ea085af0848333d1a22e920d3c066aab47cc0b06c4175b17",
+     "verified_on_host": true
+    },
+    "model/model.py": {
+     "committed_sha256": "a422834d59d24db684cc28f470fdd6eb8b1658bfb40ba113393df627d6fc3743",
+     "verified_on_host": true
+    },
+    "model/utils.py": {
+     "committed_sha256": "772f749cb6dd71ab6adb786c7d40b48c14f2b2ab4ad4368d190a2cc5a1681770",
+     "verified_on_host": true
+    },
+    "model/warp.py": {
+     "committed_sha256": "60c29a03fb596bee3b59e41eec57675bbade8d438a85b9abca310b53207ad794",
+     "verified_on_host": true
+    },
+    "test.py": {
+     "committed_sha256": "2fcbc81154f6e375795b1a07032db4f8759a492c34a08b5a67ae2f05f3a4e2b2",
+     "verified_on_host": true
+    },
+    "train.py": {
+     "committed_sha256": "87cebbd05551ea542de83d4dba365d30d090656343a099fea2c886b82f293878",
+     "verified_on_host": true
+    }
+   },
+   "config": {
+    "path": "configs/methods/e03_stdn.yaml",
+    "sha256": "08dde851bc9e8ac688c794a6a6999204a7e5b75fb244fcd97e46b22dcb302fe0",
+    "equals_snapshot_bec9331": true
+   },
+   "model_source_sha256": "0b00fbe937f0b39080bd2a9463efd1a40726eb10de3440df3632182793826eac",
+   "model_config_sha256": "08dde851bc9e8ac688c794a6a6999204a7e5b75fb244fcd97e46b22dcb302fe0",
+   "environment": {
+    "python": "3.8.20",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e03/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.17",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "tensorflow": "1.15.5",
+    "numpy": "1.23.5"
+   },
+   "raw_record": {
+    "path": "complexity/logs/raw/e03.json",
+    "sha256": "729b219c70ca354d73db727b00f2138c5056d9767ef18fc093b8bf923549f227",
+    "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+    "convention": "GPAT-CPX-1"
+   },
+   "execution_command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= TF_CPP_MIN_LOG_LEVEL=2 /home/student20261/miniconda3/envs/gpat-m6-e03/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py e03 --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E03_4c43b5182b3a14211f8ac5fdefdbed093bd755af --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/e03.json"
+  },
+  "E04": {
+   "execution_clone_commit": "fabc1ef5069c05cd1d39e17057a90148fa296220",
+   "execution_clone_is_ancestor_of_snapshot": true,
+   "repo_files": {
+    "methods/physics_std/bank_adapter.py": {
+     "sha256": "fb0901b3d79fbe8d47674b0e6b5232c086d5b8bf776296802f9df166e3f96ad5",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/physics_std/network.py": {
+     "sha256": "9d691809d487c5c9c27b5c9e08389225f606f8d72f1017d2991cd71e6214da21",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/physics_std/trace_transfer.py": {
+     "sha256": "8152a7643858cb523344dcfa8fbe1a84168082d545d6ca68f7435cf2a06882cd",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/physics_std/training_graph.py": {
+     "sha256": "af17ab2789f203834d9fd9121b357dd3e44e49689fccac6be25024926bf69f51",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/common/learned_bank.py": {
+     "sha256": "5f6e6bc0e88230ae15249fcbe67ea48db7a6bd573ed180c9c378718d3505737d",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "identity_tooling"
+    }
+   },
+   "pinned_upstream_files": {},
+   "config": {
+    "path": "configs/methods/e04_physics_std.yaml",
+    "sha256": "418617942ebd87c45cb92bb7dc9ad96a6500a104489a657f9ca3345c3686576a",
+    "equals_snapshot_bec9331": true
+   },
+   "model_source_sha256": "a8f1447691ba60e4c20c01b50db0b226fd34e9634abbc7616f04a62767c42ba1",
+   "model_config_sha256": "418617942ebd87c45cb92bb7dc9ad96a6500a104489a657f9ca3345c3686576a",
+   "environment": {
+    "python": "3.8.20",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e03/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.17",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "tensorflow": "1.15.5",
+    "numpy": "1.23.5"
+   },
+   "raw_record": {
+    "path": "complexity/logs/raw/e04.json",
+    "sha256": "4cd2675c24c405d1367e2158e1e4e8f79008e2624cb9546a4749f842c8ffbdd1",
+    "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+    "convention": "GPAT-CPX-1"
+   },
+   "execution_command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= TF_CPP_MIN_LOG_LEVEL=2 /home/student20261/miniconda3/envs/gpat-m6-e03/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py e04 --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E04_fabc1ef5069c05cd1d39e17057a90148fa296220 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/e04.json"
+  },
+  "E05": {
+   "execution_clone_commit": "125a8b3d5a1553e3fabbbc54cf4c2fdfb55e29a3",
+   "execution_clone_is_ancestor_of_snapshot": true,
+   "repo_files": {
+    "methods/pcgan/bank_adapter.py": {
+     "sha256": "38cae7fc6bf1a5dfb0dc9bda02204bbf9350018880ffbdb1598ba8ec89a997e7",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/pcgan/production_runner.py": {
+     "sha256": "5622b292cc0e44d28f682d903a9eb82945da41498343fa3a62bd867124ed33e0",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/pcgan/training_qualification.py": {
+     "sha256": "065ab951fa0463345bbd9ad1258a8e306569b3710505b22640ec9bf7d7951848",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/common/learned_bank.py": {
+     "sha256": "cda769b797506ba4914989606d22628776c664bebaeba028e420d9f5f180f79a",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": false,
+     "role": "identity_tooling",
+     "snapshot_difference": "additive E04 bank extension (commits 92ef74c, ce16e3a) after the E03/E05/E06 execution clones; the execution clone commit is an ancestor of bec9331 and the clone blob is the version that produced the banks; no model-construction code is read from this file"
+    },
+    "methods/common/learned_bank_sources.json": {
+     "sha256": "758371a55e8413b58f1631789866d1f3140654277a457707eec5c57dfb39da11",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "identity_tooling"
+    },
+    "environments/e05.compatibility_patch_manifest.json": {
+     "sha256": "b5d4d279c3332e6a3e3044e526d0b1304e0084cfc1450b38ce1a368a578052ac",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    }
+   },
+   "pinned_upstream_files": {
+    "models/networks/encoder.py": {
+     "committed_sha256": "5a059500d7964969bc7adefe8ea60e12185f1747d95f0d16dc54d53c84400f58",
+     "verified_on_host": true
+    },
+    "models/networks/generator.py": {
+     "committed_sha256": "c8d31a71e5956e53d2dd44faadea7fce395d3589ddd5ab23bab95cd59102c705",
+     "verified_on_host": true
+    },
+    "models/networks/stylegan2_layers.py": {
+     "committed_sha256": "2bb9f9e798bee049020f335e2da79f20fed57178be07c08f9b0df0caf4fe6673",
+     "verified_on_host": true
+    },
+    "util/util.py": {
+     "committed_sha256": "1877a389417a0c6f746006da852d09b3109ecfed2b119d5dc692519aa848b3eb",
+     "verified_on_host": true
+    }
+   },
+   "config": {
+    "path": "configs/methods/e05_pcgan.yaml",
+    "sha256": "478756e150c427832315800acba954cedf778bac520eee3bde8cabf7359e71de",
+    "equals_snapshot_bec9331": true
+   },
+   "model_source_sha256": "b31855e3dcec5927953dbaf95311af118f59a3ee513ddaac9a1d9f961d53f217",
+   "model_config_sha256": "478756e150c427832315800acba954cedf778bac520eee3bde8cabf7359e71de",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e05/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "torch": "2.12.1+cu130",
+    "torchvision": "0.27.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "raw_record": {
+    "path": "complexity/logs/raw/e05.json",
+    "sha256": "40986685361f7d72011be8de88f9d6adc6a4eb65965c15b83b81540e788c1b00",
+    "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+    "convention": "GPAT-CPX-1"
+   },
+   "execution_command": "env -i HOME=/home/student20261 PATH=/home/student20261/miniconda3/envs/gpat-m6-e05/bin:/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 CUDA_HOME=/home/student20261/miniconda3/envs/gpat-m6-e05 TORCH_EXTENSIONS_DIR=/home/student20261/workdir/GPAT_TransferBench_runtime/builds/e05_pcgan/torch_extensions TORCH_CUDA_ARCH_LIST=8.6 NVIDIA_TF32_OVERRIDE=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONHASHSEED=0 /home/student20261/miniconda3/envs/gpat-m6-e05/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py e05 --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E05_125a8b3d5a1553e3fabbbc54cf4c2fdfb55e29a3 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/e05.json"
+  },
+  "E06c": {
+   "execution_clone_commit": "4f5d13b3177748922470bf11599a4e7f677d7b04",
+   "execution_clone_is_ancestor_of_snapshot": true,
+   "repo_files": {
+    "methods/dsdg/bank_adapter.py": {
+     "sha256": "6b4c6553c743482b68f40bc84728561dabc0be6c499a59e61c3fa536725edce3",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/common/learned_bank.py": {
+     "sha256": "cda769b797506ba4914989606d22628776c664bebaeba028e420d9f5f180f79a",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": false,
+     "role": "identity_tooling",
+     "snapshot_difference": "additive E04 bank extension (commits 92ef74c, ce16e3a) after the E03/E05/E06 execution clones; the execution clone commit is an ancestor of bec9331 and the clone blob is the version that produced the banks; no model-construction code is read from this file"
+    },
+    "methods/common/learned_bank_sources.json": {
+     "sha256": "758371a55e8413b58f1631789866d1f3140654277a457707eec5c57dfb39da11",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "identity_tooling"
+    },
+    "methods/dsdg/training_graph.py": {
+     "sha256": "d355978de4cb0e6c8a068f3a1bc36e917885c18c7dba054f9ab13b0233a66892",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    }
+   },
+   "pinned_upstream_files": {
+    "generated.py": {
+     "committed_sha256": "77a7ba32c9b4a4c19798f62cb81327f36761dac79e3bb561ba4927f6961a71c1",
+     "verified_on_host": true
+    },
+    "misc/__init__.py": {
+     "committed_sha256": "fd6e5a4e1da02f9a8621fdc178004ec73d46dbae3610b99e224cfc880f2fd6b5",
+     "verified_on_host": true
+    },
+    "misc/util.py": {
+     "committed_sha256": "64aa2d0983988a37d160920275a317b886442a601908e5b3669e487cefe941c7",
+     "verified_on_host": true
+    },
+    "networks/__init__.py": {
+     "committed_sha256": "989737735aa0e0e0e36e1c8c7b0f56008f017f42626e3ca5b2519c6e845680c8",
+     "verified_on_host": true
+    },
+    "networks/generator.py": {
+     "committed_sha256": "c8516e2a3a33c609c605378a50b31ed9a77c483f2acbbc85d4846c1b607cd303",
+     "verified_on_host": true
+    },
+    "networks/light_cnn.py": {
+     "committed_sha256": "a66539b53cd9d8a081fd0a4e523b61aa39d9d0a42b2f68ad1146cfdd3e8eddba",
+     "verified_on_host": true
+    }
+   },
+   "config": {
+    "path": "configs/methods/e06c_dsdg_bin_idfree.yaml",
+    "sha256": "7176dd4cd49007320ab0c44519e7efde60568098503077303218bd913b6b5002",
+    "equals_snapshot_bec9331": true
+   },
+   "model_source_sha256": "e5b5db9a16f4909c7599300588684b6361f3c61889716ec74303165de108345d",
+   "model_config_sha256": "7176dd4cd49007320ab0c44519e7efde60568098503077303218bd913b6b5002",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch": "2.12.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "raw_record": {
+    "path": "complexity/logs/raw/dsdg_E06c.json",
+    "sha256": "95e65f4d69e561fd0b639c73beb427a8ce0a9d0aabe3141c94f98e935dffa9e7",
+    "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+    "convention": "GPAT-CPX-1"
+   },
+   "execution_command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 /home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py dsdg --method E06c --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E06c_4f5d13b3177748922470bf11599a4e7f677d7b04 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/dsdg_E06c.json"
+  },
+  "E06b": {
+   "execution_clone_commit": "99ea8268fd0bbfd2cdeb51c1607307b9a1155ef6",
+   "execution_clone_is_ancestor_of_snapshot": true,
+   "repo_files": {
+    "methods/dsdg/bank_adapter.py": {
+     "sha256": "6b4c6553c743482b68f40bc84728561dabc0be6c499a59e61c3fa536725edce3",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "methods/common/learned_bank.py": {
+     "sha256": "cda769b797506ba4914989606d22628776c664bebaeba028e420d9f5f180f79a",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": false,
+     "role": "identity_tooling",
+     "snapshot_difference": "additive E04 bank extension (commits 92ef74c, ce16e3a) after the E03/E05/E06 execution clones; the execution clone commit is an ancestor of bec9331 and the clone blob is the version that produced the banks; no model-construction code is read from this file"
+    },
+    "methods/common/learned_bank_sources.json": {
+     "sha256": "758371a55e8413b58f1631789866d1f3140654277a457707eec5c57dfb39da11",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "identity_tooling"
+    },
+    "methods/dsdg/training_graph.py": {
+     "sha256": "d355978de4cb0e6c8a068f3a1bc36e917885c18c7dba054f9ab13b0233a66892",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    }
+   },
+   "pinned_upstream_files": {
+    "generated.py": {
+     "committed_sha256": "77a7ba32c9b4a4c19798f62cb81327f36761dac79e3bb561ba4927f6961a71c1",
+     "verified_on_host": true
+    },
+    "misc/__init__.py": {
+     "committed_sha256": "fd6e5a4e1da02f9a8621fdc178004ec73d46dbae3610b99e224cfc880f2fd6b5",
+     "verified_on_host": true
+    },
+    "misc/util.py": {
+     "committed_sha256": "64aa2d0983988a37d160920275a317b886442a601908e5b3669e487cefe941c7",
+     "verified_on_host": true
+    },
+    "networks/__init__.py": {
+     "committed_sha256": "989737735aa0e0e0e36e1c8c7b0f56008f017f42626e3ca5b2519c6e845680c8",
+     "verified_on_host": true
+    },
+    "networks/generator.py": {
+     "committed_sha256": "c8516e2a3a33c609c605378a50b31ed9a77c483f2acbbc85d4846c1b607cd303",
+     "verified_on_host": true
+    },
+    "networks/light_cnn.py": {
+     "committed_sha256": "a66539b53cd9d8a081fd0a4e523b61aa39d9d0a42b2f68ad1146cfdd3e8eddba",
+     "verified_on_host": true
+    }
+   },
+   "config": {
+    "path": "configs/methods/e06b_dsdg_native.yaml",
+    "sha256": "9d665dc2c909d421b8e54964407e27bb40d133f11bceec2e2cb29810f268417f",
+    "equals_snapshot_bec9331": true
+   },
+   "model_source_sha256": "e5b5db9a16f4909c7599300588684b6361f3c61889716ec74303165de108345d",
+   "model_config_sha256": "9d665dc2c909d421b8e54964407e27bb40d133f11bceec2e2cb29810f268417f",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch": "2.12.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "raw_record": {
+    "path": "complexity/logs/raw/dsdg_E06b.json",
+    "sha256": "ea37565a95f531745b30040183b1795ea99ce2919c5ce6591b2b8b8f0e985f0b",
+    "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+    "convention": "GPAT-CPX-1"
+   },
+   "execution_command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=8 /home/student20261/miniconda3/envs/gpat-m6-e06c/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py dsdg --method E06b --repo /home/student20261/workdir/m8_learned_banks/clones/prod_E06b_99ea8268fd0bbfd2cdeb51c1607307b9a1155ef6 --runtime-root /home/student20261/workdir/GPAT_TransferBench_runtime --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/dsdg_E06b.json"
+  },
+  "SHARED": {
+   "execution_clone_commit": "0de4741720d52b77dae718febdd56e5c23ecb157",
+   "execution_clone_is_ancestor_of_snapshot": true,
+   "repo_files": {
+    "gpatbench/downstream/resnet_runner.py": {
+     "sha256": "30c9191d997c9d5112cc3f1156139743d9fa3404b466e3e96e06e0643cea11ed",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "gpatbench/downstream/science_runner.py": {
+     "sha256": "6ed903f3dc9def18abeba8e9e4243d4df5e8760d51e67b9d76cef3d559574bc2",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    },
+    "configs/frozen/downstream_resnet18.yaml": {
+     "sha256": "f117c57380404bccfdc42370290c4bd2141b69346d3ee3f044d020f8b90a447b",
+     "equals_clone_commit_blob": true,
+     "equals_snapshot_bec9331": true,
+     "role": "model_definition"
+    }
+   },
+   "pinned_upstream_files": {},
+   "config": {
+    "path": "configs/frozen/downstream_resnet18.yaml",
+    "sha256": "f117c57380404bccfdc42370290c4bd2141b69346d3ee3f044d020f8b90a447b",
+    "equals_snapshot_bec9331": true
+   },
+   "model_source_sha256": "888b71bacba24d14973a3e5904aa49539b206c2f0f187b1ae48149042f1cd0ef",
+   "model_config_sha256": "f117c57380404bccfdc42370290c4bd2141b69346d3ee3f044d020f8b90a447b",
+   "environment": {
+    "python": "3.11.16",
+    "executable": "/home/student20261/workdir/envs/gpat-m8-downstream/bin/python",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor_count": 20,
+    "CUDA_VISIBLE_DEVICES": "",
+    "torch": "2.12.1+cu130",
+    "torchvision": "0.27.1+cu130",
+    "numpy": "2.4.6"
+   },
+   "raw_record": {
+    "path": "complexity/logs/raw/detector.json",
+    "sha256": "22e790a6d9d8a45a039125790455bd9f6287f4855579967a9dca5f857c48426c",
+    "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+    "convention": "GPAT-CPX-1"
+   },
+   "execution_command": "env -i HOME=/home/student20261 PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES= /home/student20261/workdir/envs/gpat-m8-downstream/bin/python -B /home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py detector --repo /home/student20261/workdir/m10_launch/science_exec --closure /home/student20261/workdir/complexity_profiling_20261205_final/M10_TRAIN_VAL_MATRIX_CLOSURE.json --out /home/student20261/workdir/complexity_profiling_20261205_final/raw/detector.json"
+  }
+ },
+ "non_neural_sources": {
+  "E01": {
+   "config": "configs/methods/e01_fas_aug.yaml",
+   "config_sha256": "87012ea73ab4195ae01898d2be9558b95713e2dca4cc340b5e38cf8936dbc9e0",
+   "implementation": [
+    "methods/fas_aug/e01.py",
+    "methods/fas_aug/official.py"
+   ],
+   "implementation_sha256": {
+    "methods/fas_aug/e01.py": "c896d5b65dc3c719d1d81cc003b702aa5b77fb3b3a9653a3261aa8787ca00d70",
+    "methods/fas_aug/official.py": "909ece16ca2bb2df05e10c10804efd74b193baa39bd881693468d5c715ae5f7a"
+   }
+  },
+  "E02": {
+   "config": "configs/methods/e02_freqsub.yaml",
+   "config_sha256": "fdf74776cc100d5b5c1ed5f58b84ebb0dfd534782fbb7fc34382919d38d67bf0",
+   "implementation": [
+    "methods/freq_sub/e02.py"
+   ],
+   "implementation_sha256": {
+    "methods/freq_sub/e02.py": "7c2a539efa296e83e0e0d8d93cd94b877efe59dc86271b8e009563cbf7c07c78"
+   }
+  }
+ }
+}

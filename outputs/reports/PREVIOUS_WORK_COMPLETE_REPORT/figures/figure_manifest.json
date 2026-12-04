@@ -1210,5 +1210,84 @@
       "outputs/audit/M11_TEST/runs/E06c_seed2026/evaluation.json",
       "outputs/audit/M11_TEST/runs/E06c_seed42/evaluation.json"
     ]
+  },
+  "F32": {
+    "title": "Learned generator and detector parameters",
+    "caption": "Parameters of the network executed for one synthetic image (E05: encoder plus generator) and of the shared ResNet-18 detector. Training-only discriminators and auxiliary networks are excluded (T37). E00 has no generator; E01 and E02 have no learned parameters and their compute is not counted.",
+    "tables": [
+      "T35"
+    ],
+    "files": {
+      "png": "figures/png/F32.png",
+      "svg": "figures/svg/F32.svg"
+    },
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ]
+  },
+  "F33": {
+    "title": "MACs and FLOPs per generated image",
+    "caption": "One generation forward per synthetic image under GPAT-CPX-1, and one detector forward per 224 x 224 frame. FLOPs = 2 x MACs + bias + all non-contraction arithmetic. N/A rows are not counted and are not zero.",
+    "tables": [
+      "T35"
+    ],
+    "files": {
+      "png": "figures/png/F33.png",
+      "svg": "figures/svg/F33.svg"
+    },
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ]
+  },
+  "F34": {
+    "title": "Standardised model weight size",
+    "caption": "Parameter storage at 4 bytes (FP32) and 2 bytes (FP16) per parameter. Buffers and checkpoint files are excluded; checkpoint file sizes are reference values in T40 and are not weight sizes.",
+    "tables": [
+      "T35",
+      "T40"
+    ],
+    "files": {
+      "png": "figures/png/F34.png",
+      "svg": "figures/svg/F34.svg"
+    },
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_model_registry.json",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ]
+  },
+  "F35": {
+    "title": "Generator relative to the downstream detector",
+    "caption": "Ratios of the generation network to the shared ResNet-18 detector (dashed line = 1). The generator runs once per synthetic image offline; the detector runs on every training and evaluation frame. The ratio is architectural only and does not predict runtime.",
+    "tables": [
+      "T35"
+    ],
+    "files": {
+      "png": "figures/png/F35.png",
+      "svg": "figures/svg/F35.svg"
+    },
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ]
+  },
+  "F36": {
+    "title": "Where the FLOPs are",
+    "caption": "Left: share of FLOPs in convolution, transposed convolution, matrix-product and FIR contractions. Right: all remaining arithmetic per generation forward and per detector forward. The per-category split is in T38.",
+    "tables": [
+      "T35",
+      "T38"
+    ],
+    "files": {
+      "png": "figures/png/F36.png",
+      "svg": "figures/svg/F36.svg"
+    },
+    "source_paths": [
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_operator_coverage.csv",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+    ]
   }
 }

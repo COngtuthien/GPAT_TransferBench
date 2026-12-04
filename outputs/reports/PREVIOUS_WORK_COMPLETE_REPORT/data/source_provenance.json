@@ -2597,6 +2597,196 @@
       "note": "The JSON registry maps detailed records to snapshot and digest.",
       "percent": [],
       "stats": []
+    },
+    "T35": {
+      "title": "Hardware-independent complexity comparison",
+      "path": "tables/csv/T35.csv",
+      "rows": 13,
+      "columns": [
+        "method",
+        "component",
+        "params_M",
+        "trainable_M",
+        "macs_G",
+        "flops_G",
+        "fp32_MB",
+        "fp16_MB",
+        "coverage"
+      ],
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml"
+      ],
+      "note": "One forward pass at batch size 1 under convention GPAT-CPX-1. 1 MB = 1,000,000 bytes. N/A is not zero: E00 has no generator, and E01/E02 are non-neural CPU pipelines whose compute is not counted. Rows of one method are separate boundaries and are never added together.",
+      "percent": [],
+      "stats": [],
+      "complexity": true
+    },
+    "T36": {
+      "title": "Exact complexity integers and binary sizes",
+      "path": "tables/csv/T36.csv",
+      "rows": 13,
+      "columns": [
+        "method",
+        "component",
+        "params_total",
+        "params_trainable",
+        "buffers",
+        "macs",
+        "flops",
+        "fp32_MiB"
+      ],
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ],
+      "note": "Exact integers from the registry. Buffers (normalisation statistics, FIR kernels) are not parameters. MiB = 1,048,576 bytes. The export adds FP32 bytes, random draws and input shapes.",
+      "percent": [],
+      "stats": [],
+      "thousands": [
+        "params_total",
+        "params_trainable",
+        "buffers",
+        "macs",
+        "flops"
+      ],
+      "complexity": true
+    },
+    "T37": {
+      "title": "Training-only discriminators and auxiliary networks",
+      "path": "tables/csv/T37.csv",
+      "rows": 17,
+      "columns": [
+        "method",
+        "component",
+        "params_total",
+        "params_trainable",
+        "macs",
+        "flops",
+        "fp32_MB",
+        "coverage"
+      ],
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ],
+      "note": "Used only during generator training; never part of the generation cost. Trainable means updated by the frozen training optimizer: the DSDG identity network (frozen, pretrained) and attack classifier are outside it (0 trainable). PCGAN PatchD is not profiled because its input is a random set of crops; its parameters come from the constructed module and the checkpoints.",
+      "percent": [],
+      "stats": [],
+      "thousands": [
+        "params_total",
+        "params_trainable",
+        "macs",
+        "flops"
+      ],
+      "complexity": true
+    },
+    "T38": {
+      "title": "FLOPs decomposition by operator category",
+      "path": "tables/csv/T38.csv",
+      "rows": 10,
+      "columns": [
+        "method",
+        "component",
+        "contraction_MF",
+        "bias_MF",
+        "normalization_MF",
+        "activation_MF",
+        "elementwise_MF",
+        "resampling_MF",
+        "reduction_MF",
+        "total_MF"
+      ],
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_operator_coverage.csv"
+      ],
+      "note": "MFLOPs (millions of FLOPs) per category; categories sum exactly to the total. Contractions are exactly 2 x MACs (convolution, transposed convolution, matrix products, FIR filtering); Bias holds bias additions inside or after them. The PCGAN fused bias-activation kernel is counted under Activation.",
+      "percent": [
+        "contraction_share"
+      ],
+      "stats": [],
+      "thousands": [
+        "contraction_MF",
+        "bias_MF",
+        "normalization_MF",
+        "activation_MF",
+        "elementwise_MF",
+        "resampling_MF",
+        "reduction_MF",
+        "total_MF"
+      ],
+      "complexity": true
+    },
+    "T39": {
+      "title": "Operator coverage and independent cross-checks",
+      "path": "tables/csv/T39.csv",
+      "rows": 27,
+      "columns": [
+        "method",
+        "component",
+        "framework",
+        "operator_types",
+        "invocations",
+        "unsupported",
+        "coverage",
+        "second_path",
+        "agreement"
+      ],
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_operator_coverage.csv"
+      ],
+      "note": "Operator types and invocations recorded inside the forward boundary. Agreement compares contraction counts with an independent counting path. TF discriminators are checked by recomputing every logged contraction from its shapes (Rules only).",
+      "percent": [],
+      "stats": [],
+      "thousands": [
+        "invocations"
+      ],
+      "complexity": true
+    },
+    "T40": {
+      "title": "Checkpoint identity and file size versus weight size",
+      "path": "tables/csv/T40.csv",
+      "rows": 6,
+      "columns": [
+        "method",
+        "artifact",
+        "seeds_verified",
+        "generator_params",
+        "fp32_weight_MB",
+        "checkpoint_file_MB",
+        "checkpoint_contents"
+      ],
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_model_registry.json",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ],
+      "note": "Checkpoint files are reference values only and are not weight sizes. The parameter column is the generation network (detector for the last row).",
+      "percent": [],
+      "stats": [],
+      "thousands": [
+        "seeds_verified",
+        "generator_params"
+      ],
+      "complexity": true
+    },
+    "T41": {
+      "title": "Not-applicable and non-neural classifications",
+      "path": "tables/csv/T41.csv",
+      "rows": 3,
+      "columns": [
+        "method",
+        "classification",
+        "parameters",
+        "reason"
+      ],
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_source_provenance.json"
+      ],
+      "note": "MACs and FLOPs are not applicable. They are not zero.",
+      "percent": [],
+      "stats": [],
+      "complexity": true
     }
   },
   "archive": [
@@ -2671,6 +2861,36 @@
       "sha256": "2d91fabf8851279ef278a5cd0ed75edae1aa6a567b7a217c903d00f53775e9a0"
     }
   ],
+  "complexity_sources": {
+    "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json": {
+      "sha256": "d3ab8af994d5389c2cfb3b626a514453f34c25d886d0acafa30b48133d91abf0",
+      "origin": "complexity profiling (this report revision; not bec9331 evidence)"
+    },
+    "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_model_registry.json": {
+      "sha256": "9d1e33b1b64cff4134cb7164b1b5d0417ab7d2e53988946cd8be851c9294df44",
+      "origin": "complexity profiling (this report revision; not bec9331 evidence)"
+    },
+    "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml": {
+      "sha256": "939d999c2c68ff8142eea61bfad0edea58cbfc8edd1416b66135f7087836cb02",
+      "origin": "complexity profiling (this report revision; not bec9331 evidence)"
+    },
+    "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_operator_coverage.csv": {
+      "sha256": "98f6211ade16e139f2e867e2d68dd8baf2bc489431b11c7ddebd41ea02914cac",
+      "origin": "complexity profiling (this report revision; not bec9331 evidence)"
+    },
+    "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_source_provenance.json": {
+      "sha256": "96382b0f06f14835b87b35b5d49eac84c06df0f685c136c1742803d53766f8a9",
+      "origin": "complexity profiling (this report revision; not bec9331 evidence)"
+    },
+    "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.csv": {
+      "sha256": "0f11192982a8fbf98e48df0978a67ecf3ef12a3dc0fef552fa3b71d022f10359",
+      "origin": "complexity profiling (this report revision; not bec9331 evidence)"
+    },
+    "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/audit/COMPLEXITY_VALIDATION.json": {
+      "sha256": "905f1e85e376ec8c7481c245dd452c26df0b152a7a1fb7630308a31fcc3774eb",
+      "origin": "complexity profiling (this report revision; not bec9331 evidence)"
+    }
+  },
   "figures": {
     "F01": {
       "title": "Frozen previous-work experimental pipeline",
@@ -3883,6 +4103,85 @@
         "outputs/audit/M11_TEST/runs/E06c_seed2026/evaluation.json",
         "outputs/audit/M11_TEST/runs/E06c_seed42/evaluation.json"
       ]
+    },
+    "F32": {
+      "title": "Learned generator and detector parameters",
+      "caption": "Parameters of the network executed for one synthetic image (E05: encoder plus generator) and of the shared ResNet-18 detector. Training-only discriminators and auxiliary networks are excluded (T37). E00 has no generator; E01 and E02 have no learned parameters and their compute is not counted.",
+      "tables": [
+        "T35"
+      ],
+      "files": {
+        "png": "figures/png/F32.png",
+        "svg": "figures/svg/F32.svg"
+      },
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ]
+    },
+    "F33": {
+      "title": "MACs and FLOPs per generated image",
+      "caption": "One generation forward per synthetic image under GPAT-CPX-1, and one detector forward per 224 x 224 frame. FLOPs = 2 x MACs + bias + all non-contraction arithmetic. N/A rows are not counted and are not zero.",
+      "tables": [
+        "T35"
+      ],
+      "files": {
+        "png": "figures/png/F33.png",
+        "svg": "figures/svg/F33.svg"
+      },
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ]
+    },
+    "F34": {
+      "title": "Standardised model weight size",
+      "caption": "Parameter storage at 4 bytes (FP32) and 2 bytes (FP16) per parameter. Buffers and checkpoint files are excluded; checkpoint file sizes are reference values in T40 and are not weight sizes.",
+      "tables": [
+        "T35",
+        "T40"
+      ],
+      "files": {
+        "png": "figures/png/F34.png",
+        "svg": "figures/svg/F34.svg"
+      },
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_model_registry.json",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ]
+    },
+    "F35": {
+      "title": "Generator relative to the downstream detector",
+      "caption": "Ratios of the generation network to the shared ResNet-18 detector (dashed line = 1). The generator runs once per synthetic image offline; the detector runs on every training and evaluation frame. The ratio is architectural only and does not predict runtime.",
+      "tables": [
+        "T35"
+      ],
+      "files": {
+        "png": "figures/png/F35.png",
+        "svg": "figures/svg/F35.svg"
+      },
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ]
+    },
+    "F36": {
+      "title": "Where the FLOPs are",
+      "caption": "Left: share of FLOPs in convolution, transposed convolution, matrix-product and FIR contractions. Right: all remaining arithmetic per generation forward and per detector forward. The per-category split is in T38.",
+      "tables": [
+        "T35",
+        "T38"
+      ],
+      "files": {
+        "png": "figures/png/F36.png",
+        "svg": "figures/svg/F36.svg"
+      },
+      "source_paths": [
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_operator_coverage.csv",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+        "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_results.json"
+      ]
     }
   },
   "equations": [
@@ -4053,6 +4352,60 @@
       "source": "methods/dsdg/training_graph.py",
       "locator": "total_loss",
       "latex": "L=L_{\\mathrm{rec}}+w(K+50M+1000I+\\lambda_pP+10C+O)"
+    },
+    {
+      "number": 29,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.parameters",
+      "latex": "P_{\\mathrm{total}}=\\sum_{\\theta\\in\\mathcal{U}}\\mathrm{numel}(\\theta),\\qquad P_{\\mathrm{trainable}}=\\sum_{\\theta\\in\\mathcal{U}_{\\mathrm{train}}}\\mathrm{numel}(\\theta)"
+    },
+    {
+      "number": 30,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.macs.counted_operators.convolution",
+      "latex": "\\mathrm{MACs}_{\\mathrm{conv}}=N\\,H_{o}\\,W_{o}\\,C_{o}\\,\\frac{C_{i}}{g}\\,K_h\\,K_w"
+    },
+    {
+      "number": 31,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.macs.counted_operators.transposed_convolution",
+      "latex": "\\mathrm{MACs}_{\\mathrm{convT}}=N\\,H_{i}\\,W_{i}\\,C_{i}\\,\\frac{C_{o}}{g}\\,K_h\\,K_w"
+    },
+    {
+      "number": 32,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.macs.counted_operators.matrix_product",
+      "latex": "\\mathrm{MACs}_{\\mathrm{mm}}=B\\,M\\,N\\,K"
+    },
+    {
+      "number": 33,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.macs.counted_operators.fir_filter",
+      "latex": "\\mathrm{MACs}_{\\mathrm{FIR}}=N\\,C\\,H_{o}\\,W_{o}\\,\\frac{k_h}{u_y}\\,\\frac{k_w}{u_x}"
+    },
+    {
+      "number": 34,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.flops",
+      "latex": "\\mathrm{FLOPs}=2\\,\\mathrm{MACs}+F_{\\mathrm{bias}}+F_{\\mathrm{other}}"
+    },
+    {
+      "number": 35,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.flops.normalization",
+      "latex": "F_{\\mathrm{norm}}^{\\mathrm{inference}}=4n+2C,\\qquad F_{\\mathrm{norm}}^{\\mathrm{statistics}}=8n+4G"
+    },
+    {
+      "number": 36,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "metrics.model_weight_size",
+      "latex": "S_{\\mathrm{FP32}}=\\frac{4\\,P_{\\mathrm{total}}}{10^{6}}\\ \\mathrm{MB},\\qquad S_{\\mathrm{FP16}}=\\frac{2\\,P_{\\mathrm{total}}}{10^{6}}\\ \\mathrm{MB}"
+    },
+    {
+      "number": 37,
+      "source": "outputs/reports/PREVIOUS_WORK_COMPLETE_REPORT/complexity/complexity_protocol.yaml",
+      "locator": "boundaries.generation_forward",
+      "latex": "\\mathcal{C}_{\\mathrm{gen}}^{\\mathrm{E05}}=2\\,\\mathcal{C}_{E}+\\mathcal{C}_{G},\\qquad P_{\\mathrm{gen}}^{\\mathrm{E05}}=P_{E}+P_{G}"
     }
   ],
   "claims": {

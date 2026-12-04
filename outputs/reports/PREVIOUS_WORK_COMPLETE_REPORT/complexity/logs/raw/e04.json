@@ -1,0 +1,6278 @@
+{
+ "schema": "gpat_complexity_raw_v1",
+ "convention": "GPAT-CPX-1",
+ "script_version": "1.0.0",
+ "script_sha256": "97ff51275052c448826cdd8d66d5f6f24bcffc6133a833b2e4df8648c7f52926",
+ "target": "e04",
+ "method": null,
+ "repo": "/home/student20261/workdir/m8_learned_banks/clones/prod_E04_fabc1ef5069c05cd1d39e17057a90148fa296220",
+ "repo_head": "fabc1ef5069c05cd1d39e17057a90148fa296220",
+ "argv": [
+  "/home/student20261/workdir/complexity_profiling_20261205_final/profile_model_complexity.py",
+  "e04",
+  "--repo",
+  "/home/student20261/workdir/m8_learned_banks/clones/prod_E04_fabc1ef5069c05cd1d39e17057a90148fa296220",
+  "--runtime-root",
+  "/home/student20261/workdir/GPAT_TransferBench_runtime",
+  "--out",
+  "/home/student20261/workdir/complexity_profiling_20261205_final/raw/e04.json"
+ ],
+ "environment": {
+  "python": "3.8.20",
+  "executable": "/home/student20261/miniconda3/envs/gpat-m6-e03/bin/python",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.17",
+  "machine": "x86_64",
+  "processor_count": 20,
+  "CUDA_VISIBLE_DEVICES": "",
+  "tensorflow": "1.15.5",
+  "numpy": "1.23.5"
+ },
+ "data_access": {
+  "face_images": 0,
+  "bank_rows": 0,
+  "val_records": 0,
+  "test_records": 0,
+  "checkpoint_writes": 0,
+  "inputs": "synthetic tensors only"
+ },
+ "wall_seconds_not_a_metric": 1.578,
+ "components": [
+  {
+   "method_id": "E04",
+   "component_id": "physstd_generator_network",
+   "role": "generation_network",
+   "description": "network.generator ops needed by the synthesis (frequency input, encoder-decoder, sigmoid P, low-pass B and C); the depth branch and reconstruction are built but never executed",
+   "entry_point": "methods.physics_std.bank_adapter.E04InferenceGraph -> network.generator",
+   "inputs": [
+    {
+     "name": "source (source spoof / 255)",
+     "shape": [
+      1,
+      256,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    }
+   ],
+   "params": {
+    "total": 1014714,
+    "trainable": 1014714,
+    "non_trainable": 0,
+    "unique_storage": 1014714,
+    "parameter_tensors": 72,
+    "shared_aliases": 0,
+    "dtypes": {
+     "float32": 1014714
+    },
+    "actual_parameter_bytes": 4058856,
+    "buffers_numel": 2176,
+    "buffers_bytes": 8704,
+    "persistent_buffers_numel": 2176,
+    "buffers": {
+     "BN moving statistics": {
+      "tensors": 30,
+      "numel": 2176,
+      "dtype": "float32"
+     }
+    },
+    "parameters_reached_by_generation_forward": 921901,
+    "buffers_reached_by_generation_forward": 2112,
+    "variables": [
+     {
+      "name": "G/encoder/input/kernel",
+      "shape": [
+       3,
+       3,
+       9,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       192
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/output/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       13
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/output/bias",
+      "shape": [
+       13
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/depth/attention_F1/projection/kernel",
+      "shape": [
+       7,
+       7,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F1/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F2/projection/kernel",
+      "shape": [
+       5,
+       5,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F2/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F3/projection/kernel",
+      "shape": [
+       3,
+       3,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F3/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_U3/projection/kernel",
+      "shape": [
+       7,
+       7,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_U3/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/kernel",
+      "shape": [
+       3,
+       3,
+       320,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": false
+     },
+     {
+      "name": "G/depth/output/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/output/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     }
+    ]
+   },
+   "profile": {
+    "macs": 9191817216,
+    "flops": 18506002496,
+    "flops_contraction_2xmacs": 18383634432,
+    "flops_bias_and_fused_epilogue": 0,
+    "flops_non_contraction": 122368064,
+    "rng_elements": 0,
+    "executed_operator_invocations": 255,
+    "by_category": {
+     "activation": {
+      "invocations": 15,
+      "macs": 0,
+      "flops": 19136512
+     },
+     "bias": {
+      "invocations": 15,
+      "macs": 0,
+      "flops": 19922944
+     },
+     "conv_transpose": {
+      "invocations": 4,
+      "macs": 736100352,
+      "flops": 1472200704
+     },
+     "convolution": {
+      "invocations": 11,
+      "macs": 8455716864,
+      "flops": 16911433728
+     },
+     "data_movement": {
+      "invocations": 184,
+      "macs": 0,
+      "flops": 0
+     },
+     "elementwise": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 786432
+     },
+     "interpolation": {
+      "invocations": 8,
+      "macs": 0,
+      "flops": 6236160
+     },
+     "normalization": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 76286016
+     }
+    },
+    "by_operator": {
+     "tf.BiasAdd": {
+      "invocations": 15,
+      "macs": 0,
+      "flops": 19922944,
+      "category": "bias",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.ConcatV2": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Conv2D": {
+      "invocations": 11,
+      "macs": 8455716864,
+      "flops": 16911433728,
+      "category": "convolution",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Conv2DBackpropInput": {
+      "invocations": 4,
+      "macs": 736100352,
+      "flops": 1472200704,
+      "category": "conv_transpose",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.FusedBatchNormV3": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 76286016,
+      "category": "normalization",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Identity": {
+      "invocations": 89,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.LeakyRelu": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 19070976,
+      "category": "activation",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Mul": {
+      "invocations": 2,
+      "macs": 0,
+      "flops": 393216,
+      "category": "elementwise",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Placeholder": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.ResizeBilinear": {
+      "invocations": 8,
+      "macs": 0,
+      "flops": 6236160,
+      "category": "interpolation",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Sigmoid": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 65536,
+      "category": "activation",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.StridedSlice": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Sub": {
+      "invocations": 2,
+      "macs": 0,
+      "flops": 393216,
+      "category": "elementwise",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.VariableV2": {
+      "invocations": 86,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 245366784,
+      "flops": 490733568,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        13
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        13
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 452984832,
+      "flops": 905969664,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        96
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        64
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 2415919104,
+      "flops": 4831838208,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        64
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 1207959552,
+      "flops": 2415919104,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        64
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 169869312,
+      "flops": 339738624,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        9
+       ],
+       "filter": [
+        3,
+        3,
+        9,
+        32
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        128
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 339738624,
+      "flops": 679477248,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        96
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 1358954496,
+      "flops": 2717908992,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        96
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 905969664,
+      "flops": 1811939328,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        96
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 56623104,
+      "flops": 113246208,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        192
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        192
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        128
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        128
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 452984832,
+      "flops": 905969664,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        128
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        128
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        64
+       ]
+      }
+     }
+    ],
+    "stages": {
+     "generator_network (network.generator)": {
+      "macs": 9191817216,
+      "flops": 18506002496,
+      "ops": 254
+     },
+     "trace_transfer (warp + synthesis)": {
+      "macs": 0,
+      "flops": 0,
+      "ops": 1
+     }
+    },
+    "input_independent_constant_subgraph": {
+     "ops": 30,
+     "flops_excluded": 0,
+     "macs_excluded": 0,
+     "operator_types": [
+      "Const"
+     ],
+     "unsupported": []
+    },
+    "outputs": [
+     {
+      "shape": [
+       1,
+       256,
+       256,
+       3
+      ],
+      "dtype": "float32"
+     },
+     {
+      "shape": [
+       1,
+       256,
+       256,
+       3
+      ],
+      "dtype": "float32"
+     },
+     {
+      "shape": [
+       1,
+       256,
+       256,
+       1
+      ],
+      "dtype": "float32"
+     },
+     {
+      "shape": [
+       1,
+       256,
+       256,
+       3
+      ],
+      "dtype": "float32"
+     }
+    ],
+    "reachable_ops": 285
+   },
+   "crosscheck": {
+    "tf_profiler": {
+     "total_float_ops": 18404343808,
+     "per_op_type": {
+      "Conv2D": 16911433728,
+      "Conv2DBackpropInput": 1472200704,
+      "BiasAdd": 19922944,
+      "Mul": 393216,
+      "Sub": 393216
+     },
+     "note": "TF registers float-op statistics only for some operator types (e.g. Conv2D, MatMul, BiasAdd, Add, Mul, AvgPool); unregistered types are absent, so this is a per-type comparison, not a total."
+    }
+   },
+   "fetched_outputs": [
+    "B_low32/up/ResizeBilinear:0",
+    "C_low128/up/ResizeBilinear:0",
+    "G/decoder/P:0",
+    "G/decoder/T:0"
+   ],
+   "framework": "tensorflow",
+   "device": "cpu (graph construction and static shapes; no session run)",
+   "batch_size": 1,
+   "mode": "InferenceLayers: batch normalisation with moving statistics (E04-Q1)"
+  },
+  {
+   "method_id": "E04",
+   "component_id": "physstd_generation_forward",
+   "role": "generation_forward",
+   "description": "One synthetic spoof: generator -> warp B_low, C_low, T, P and the source with the dense offsets -> (1-wP)(live + wB + wC + wT) + wP wSource",
+   "entry_point": "methods.physics_std.bank_adapter.E04InferenceGraph.synth",
+   "inputs": [
+    {
+     "name": "source (source spoof / 255)",
+     "shape": [
+      1,
+      256,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    },
+    {
+     "name": "live (target live / 255)",
+     "shape": [
+      1,
+      256,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    },
+    {
+     "name": "offsets (dense Q140 sampling offsets)",
+     "shape": [
+      1,
+      256,
+      256,
+      2
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    }
+   ],
+   "params": {
+    "total": 1014714,
+    "trainable": 1014714,
+    "non_trainable": 0,
+    "unique_storage": 1014714,
+    "parameter_tensors": 72,
+    "shared_aliases": 0,
+    "dtypes": {
+     "float32": 1014714
+    },
+    "actual_parameter_bytes": 4058856,
+    "buffers_numel": 2176,
+    "buffers_bytes": 8704,
+    "persistent_buffers_numel": 2176,
+    "buffers": {
+     "BN moving statistics": {
+      "tensors": 30,
+      "numel": 2176,
+      "dtype": "float32"
+     }
+    },
+    "parameters_reached_by_generation_forward": 921901,
+    "buffers_reached_by_generation_forward": 2112,
+    "variables": [
+     {
+      "name": "G/encoder/input/kernel",
+      "shape": [
+       3,
+       3,
+       9,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/input/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv1/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/conv2/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block1/down/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv1/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/conv2/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block2/down/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv1/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/conv2/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/encoder/block3/down/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/entry/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       192
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U1/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U2/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/U3/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/output/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       13
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/decoder/output/bias",
+      "shape": [
+       13
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "G/depth/attention_F1/projection/kernel",
+      "shape": [
+       7,
+       7,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F1/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F2/projection/kernel",
+      "shape": [
+       5,
+       5,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F2/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F3/projection/kernel",
+      "shape": [
+       3,
+       3,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_F3/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_U3/projection/kernel",
+      "shape": [
+       7,
+       7,
+       2,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/attention_U3/projection/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/kernel",
+      "shape": [
+       3,
+       3,
+       320,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": false
+     },
+     {
+      "name": "G/depth/conv/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": false
+     },
+     {
+      "name": "G/depth/output/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     },
+     {
+      "name": "G/depth/output/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": false
+     }
+    ]
+   },
+   "profile": {
+    "macs": 9191817216,
+    "flops": 18520420416,
+    "flops_contraction_2xmacs": 18383634432,
+    "flops_bias_and_fused_epilogue": 0,
+    "flops_non_contraction": 136785984,
+    "rng_elements": 0,
+    "executed_operator_invocations": 509,
+    "by_category": {
+     "activation": {
+      "invocations": 15,
+      "macs": 0,
+      "flops": 19136512
+     },
+     "bias": {
+      "invocations": 15,
+      "macs": 0,
+      "flops": 19922944
+     },
+     "conv_transpose": {
+      "invocations": 4,
+      "macs": 736100352,
+      "flops": 1472200704
+     },
+     "convolution": {
+      "invocations": 11,
+      "macs": 8455716864,
+      "flops": 16911433728
+     },
+     "data_movement": {
+      "invocations": 286,
+      "macs": 0,
+      "flops": 0
+     },
+     "elementwise": {
+      "invocations": 156,
+      "macs": 0,
+      "flops": 15204352
+     },
+     "interpolation": {
+      "invocations": 8,
+      "macs": 0,
+      "flops": 6236160
+     },
+     "normalization": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 76286016
+     }
+    },
+    "by_operator": {
+     "tf.AddV2": {
+      "invocations": 39,
+      "macs": 0,
+      "flops": 4653056,
+      "category": "elementwise",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.BiasAdd": {
+      "invocations": 15,
+      "macs": 0,
+      "flops": 19922944,
+      "category": "bias",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Cast": {
+      "invocations": 40,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.ConcatV2": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Conv2D": {
+      "invocations": 11,
+      "macs": 8455716864,
+      "flops": 16911433728,
+      "category": "convolution",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Conv2DBackpropInput": {
+      "invocations": 4,
+      "macs": 736100352,
+      "flops": 1472200704,
+      "category": "conv_transpose",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Floor": {
+      "invocations": 10,
+      "macs": 0,
+      "flops": 655360,
+      "category": "elementwise",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.FusedBatchNormV3": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 76286016,
+      "category": "normalization",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.GatherNd": {
+      "invocations": 20,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.Identity": {
+      "invocations": 89,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.LeakyRelu": {
+      "invocations": 14,
+      "macs": 0,
+      "flops": 19070976,
+      "category": "activation",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Maximum": {
+      "invocations": 10,
+      "macs": 0,
+      "flops": 655360,
+      "category": "elementwise",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.Minimum": {
+      "invocations": 20,
+      "macs": 0,
+      "flops": 1310720,
+      "category": "elementwise",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.Mul": {
+      "invocations": 44,
+      "macs": 0,
+      "flops": 5505024,
+      "category": "elementwise",
+      "modules": [
+       "generator_network (network.generator)",
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.Pack": {
+      "invocations": 20,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.Placeholder": {
+      "invocations": 3,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.ResizeBilinear": {
+      "invocations": 8,
+      "macs": 0,
+      "flops": 6236160,
+      "category": "interpolation",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.Sigmoid": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 65536,
+      "category": "activation",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     },
+     "tf.StridedSlice": {
+      "invocations": 24,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)",
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.Sub": {
+      "invocations": 33,
+      "macs": 0,
+      "flops": 2424832,
+      "category": "elementwise",
+      "modules": [
+       "generator_network (network.generator)",
+       "trace_transfer (warp + synthesis)"
+      ]
+     },
+     "tf.VariableV2": {
+      "invocations": 86,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "generator_network (network.generator)"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 245366784,
+      "flops": 490733568,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        13
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        13
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 452984832,
+      "flops": 905969664,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        96
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        64
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 2415919104,
+      "flops": 4831838208,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        64
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 1207959552,
+      "flops": 2415919104,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        64
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 169869312,
+      "flops": 339738624,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        9
+       ],
+       "filter": [
+        3,
+        3,
+        9,
+        32
+       ],
+       "output": [
+        1,
+        256,
+        256,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        128
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 339738624,
+      "flops": 679477248,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        96
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 1358954496,
+      "flops": 2717908992,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        96
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 905969664,
+      "flops": 1811939328,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        96
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 56623104,
+      "flops": 113246208,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        192
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        192
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        32
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 150994944,
+      "flops": 301989888,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        128
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 603979776,
+      "flops": 1207959552,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        128
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "generator_network (network.generator)",
+      "macs": 452984832,
+      "flops": 905969664,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        128
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2DBackpropInput",
+      "module": "generator_network (network.generator)",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        128
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        64
+       ]
+      }
+     }
+    ],
+    "stages": {
+     "trace_transfer (warp + synthesis)": {
+      "macs": 0,
+      "flops": 14417920,
+      "ops": 255
+     },
+     "generator_network (network.generator)": {
+      "macs": 9191817216,
+      "flops": 18506002496,
+      "ops": 254
+     }
+    },
+    "input_independent_constant_subgraph": {
+     "ops": 346,
+     "flops_excluded": 655360,
+     "macs_excluded": 0,
+     "operator_types": [
+      "Const",
+      "Fill",
+      "Mul",
+      "Pack",
+      "Range",
+      "Reshape",
+      "StridedSlice",
+      "Tile"
+     ],
+     "unsupported": []
+    },
+    "outputs": [
+     {
+      "shape": [
+       1,
+       256,
+       256,
+       3
+      ],
+      "dtype": "float32"
+     }
+    ],
+    "reachable_ops": 855
+   },
+   "crosscheck": {
+    "tf_profiler": {
+     "total_float_ops": 18414108672,
+     "per_op_type": {
+      "Conv2D": 16911433728,
+      "Conv2DBackpropInput": 1472200704,
+      "BiasAdd": 19922944,
+      "Mul": 6160384,
+      "Sub": 2424832,
+      "Minimum": 1310720,
+      "Maximum": 655360
+     },
+     "note": "TF registers float-op statistics only for some operator types (e.g. Conv2D, MatMul, BiasAdd, Add, Mul, AvgPool); unregistered types are absent, so this is a per-type comparison, not a total."
+    }
+   },
+   "boundary_included": [
+    "frequency decomposition (bilinear low-pass bands)",
+    "encoder-decoder network",
+    "P sigmoid and B/C low-pass",
+    "five bilinear warps (CPU gather)",
+    "physical synthesis composition"
+   ],
+   "boundary_excluded": [
+    "dense_offsets: host-side SciPy LinearNDInterpolator over the Q140 correspondences (outside the graph)",
+    "PNG decoding and /255 scaling",
+    "np.clip, x255 and uint8 conversion",
+    "PNG encoding",
+    "unreached ops: depth branch, reconstruction"
+   ],
+   "framework": "tensorflow",
+   "device": "cpu (graph construction and static shapes; no session run)",
+   "batch_size": 1,
+   "mode": "InferenceLayers: batch normalisation with moving statistics (E04-Q1)"
+  },
+  {
+   "method_id": "E04",
+   "component_id": "physstd_discriminator_D1",
+   "role": "training_only_discriminator",
+   "description": "network.discriminator D1 (internal bilinear resize to 32) on one 256x256 image",
+   "framework": "tensorflow",
+   "device": "cpu",
+   "entry_point": "methods.physics_std.network.discriminator",
+   "inputs": [
+    {
+     "name": "image",
+     "shape": [
+      1,
+      256,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "InferenceLayers (BN moving statistics) graph",
+   "params": {
+    "total": 187297,
+    "trainable": 187297,
+    "non_trainable": 0,
+    "unique_storage": 187297,
+    "parameter_tensors": 18,
+    "shared_aliases": 0,
+    "dtypes": {
+     "float32": 187297
+    },
+    "actual_parameter_bytes": 749188,
+    "buffers_numel": 640,
+    "buffers_bytes": 2560,
+    "persistent_buffers_numel": 640,
+    "buffers": {
+     "BN moving statistics": {
+      "tensors": 8,
+      "numel": 640,
+      "dtype": "float32"
+     }
+    },
+    "parameters_reached_by_generation_forward": 187297,
+    "buffers_reached_by_generation_forward": 640,
+    "variables": [
+     {
+      "name": "D/D1/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       3,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv1/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv1/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv1/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv1/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv1/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv2/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv2/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv2/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv2/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv2/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv3/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv3/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv3/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv3/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv3/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv3/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv4/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv4/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv4/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv4/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv4/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/conv4/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D1/output/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D1/output/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     }
+    ]
+   },
+   "profile": {
+    "macs": 4073472,
+    "flops": 8264352,
+    "flops_contraction_2xmacs": 8146944,
+    "flops_bias_and_fused_epilogue": 0,
+    "flops_non_contraction": 117408,
+    "rng_elements": 0,
+    "executed_operator_invocations": 73,
+    "by_category": {
+     "activation": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 15888
+     },
+     "bias": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 15888
+     },
+     "convolution": {
+      "invocations": 5,
+      "macs": 4073472,
+      "flops": 8146944
+     },
+     "data_movement": {
+      "invocations": 53,
+      "macs": 0,
+      "flops": 0
+     },
+     "interpolation": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 21504
+     },
+     "normalization": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 64128
+     }
+    },
+    "by_operator": {
+     "tf.BiasAdd": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 15888,
+      "category": "bias",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Conv2D": {
+      "invocations": 5,
+      "macs": 4073472,
+      "flops": 8146944,
+      "category": "convolution",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.FusedBatchNormV3": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 64128,
+      "category": "normalization",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Identity": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.LeakyRelu": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 15872,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Placeholder": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "disc_input"
+      ]
+     },
+     "tf.ResizeBilinear": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 21504,
+      "category": "interpolation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Sigmoid": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 16,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.VariableV2": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 18432,
+      "flops": 36864,
+      "shape": {
+       "input": [
+        1,
+        4,
+        4,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        1
+       ],
+       "output": [
+        1,
+        4,
+        4,
+        1
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 1769472,
+      "flops": 3538944,
+      "shape": {
+       "input": [
+        1,
+        4,
+        4,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        128
+       ],
+       "output": [
+        1,
+        4,
+        4,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 884736,
+      "flops": 1769472,
+      "shape": {
+       "input": [
+        1,
+        8,
+        8,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        96
+       ],
+       "output": [
+        1,
+        4,
+        4,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 1179648,
+      "flops": 2359296,
+      "shape": {
+       "input": [
+        1,
+        16,
+        16,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        64
+       ],
+       "output": [
+        1,
+        8,
+        8,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 221184,
+      "flops": 442368,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        3
+       ],
+       "filter": [
+        3,
+        3,
+        3,
+        32
+       ],
+       "output": [
+        1,
+        16,
+        16,
+        32
+       ]
+      }
+     }
+    ],
+    "stages": {
+     "D": {
+      "macs": 4073472,
+      "flops": 8264352,
+      "ops": 72
+     },
+     "disc_input": {
+      "macs": 0,
+      "flops": 0,
+      "ops": 1
+     }
+    },
+    "input_independent_constant_subgraph": {
+     "ops": 1,
+     "flops_excluded": 0,
+     "macs_excluded": 0,
+     "operator_types": [
+      "Const"
+     ],
+     "unsupported": []
+    },
+    "outputs": [
+     {
+      "shape": [
+       1,
+       4,
+       4,
+       1
+      ],
+      "dtype": "float32"
+     }
+    ],
+    "reachable_ops": 74
+   }
+  },
+  {
+   "method_id": "E04",
+   "component_id": "physstd_discriminator_D2",
+   "role": "training_only_discriminator",
+   "description": "network.discriminator D2 (internal bilinear resize to 96) on one 256x256 image",
+   "framework": "tensorflow",
+   "device": "cpu",
+   "entry_point": "methods.physics_std.network.discriminator",
+   "inputs": [
+    {
+     "name": "image",
+     "shape": [
+      1,
+      256,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "InferenceLayers (BN moving statistics) graph",
+   "params": {
+    "total": 187297,
+    "trainable": 187297,
+    "non_trainable": 0,
+    "unique_storage": 187297,
+    "parameter_tensors": 18,
+    "shared_aliases": 0,
+    "dtypes": {
+     "float32": 187297
+    },
+    "actual_parameter_bytes": 749188,
+    "buffers_numel": 640,
+    "buffers_bytes": 2560,
+    "persistent_buffers_numel": 640,
+    "buffers": {
+     "BN moving statistics": {
+      "tensors": 8,
+      "numel": 640,
+      "dtype": "float32"
+     }
+    },
+    "parameters_reached_by_generation_forward": 187297,
+    "buffers_reached_by_generation_forward": 640,
+    "variables": [
+     {
+      "name": "D/D2/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       3,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv1/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv1/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv1/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv1/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv1/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv2/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv2/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv2/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv2/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv2/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv3/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv3/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv3/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv3/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv3/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv3/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv4/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv4/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv4/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv4/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv4/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/conv4/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D2/output/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D2/output/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     }
+    ]
+   },
+   "profile": {
+    "macs": 36661248,
+    "flops": 74374048,
+    "flops_contraction_2xmacs": 73322496,
+    "flops_bias_and_fused_epilogue": 0,
+    "flops_non_contraction": 1051552,
+    "rng_elements": 0,
+    "executed_operator_invocations": 73,
+    "by_category": {
+     "activation": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 142992
+     },
+     "bias": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 142992
+     },
+     "convolution": {
+      "invocations": 5,
+      "macs": 36661248,
+      "flops": 73322496
+     },
+     "data_movement": {
+      "invocations": 53,
+      "macs": 0,
+      "flops": 0
+     },
+     "interpolation": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 193536
+     },
+     "normalization": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 572032
+     }
+    },
+    "by_operator": {
+     "tf.BiasAdd": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 142992,
+      "category": "bias",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Conv2D": {
+      "invocations": 5,
+      "macs": 36661248,
+      "flops": 73322496,
+      "category": "convolution",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.FusedBatchNormV3": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 572032,
+      "category": "normalization",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Identity": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.LeakyRelu": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 142848,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Placeholder": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "disc_input"
+      ]
+     },
+     "tf.ResizeBilinear": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 193536,
+      "category": "interpolation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Sigmoid": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 144,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.VariableV2": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 165888,
+      "flops": 331776,
+      "shape": {
+       "input": [
+        1,
+        12,
+        12,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        1
+       ],
+       "output": [
+        1,
+        12,
+        12,
+        1
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 15925248,
+      "flops": 31850496,
+      "shape": {
+       "input": [
+        1,
+        12,
+        12,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        128
+       ],
+       "output": [
+        1,
+        12,
+        12,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 7962624,
+      "flops": 15925248,
+      "shape": {
+       "input": [
+        1,
+        24,
+        24,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        96
+       ],
+       "output": [
+        1,
+        12,
+        12,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 10616832,
+      "flops": 21233664,
+      "shape": {
+       "input": [
+        1,
+        48,
+        48,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        64
+       ],
+       "output": [
+        1,
+        24,
+        24,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 1990656,
+      "flops": 3981312,
+      "shape": {
+       "input": [
+        1,
+        96,
+        96,
+        3
+       ],
+       "filter": [
+        3,
+        3,
+        3,
+        32
+       ],
+       "output": [
+        1,
+        48,
+        48,
+        32
+       ]
+      }
+     }
+    ],
+    "stages": {
+     "D": {
+      "macs": 36661248,
+      "flops": 74374048,
+      "ops": 72
+     },
+     "disc_input": {
+      "macs": 0,
+      "flops": 0,
+      "ops": 1
+     }
+    },
+    "input_independent_constant_subgraph": {
+     "ops": 1,
+     "flops_excluded": 0,
+     "macs_excluded": 0,
+     "operator_types": [
+      "Const"
+     ],
+     "unsupported": []
+    },
+    "outputs": [
+     {
+      "shape": [
+       1,
+       12,
+       12,
+       1
+      ],
+      "dtype": "float32"
+     }
+    ],
+    "reachable_ops": 74
+   }
+  },
+  {
+   "method_id": "E04",
+   "component_id": "physstd_discriminator_D3",
+   "role": "training_only_discriminator",
+   "description": "network.discriminator D3 (internal bilinear resize to 256) on one 256x256 image",
+   "framework": "tensorflow",
+   "device": "cpu",
+   "entry_point": "methods.physics_std.network.discriminator",
+   "inputs": [
+    {
+     "name": "image",
+     "shape": [
+      1,
+      256,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "InferenceLayers (BN moving statistics) graph",
+   "params": {
+    "total": 187297,
+    "trainable": 187297,
+    "non_trainable": 0,
+    "unique_storage": 187297,
+    "parameter_tensors": 18,
+    "shared_aliases": 0,
+    "dtypes": {
+     "float32": 187297
+    },
+    "actual_parameter_bytes": 749188,
+    "buffers_numel": 640,
+    "buffers_bytes": 2560,
+    "persistent_buffers_numel": 640,
+    "buffers": {
+     "BN moving statistics": {
+      "tensors": 8,
+      "numel": 640,
+      "dtype": "float32"
+     }
+    },
+    "parameters_reached_by_generation_forward": 187297,
+    "buffers_reached_by_generation_forward": 640,
+    "variables": [
+     {
+      "name": "D/D3/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       3,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv1/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv1/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv1/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv1/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv1/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv2/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv2/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv2/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv2/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv2/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv3/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv3/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv3/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv3/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv3/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv3/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv4/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv4/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv4/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv4/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv4/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/conv4/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D3/output/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D3/output/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     }
+    ]
+   },
+   "profile": {
+    "macs": 260702208,
+    "flops": 528878208,
+    "flops_contraction_2xmacs": 521404416,
+    "flops_bias_and_fused_epilogue": 0,
+    "flops_non_contraction": 7473792,
+    "rng_elements": 0,
+    "executed_operator_invocations": 73,
+    "by_category": {
+     "activation": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1016832
+     },
+     "bias": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1016832
+     },
+     "convolution": {
+      "invocations": 5,
+      "macs": 260702208,
+      "flops": 521404416
+     },
+     "data_movement": {
+      "invocations": 53,
+      "macs": 0,
+      "flops": 0
+     },
+     "interpolation": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 1376256
+     },
+     "normalization": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 4063872
+     }
+    },
+    "by_operator": {
+     "tf.BiasAdd": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1016832,
+      "category": "bias",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Conv2D": {
+      "invocations": 5,
+      "macs": 260702208,
+      "flops": 521404416,
+      "category": "convolution",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.FusedBatchNormV3": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 4063872,
+      "category": "normalization",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Identity": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.LeakyRelu": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 1015808,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Placeholder": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "disc_input"
+      ]
+     },
+     "tf.ResizeBilinear": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 1376256,
+      "category": "interpolation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Sigmoid": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 1024,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.VariableV2": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 1179648,
+      "flops": 2359296,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        1
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        1
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 113246208,
+      "flops": 226492416,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        128
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 56623104,
+      "flops": 113246208,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        96
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        64
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 14155776,
+      "flops": 28311552,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        3
+       ],
+       "filter": [
+        3,
+        3,
+        3,
+        32
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        32
+       ]
+      }
+     }
+    ],
+    "stages": {
+     "D": {
+      "macs": 260702208,
+      "flops": 528878208,
+      "ops": 72
+     },
+     "disc_input": {
+      "macs": 0,
+      "flops": 0,
+      "ops": 1
+     }
+    },
+    "input_independent_constant_subgraph": {
+     "ops": 1,
+     "flops_excluded": 0,
+     "macs_excluded": 0,
+     "operator_types": [
+      "Const"
+     ],
+     "unsupported": []
+    },
+    "outputs": [
+     {
+      "shape": [
+       1,
+       32,
+       32,
+       1
+      ],
+      "dtype": "float32"
+     }
+    ],
+    "reachable_ops": 74
+   }
+  },
+  {
+   "method_id": "E04",
+   "component_id": "physstd_discriminator_D4",
+   "role": "training_only_discriminator",
+   "description": "network.discriminator D4 (internal bilinear resize to 256) on one 256x256 image",
+   "framework": "tensorflow",
+   "device": "cpu",
+   "entry_point": "methods.physics_std.network.discriminator",
+   "inputs": [
+    {
+     "name": "image",
+     "shape": [
+      1,
+      256,
+      256,
+      3
+     ],
+     "dtype": "float32",
+     "layout": "NHWC"
+    }
+   ],
+   "batch_size": 1,
+   "mode": "InferenceLayers (BN moving statistics) graph",
+   "params": {
+    "total": 187297,
+    "trainable": 187297,
+    "non_trainable": 0,
+    "unique_storage": 187297,
+    "parameter_tensors": 18,
+    "shared_aliases": 0,
+    "dtypes": {
+     "float32": 187297
+    },
+    "actual_parameter_bytes": 749188,
+    "buffers_numel": 640,
+    "buffers_bytes": 2560,
+    "persistent_buffers_numel": 640,
+    "buffers": {
+     "BN moving statistics": {
+      "tensors": 8,
+      "numel": 640,
+      "dtype": "float32"
+     }
+    },
+    "parameters_reached_by_generation_forward": 187297,
+    "buffers_reached_by_generation_forward": 640,
+    "variables": [
+     {
+      "name": "D/D4/conv1/kernel",
+      "shape": [
+       3,
+       3,
+       3,
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv1/bias",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv1/BN/gamma",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv1/BN/beta",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv1/BN/moving_mean",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv1/BN/moving_variance",
+      "shape": [
+       32
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv2/kernel",
+      "shape": [
+       3,
+       3,
+       32,
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv2/bias",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv2/BN/gamma",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv2/BN/beta",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv2/BN/moving_mean",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv2/BN/moving_variance",
+      "shape": [
+       64
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv3/kernel",
+      "shape": [
+       3,
+       3,
+       64,
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv3/bias",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv3/BN/gamma",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv3/BN/beta",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv3/BN/moving_mean",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv3/BN/moving_variance",
+      "shape": [
+       96
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv4/kernel",
+      "shape": [
+       3,
+       3,
+       96,
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv4/bias",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv4/BN/gamma",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv4/BN/beta",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv4/BN/moving_mean",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/conv4/BN/moving_variance",
+      "shape": [
+       128
+      ],
+      "dtype": "float32",
+      "moving_statistic": true,
+      "trainable": false,
+      "reached": true
+     },
+     {
+      "name": "D/D4/output/kernel",
+      "shape": [
+       3,
+       3,
+       128,
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     },
+     {
+      "name": "D/D4/output/bias",
+      "shape": [
+       1
+      ],
+      "dtype": "float32",
+      "moving_statistic": false,
+      "trainable": true,
+      "reached": true
+     }
+    ]
+   },
+   "profile": {
+    "macs": 260702208,
+    "flops": 528878208,
+    "flops_contraction_2xmacs": 521404416,
+    "flops_bias_and_fused_epilogue": 0,
+    "flops_non_contraction": 7473792,
+    "rng_elements": 0,
+    "executed_operator_invocations": 73,
+    "by_category": {
+     "activation": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1016832
+     },
+     "bias": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1016832
+     },
+     "convolution": {
+      "invocations": 5,
+      "macs": 260702208,
+      "flops": 521404416
+     },
+     "data_movement": {
+      "invocations": 53,
+      "macs": 0,
+      "flops": 0
+     },
+     "interpolation": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 1376256
+     },
+     "normalization": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 4063872
+     }
+    },
+    "by_operator": {
+     "tf.BiasAdd": {
+      "invocations": 5,
+      "macs": 0,
+      "flops": 1016832,
+      "category": "bias",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Conv2D": {
+      "invocations": 5,
+      "macs": 260702208,
+      "flops": 521404416,
+      "category": "convolution",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.FusedBatchNormV3": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 4063872,
+      "category": "normalization",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Identity": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.LeakyRelu": {
+      "invocations": 4,
+      "macs": 0,
+      "flops": 1015808,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Placeholder": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "disc_input"
+      ]
+     },
+     "tf.ResizeBilinear": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 1376256,
+      "category": "interpolation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.Sigmoid": {
+      "invocations": 1,
+      "macs": 0,
+      "flops": 1024,
+      "category": "activation",
+      "modules": [
+       "D"
+      ]
+     },
+     "tf.VariableV2": {
+      "invocations": 26,
+      "macs": 0,
+      "flops": 0,
+      "category": "data_movement",
+      "modules": [
+       "D"
+      ]
+     }
+    },
+    "unsupported": {},
+    "coverage_status": "FULL_FORWARD",
+    "contraction_log": [
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 1179648,
+      "flops": 2359296,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        128
+       ],
+       "filter": [
+        3,
+        3,
+        128,
+        1
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        1
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 113246208,
+      "flops": 226492416,
+      "shape": {
+       "input": [
+        1,
+        32,
+        32,
+        96
+       ],
+       "filter": [
+        3,
+        3,
+        96,
+        128
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        128
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 56623104,
+      "flops": 113246208,
+      "shape": {
+       "input": [
+        1,
+        64,
+        64,
+        64
+       ],
+       "filter": [
+        3,
+        3,
+        64,
+        96
+       ],
+       "output": [
+        1,
+        32,
+        32,
+        96
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 75497472,
+      "flops": 150994944,
+      "shape": {
+       "input": [
+        1,
+        128,
+        128,
+        32
+       ],
+       "filter": [
+        3,
+        3,
+        32,
+        64
+       ],
+       "output": [
+        1,
+        64,
+        64,
+        64
+       ]
+      }
+     },
+     {
+      "op": "tf.Conv2D",
+      "module": "D",
+      "macs": 14155776,
+      "flops": 28311552,
+      "shape": {
+       "input": [
+        1,
+        256,
+        256,
+        3
+       ],
+       "filter": [
+        3,
+        3,
+        3,
+        32
+       ],
+       "output": [
+        1,
+        128,
+        128,
+        32
+       ]
+      }
+     }
+    ],
+    "stages": {
+     "D": {
+      "macs": 260702208,
+      "flops": 528878208,
+      "ops": 72
+     },
+     "disc_input": {
+      "macs": 0,
+      "flops": 0,
+      "ops": 1
+     }
+    },
+    "input_independent_constant_subgraph": {
+     "ops": 1,
+     "flops_excluded": 0,
+     "macs_excluded": 0,
+     "operator_types": [
+      "Const"
+     ],
+     "unsupported": []
+    },
+    "outputs": [
+     {
+      "shape": [
+       1,
+       32,
+       32,
+       1
+      ],
+      "dtype": "float32"
+     }
+    ],
+    "reachable_ops": 74
+   }
+  }
+ ],
+ "checkpoint_identity": [
+  {
+   "method_id": "E04",
+   "seed": 42,
+   "run_id": "40befa6004aee85c",
+   "checkpoint_sha256": {
+    "data-00000-of-00001": "55891ee1fd3a46ea3c451680d9a1a67998ede8246d754b6ea92aaf4bc45d71c6",
+    "index": "f83983429ee5f7f8b82e8802439173f54e6d7684b4ffab4ad9f6425fb40dcc02",
+    "meta": "fc441707a1300b74a1eaea53f1265bbbf05cb25b7204d7457925cbea66b24933"
+   },
+   "checkpoint_size_bytes": 24031060,
+   "coverage": {
+    "checkpoint_variables": 500,
+    "restored_variables": 102,
+    "not_restored": 398,
+    "not_restored_classes": {
+     "discriminator": 104,
+     "optimizer_slots": 288,
+     "other": 6
+    },
+    "restored_names_sha256": "2c5ee66ec9c00e54eda57606efda6b496a3b6ffbb3381a0ab9e3baec5351354a"
+   },
+   "index_generator_param_elements": 1014714,
+   "index_discriminator_param_elements": 749188
+  },
+  {
+   "method_id": "E04",
+   "seed": 1337,
+   "run_id": "a42fdd2a2accaf0a",
+   "checkpoint_sha256": {
+    "data-00000-of-00001": "fffa5f252c6dde2e1c5a49b380cec0bffe5d13e27ab711cbb3983188897ae0c5",
+    "index": "1f284d8be5a4234bc4a7cdead2aa49b00ee413907c83c2d962ac1cbc06fea560",
+    "meta": "bade2ca14ae01e67384705543789bf39d4baabd8411f7253fbbda7ba139af233"
+   },
+   "checkpoint_size_bytes": 24031101,
+   "coverage": {
+    "checkpoint_variables": 500,
+    "restored_variables": 102,
+    "not_restored": 398,
+    "not_restored_classes": {
+     "discriminator": 104,
+     "optimizer_slots": 288,
+     "other": 6
+    },
+    "restored_names_sha256": "2c5ee66ec9c00e54eda57606efda6b496a3b6ffbb3381a0ab9e3baec5351354a"
+   },
+   "index_generator_param_elements": 1014714,
+   "index_discriminator_param_elements": 749188
+  },
+  {
+   "method_id": "E04",
+   "seed": 2026,
+   "run_id": "e7100eb9a5ab0537",
+   "checkpoint_sha256": {
+    "data-00000-of-00001": "089c5e01da28c086e3660d4ba1ae4248cbf80cae907a163a0282f4af6812e0b2",
+    "index": "af333ff6094c178ad08140ebc5a6a42824835eba62b1d722fe924dfac7bc2b5a",
+    "meta": "b0285d65ad41d75979ea5b16ec3e9a54cb422c348975bcd7ad9292b3060d2090"
+   },
+   "checkpoint_size_bytes": 24031101,
+   "coverage": {
+    "checkpoint_variables": 500,
+    "restored_variables": 102,
+    "not_restored": 398,
+    "not_restored_classes": {
+     "discriminator": 104,
+     "optimizer_slots": 288,
+     "other": 6
+    },
+    "restored_names_sha256": "2c5ee66ec9c00e54eda57606efda6b496a3b6ffbb3381a0ab9e3baec5351354a"
+   },
+   "index_generator_param_elements": 1014714,
+   "index_discriminator_param_elements": 749188
+  }
+ ],
+ "graph_structure": {
+  "global_variables": 102,
+  "trainable_variables": 72,
+  "bn_moving_statistics": 30,
+  "fused_batch_norm": 15,
+  "fused_batch_norm_is_training": false,
+  "bn_statistics_reads_sha256": "06fec8d0d018e6b1ca09fa4d7b5b40e0ac9e747b53ddbae0ae2871fa2785be4c",
+  "update_ops": 0,
+  "reachable_ops": 855,
+  "reachable_op_types_sha256": "ab83cc18c6689314c6a866860b55ca31ec1f3bd9f14a8ffa641d8e3b140d3f11",
+  "reachable_variables": 86,
+  "mutating_reachable_ops": [],
+  "random_reachable_ops": [],
+  "gradient_ops": 0,
+  "batch_size": 1,
+  "placeholders": [
+   "bank_sampling_offsets",
+   "bank_source_spoof",
+   "bank_target_live"
+  ],
+  "variable_names_sha256": "2c5ee66ec9c00e54eda57606efda6b496a3b6ffbb3381a0ab9e3baec5351354a",
+  "variable_shapes_sha256": "32b4f58be4b11b7ab866de50ca121ec724e8d190a7c0b9cd4257825361e370d1",
+  "cpu_pinned_reachable_ops": 576
+ },
+ "frozen_sources": {
+  "files": {
+   "methods/physics_std/network.py": "9d691809d487c5c9c27b5c9e08389225f606f8d72f1017d2991cd71e6214da21",
+   "methods/physics_std/trace_transfer.py": "8152a7643858cb523344dcfa8fbe1a84168082d545d6ca68f7435cf2a06882cd",
+   "methods/physics_std/training_graph.py": "af17ab2789f203834d9fd9121b357dd3e44e49689fccac6be25024926bf69f51"
+  },
+  "synthesis_lines": [
+   32,
+   36,
+   37,
+   39
+  ],
+  "predecessor_reference": {
+   "commit": "c79f1f8c615d2b8471b3df29da881bb18dd54c90",
+   "lines": [
+    "model/utils.py:24",
+    "model/utils.py:37"
+   ]
+  }
+ },
+ "source_files": {
+  "methods/physics_std/bank_adapter.py": "fb0901b3d79fbe8d47674b0e6b5232c086d5b8bf776296802f9df166e3f96ad5",
+  "methods/physics_std/network.py": "9d691809d487c5c9c27b5c9e08389225f606f8d72f1017d2991cd71e6214da21",
+  "methods/physics_std/trace_transfer.py": "8152a7643858cb523344dcfa8fbe1a84168082d545d6ca68f7435cf2a06882cd",
+  "methods/physics_std/training_graph.py": "af17ab2789f203834d9fd9121b357dd3e44e49689fccac6be25024926bf69f51",
+  "methods/common/learned_bank.py": "5f6e6bc0e88230ae15249fcbe67ea48db7a6bd573ed180c9c378718d3505737d"
+ }
+}
