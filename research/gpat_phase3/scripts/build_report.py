@@ -86,7 +86,7 @@ EXPERIMENT_OUTPUTS = {'P3-A': ['manifests/TRAIN_ALLOWLIST.parquet', 'audit/FIREW
                       'P3.10': ['numerical/export_stages.parquet', 'tables/T21_numerical_precision.csv', 'tables/T22_export_LL_drift.csv']}
 
 
-def experiment_registry(run, protocol, extra):
+def experiment_registry(run, protocol, extra, additional=None):
     st = stage_records(run)
     exps = []
     for eid, meta in protocol['experiments'].items():
@@ -102,6 +102,10 @@ def experiment_registry(run, protocol, extra):
         if status != 'COMPLETED' and 'reason' not in e:
             e['reason'] = f'stage status {stat}, missing {missing}'
         exps.append(e)
+    if additional is not None:      # v1.1+: declared in report_src/content.yaml (registry_additional)
+        for e in additional:
+            exps.append({**e, 'stages': [], 'outputs': []})
+        return exps
     exps.append({'id': 'P3.07', 'title': '(not defined in the Phase 3A/B brief; numbering gap kept as given)', 'mandatory': False,
                  'status': 'NOT_APPLICABLE', 'reason': 'The owner brief numbers experiments P3.01-P3.06 and P3.08-P3.10; there is no P3.07.',
                  'stages': [], 'outputs': []})
@@ -126,8 +130,10 @@ def environment_lock(run, repo_local):
             'production_import': json.loads((run / 'environment/PRODUCTION_IMPORT.json').read_text())}
 
 
-def write_tables_24_26(run, rq_rows, registry, limitations):
-    tdir = run / 'tables'
+def write_tables_24_26(run, rq_rows, registry, limitations, out=None, sfx=''):
+    out = out or run
+    tdir = out / 'tables'
+    tdir.mkdir(parents=True, exist_ok=True)
     t24 = pd.DataFrame(rq_rows)
     t25 = pd.DataFrame([{'experiment': e['id'], 'title': e['title'], 'mandatory': e['mandatory'], 'status': e['status'],
                          'stages': ';'.join(e['stages']), 'wall_s_total': sum(v or 0 for v in e.get('stage_wall_s', {}).values()),
@@ -138,14 +144,17 @@ def write_tables_24_26(run, rq_rows, registry, limitations):
         C.atomic_write_df(tdir / f'{k}.csv', v)
     allt = {}
     for k in TB.DICTIONARY:
-        allt[k] = pd.read_csv(tdir / f'{k}.csv')
+        allt[k] = pd.read_csv(tdir / f'{k}.csv') if (tdir / f'{k}.csv').exists() else pd.read_csv(run / 'tables' / f'{k}.csv')
     dic = TB.dictionary_rows(allt)
     C.atomic_write_df(tdir / 'TABLE_DICTIONARY.csv', dic)
-    xlsx = run / 'reports/GPAT_PHASE3_VERIFIED_TABLES.xlsx'
+    (out / 'reports').mkdir(parents=True, exist_ok=True)
+    xlsx = out / f'reports/GPAT_PHASE3_VERIFIED_TABLES{sfx}.xlsx'
     tmp = Path(str(xlsx) + '.tmp.xlsx')
     with pd.ExcelWriter(tmp, engine='openpyxl') as xw:
         pd.DataFrame([{'table': k, 'meaning': TB.DICTIONARY[k][0], 'source_experiment': TB.DICTIONARY[k][3], 'rows': len(v),
-                       'csv_sha256': C.sha256_file(tdir / f'{k}.csv'), 'status_label': C.LABEL} for k, v in allt.items()]).to_excel(xw, sheet_name='INDEX', index=False)
+                       'csv_sha256': C.sha256_file(tdir / f'{k}.csv' if (tdir / f'{k}.csv').exists() else run / 'tables' / f'{k}.csv'),
+                       'csv_path': (tdir / f'{k}.csv' if (tdir / f'{k}.csv').exists() else run / 'tables' / f'{k}.csv').relative_to(run).as_posix(),
+                       'status_label': C.LABEL} for k, v in allt.items()]).to_excel(xw, sheet_name='INDEX', index=False)
         for k, v in allt.items():
             v.head(1_000_000).to_excel(xw, sheet_name=k[:31], index=False)
         dic.to_excel(xw, sheet_name='DICTIONARY', index=False)
@@ -180,61 +189,104 @@ def md_to_html(md_text, run, title, embed=True):
     return f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{title}</title><style>{CSS}</style></head><body>\n{body}\n</body></html>\n'
 
 
+def pip_freeze():
+    r = subprocess.run([sys.executable, '-m', 'pip', 'freeze'], capture_output=True, text=True)
+    return sorted(l for l in r.stdout.splitlines() if l and not l.startswith('#'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run-root', required=True)
     ap.add_argument('--repo-root', required=True)
     ap.add_argument('--docx', action='store_true')
     ap.add_argument('--pdf', action='store_true')
+    ap.add_argument('--doc-version', default='v1.0',
+                    help='v1.0 = original build into the run root; any later version writes ONLY under corrections/<version>/ '
+                         '(v1.0 files are never rewritten)')
     a = ap.parse_args()
     run = Path(a.run_root)
-    log = C.Log(run / 'logs/phase3_log.jsonl', 'build_report')
+    ver = a.doc_version
+    legacy = ver == 'v1.0'
+    out = run if legacy else run / 'corrections' / ver
+    sfx = '' if legacy else f'_{ver}'
+    for d in ('audit', 'reports', 'tables', 'logs'):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    log = C.Log(run / 'logs/phase3_log.jsonl' if legacy else out / 'logs/build_log.jsonl', f'build_report_{ver}')
     protocol = yaml.safe_load((run / 'protocol/protocol_v1.yaml').read_text())
     content = yaml.safe_load((SRC / 'content.yaml').read_text())
-    # access logs written after the runner's merge (F02 representative reads) are appended once, idempotently
-    merged_marker = run / 'logs/.figures_access_merged'
-    part = run / 'logs/access_parts/figures_reps.jsonl'
-    if part.exists() and not merged_marker.exists():
-        n = FW.merge_access_logs([part], run / 'audit/DATA_ACCESS_LOG.jsonl')
-        merged_marker.write_text(str(n))
-        log('figures_access_merged', records=n)
-    registry = experiment_registry(run, protocol, content.get('registry_notes', {}))
-    C.atomic_write_json(run / 'audit/EXPERIMENT_REGISTRY.json', {'label': C.LABEL, 'experiments': registry, 'generated_utc': C.utc_now()})
-    st = stage_records(run)
-    C.atomic_write_df(run / 'audit/STAGE_TIMINGS.csv', pd.DataFrame([{'stage': k, 'status': v.get('status'), 'wall_s': v.get('wall_s'),
-                                                                      'cpu_s': v.get('cpu_s'), 'finished_utc': v.get('finished_utc')} for k, v in st.items()]))
+    if legacy:
+        # access logs written after the runner's merge (F02 representative reads) are appended once, idempotently
+        merged_marker = run / 'logs/.figures_access_merged'
+        part = run / 'logs/access_parts/figures_reps.jsonl'
+        if part.exists() and not merged_marker.exists():
+            n = FW.merge_access_logs([part], run / 'audit/DATA_ACCESS_LOG.jsonl')
+            merged_marker.write_text(str(n))
+            log('figures_access_merged', records=n)
+    registry = experiment_registry(run, protocol, content.get('registry_notes', {}), None if legacy else content.get('registry_additional'))
+    C.atomic_write_json(out / 'audit/EXPERIMENT_REGISTRY.json', {'label': C.LABEL, 'doc_version': ver, 'experiments': registry, 'generated_utc': C.utc_now()})
+    if legacy:
+        st = stage_records(run)
+        C.atomic_write_df(run / 'audit/STAGE_TIMINGS.csv', pd.DataFrame([{'stage': k, 'status': v.get('status'), 'wall_s': v.get('wall_s'),
+                                                                          'cpu_s': v.get('cpu_s'), 'finished_utc': v.get('finished_utc')} for k, v in st.items()]))
     claims = resolve_claims(run, yaml.safe_load((SRC / 'claims.yaml').read_text()))
     used = set()
     rq_rows = [{**{k: substitute(str(v), claims, used, 'T24') for k, v in r.items()}} for r in content['rq']]
     lim = [{k: substitute(str(v), claims, used, 'T26') for k, v in r.items()} for r in content['limitations']]
-    write_tables_24_26(run, rq_rows, registry, lim)
+    write_tables_24_26(run, rq_rows, registry, lim, out, sfx)
     lock = environment_lock(run, a.repo_root)
-    C.atomic_write_json(run / 'audit/ENVIRONMENT_LOCK.json', lock)
-    (run / 'audit/REPRODUCIBILITY_COMMANDS.md').write_text((SRC / 'reproducibility.md').read_text().replace('{{RUN_ID}}', run.name)
+    if not legacy:
+        # environment-lock verification: the preflight freeze vs the live venv now
+        pre = sorted(json.loads((run / 'environment/ENVIRONMENT_RECORD.json').read_text())['pip_freeze'])
+        now = pip_freeze()
+        name = lambda l: re.split(r'==| @ ', l)[0].lower()  # noqa: E731
+        pre_n, now_n = {name(l): l for l in pre}, {name(l): l for l in now}
+        lock['doc_version'] = ver
+        lock['v1_0_lock_sha256'] = C.sha256_file(run / 'audit/ENVIRONMENT_LOCK.json')
+        lock['venv_pip_freeze_now'] = now
+        lock['post_preflight_package_delta'] = {
+            'added': sorted(now_n[k] for k in now_n.keys() - pre_n.keys()),
+            'removed': sorted(pre_n[k] for k in pre_n.keys() - now_n.keys()),
+            'version_changed': sorted(f'{pre_n[k]} -> {now_n[k]}' for k in pre_n.keys() & now_n.keys() if pre_n[k] != now_n[k])}
+        dlt = lock['post_preflight_package_delta']
+        # every package present at preflight (i.e. everything the computed stages could import) is unchanged; only additions allowed
+        lock['preflight_packages_unchanged'] = not dlt['removed'] and not dlt['version_changed']
+        cfg = Path(sys.prefix) / 'pyvenv.cfg'
+        lock['venv_config'] = dict(l.split(' = ', 1) for l in cfg.read_text().splitlines() if ' = ' in l) if cfg.exists() else None
+        lock['hermetic'] = not (lock['venv_config'] or {}).get('include-system-site-packages', 'false').lower() == 'true'
+        lock['verified_utc'] = C.utc_now()
+    C.atomic_write_json(out / 'audit/ENVIRONMENT_LOCK.json', lock)
+    (out / 'audit/REPRODUCIBILITY_COMMANDS.md').write_text((SRC / 'reproducibility.md').read_text().replace('{{RUN_ID}}', run.name)
                                                           .replace('{{PROTOCOL_SHA}}', lock['protocol_sha256']))
-    for src, dst in REPORTS.items():
+    names = {}
+    docs = dict(REPORTS) if legacy else {**REPORTS, 'correction_notice.md': 'CORRECTION_NOTICE.md'}
+    for src, dst in docs.items():
         txt = substitute((SRC / src).read_text(), claims, used, src)
-        (run / 'reports' / dst).write_text(txt)
+        if not legacy:
+            txt = txt.replace('](../figures/', '](../../../figures/')
+        names[src] = dst.replace('.md', f'{sfx}.md')
+        (out / 'reports' / names[src]).write_text(txt)
     unused = sorted(set(claims) - used)
-    C.atomic_write_json(run / 'reports/claims.json', [claims[k] for k in sorted(used)])
-    rep = (run / 'reports/GPAT_PHASE3_COMPLETE_REPORT.md').read_text()
-    (run / 'reports/GPAT_PHASE3_COMPLETE_REPORT.html').write_text(md_to_html(rep, run, 'GPAT Phase 3A+3B Complete Report'))
+    C.atomic_write_json(out / f'reports/claims{sfx}.json', [claims[k] for k in sorted(used)])
+    base = out / 'reports' / names['report.md'].replace('.md', '')
+    rep = (out / 'reports' / names['report.md']).read_text()
+    html = Path(str(base) + '.html')
+    html.write_text(md_to_html(rep, run, f'GPAT Phase 3A+3B Complete Report {ver}'))
     if a.docx:
         try:
             import pypandoc
-            md_local = re.sub(r'\]\((?:\.\./)?figures/', '](' + str(run / 'figures') + '/', rep)
+            md_local = re.sub(r'\]\((?:\.\./)*figures/', '](' + str(run / 'figures') + '/', rep)
             restricted = [e['png'] for e in json.loads((run / 'figures/FIGURE_REGISTRY.json').read_text())['figures'] if e.get('contains_face_imagery')]
             for r_ in restricted:
                 md_local = re.sub(r'!\[[^\]]*\]\([^)]*' + re.escape(r_) + r'\)', '*[face-imagery figure omitted from the portable document]*', md_local)
-            pypandoc.convert_text(md_local, 'docx', format='gfm', outputfile=str(run / 'reports/GPAT_PHASE3_COMPLETE_REPORT.docx'))
+            pypandoc.convert_text(md_local, 'docx', format='gfm', outputfile=str(base) + '.docx')
             log('docx_done')
         except Exception as e:  # noqa: BLE001
             log('docx_failed', error=repr(e))
     if a.pdf:
         try:
             import weasyprint
-            pdf = run / 'reports/GPAT_PHASE3_COMPLETE_REPORT.pdf'
-            weasyprint.HTML(str(run / 'reports/GPAT_PHASE3_COMPLETE_REPORT.html')).write_pdf(str(pdf))
+            pdf = Path(str(base) + '.pdf')
+            weasyprint.HTML(str(html)).write_pdf(str(pdf))
             from pypdf import PdfReader
             rd = PdfReader(str(pdf))
             txt = ''.join(pg.extract_text() or '' for pg in rd.pages)

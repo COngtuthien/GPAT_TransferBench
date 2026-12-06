@@ -6,7 +6,18 @@
 
 Every result was computed on the eligible TRAIN population, or on synthetic tensors, after the previous-work TEST population had already been evaluated (M11). No TEST or VAL image, prediction, result or metadata row was read.
 
-**Traceability.** Every number in the prose is resolved from a declared table cell (`reports/claims.json`). The independent auditor re-derives each one (`audit/PHASE3_INDEPENDENT_AUDIT.json`).
+**Traceability.** Every number in the prose is resolved from a declared table cell (`claims_v1.1.json`). The closure auditor re-derives each one (`corrections/v1.1/audit/PHASE3_CLOSURE_AUDIT.json`).
+
+**Document version v1.1 — documentation correction (2026-12-06).**
+- This version supersedes the v1.0 *text* (commit `1b34bfe`).
+- v1.0 is preserved byte-identical in the run root under `reports/` and still verifies against `audit/EVIDENCE_SHA256.txt`.
+- No experiment was re-run, no table T01–T23 changed and no measured number changed.
+- v1.1 corrects terminology and status labels only. The full list, with before/after text, is in `CORRECTION_NOTICE_v1.1.md`:
+  1. **Hypothesis labels.** v1.0 Chapter 2 used "H1–H7" for Phase 3 working questions and called H1 "frequency locality". The frozen H1 (specification §1) is *target preservation*: target identity similarity and geometric/topological drift. It is not an assumption that spoof artefacts reside in high-frequency bands. The working questions are now labelled W1–W7, and the frozen H1–H6 are quoted verbatim.
+  2. **P3.07 and P3.11** are marked DEFERRED_TO_PHASE3C. v1.0 called P3.07 a numbering gap and did not list P3.11.
+  3. **P3.08-REAL** remains unsupported, because registered real live/spoof residual ground truth is unavailable. v1.0 used the label NOT_APPLICABLE.
+  4. **The 62.7% unreachable energy** ([[lib_ll_mean]]) is a property of the designed synthetic residual library only. It is not an estimate for real presentation-attack artefacts.
+  5. **Summary-feature domain leakage is not learned artifact-encoder leakage.** The dataset-identity and cross-domain results are measured on hand-crafted band summary statistics. No GPAT artifact encoder was trained or probed.
 
 ---
 
@@ -39,13 +50,15 @@ The study covered [[n_frames]] TRAIN frames from [[n_videos]] canonical videos a
    - In CASIA-FASD, print and replay attacks move the HF ratio in opposite directions ([[a_casia_print_hfc]] vs [[a_casia_replay_hfc]]).
    - Within bona fide videos alone, camera and quality factors produce deltas up to [[cf_msu_cam_hprms_live]] (MSU-MFSD android vs laptop, high-pass RMS) and [[cf_casia_low_logehf_live]] (CASIA-FASD low vs normal quality, HF energy).
 
-4. **LL carries at least as much linearly decodable liveness information as the detail bands, and the detail-band cues are largely domain-specific.**
+4. **In band summary statistics, LL carries at least as much linearly decodable liveness information as the detail bands, and the detail-band summary cues are largely domain-specific.**
    - TRAIN-only group-aware probes on band statistics give pooled AUCs of [[p_ll]] for LL alone, [[p_hf]] for the three detail bands (45 features) and [[p_hf_pca]] for the detail bands reduced to LL's dimension.
-   - The detail-band representation identifies the source dataset with macro AUC [[id_hf]].
+   - The detail-band summary-statistic representation identifies the source dataset with macro AUC [[id_hf]].
    - Trained on the other two TRAIN datasets, it ranks MSU-MFSD spoofs *below* bona fide (AUC [[x_lodo_msu_hf]]).
+   - These are probes on hand-crafted summary features. Summary-feature domain leakage is not equivalent to leakage in GPAT's learned artifact encoder, which was not trained or probed. The finding motivates, but does not establish, encoder-level leakage (deferred to Phase 3C).
 
-5. **The hard LL constraint, not the HF budget, dominates what GPAT can represent.**
-   - Over a [[lib_n]]-residual reference library, the exact optimum of the constrained approximation at gamma = 0 and alpha = 0.15 leaves a mean relative error of [[e_g0_a15_m01]] for small residuals. That equals the library's mean LL energy share, [[lib_ll_mean]].
+5. **On a designed synthetic residual library, the hard LL constraint, not the HF budget, dominates what the GPAT parameterisation can represent.**
+   - Over a designed synthetic [[lib_n]]-residual reference library, the exact optimum of the constrained approximation at gamma = 0 and alpha = 0.15 leaves a mean relative error of [[e_g0_a15_m01]] for small residuals. That equals the synthetic library's mean LL energy share, [[lib_ll_mean]].
+   - This share is a property of the designed library. It is not an estimate of the LL share of real presentation-attack artefacts, which could not be measured (P3.08-REAL is unsupported).
    - Raising alpha to 1.0 at residual RMS 0.10 lowers the error only from [[e_g0_a15_m10]] to [[e_a100_m10]].
    - At RMS 0.10, the HF-budget error accounts for [[hferr_a15_m10]] of the [[llerr_a15_m10]] + [[hferr_a15_m10]] total squared error units.
 
@@ -68,17 +81,41 @@ None of these findings authorises a design change. Chapter 15 gives a per-compon
 
 ## Chapter 2 — Research Motivation
 
-**Missing predecessor documents.** The owner's brief refers to hypotheses from GPAT Research Phases 1 and 2. No Phase 1 or Phase 2 document exists in the repository (see `PHASE3_SOURCE_OF_TRUTH.md` §7). The hypotheses below are therefore re-derived from the frozen design and from the brief, and are stated so that they can be falsified.
+### 2.1 Frozen hypotheses (specification §1, verbatim)
 
-- **H1 (frequency locality).** Presentation-attack artefacts concentrate in high spatial frequencies. Bona fide and spoof faces should therefore differ more in the detail bands than in LL. *Tested by:* P3.02, P3.04.
-- **H2 (LL as identity/geometry carrier).** Freezing LL (gamma = 0) preserves coarse geometry and identity-bearing structure. The cost is that every residual component inside LL becomes unrepresentable. *Tested by:* P3.01 (exactness), P3.08 (cost).
-- **H3 (budget adequacy).** A detail-coefficient budget of 0.15 in normalised units is large enough to express realistic artefacts and small enough to keep the image close to the target. *Tested by:* P3.08, P3.09.
-- **H4 (gamma ablation meaning).** gamma ∈ {0.02, 0.05, 0.10} spans a meaningful range of controlled LL variation. *Tested by:* P3.09, P3.10.
-- **H5 (Haar suitability).** The Haar basis at level 1 is a suitable decomposition for the constraint compared with smoother orthogonal bases and deeper levels. *Tested by:* P3.05, P3.06.
-- **H6 (export safety).** The LL guarantee survives the conversion to an 8-bit image. *Tested by:* P3.10.
-- **H7 (cross-domain stability).** Frequency cues learned on some TRAIN domains generalise to others rather than encoding the domain. *Tested by:* P3.04 cross-domain probes.
+Source: `docs/spec/spec_extracted_text.txt` (from the frozen specification).
 
-H1 and H7 are empirical. H2, H3, H5 and H6 have mathematical parts (Chapter 5) and empirical parts. H4 is a design-range question.
+- **H1 — Target preservation:** GPAT has higher target identity similarity and lower geometric/topological drift than unconstrained full-image conversion methods.
+- **H2 — Artifact transfer:** GPAT does not "win" by producing an almost unchanged live face; source-to-synthetic artifact similarity and attack-family consistency must remain non-collapsed.
+- **H3 — Downstream utility:** replacing a fixed portion of real-spoof training examples with an equal-budget GPAT synthetic bank improves or maintains real held-out FAS performance relative to other generators.
+- **H4 — Supervision effect:** attack-type labels improve artifact controllability; identity supervision primarily reduces source-identity leakage. These effects are tested separately with GPAT B0/B1/B2/B3.
+- **H5 — Hard wavelet constraint:** γ=0 and wavelet residual output produce a better geometry–artifact Pareto trade-off than full RGB generation, RGB residual generation, or γ>0 variants.
+- **H6** — Improvements are not explained by more synthetic data, a stronger evaluator, a different threshold, generator fingerprint, or data leakage.
+
+### 2.2 What Phase 3A/B can and cannot say about H1–H6
+
+Phase 3A/B trains no generator. It measures no identity similarity, geometric drift, artifact similarity or downstream performance. **It therefore tests none of H1–H6.** It examines only the generator *parameterisation* on which some of them rely:
+
+- **H1 (target preservation).** Phase 3A/B verifies the *mechanism* GPAT uses to protect the target: the exact LL lock (Chapter 5), its relation to 2×2 local means (Chapters 9–10), and whether it survives export (Chapter 13). Whether this mechanism yields higher identity similarity and lower geometric drift is not measured. Geometry sensitivity and identity-leakage work (P3.07, P3.11) is **DEFERRED_TO_PHASE3C**.
+- **H2 (artifact transfer, non-collapse).** Chapters 11–12 bound which residuals the parameterisation can express, on a designed synthetic library. They do not measure source-to-synthetic artifact similarity.
+- **H5 (hard wavelet constraint).** Chapters 9–13 analyse the γ = 0 bounded-wavelet parameterisation mathematically and on TRAIN backgrounds. The geometry–artifact Pareto comparison that H5 requires is not performed.
+- **H3, H4, H6.** These concern downstream utility, supervision effects and attribution. They are out of scope.
+
+### 2.3 Phase 3A/B working questions (W1–W7)
+
+**Why working questions.** The owner's brief refers to hypotheses inherited from GPAT Research Phases 1 and 2. No Phase 1 or Phase 2 document exists in the repository (`PHASE3_SOURCE_OF_TRUTH.md` §7). Phase 3A/B therefore uses the working questions below, re-derived from the frozen design and the brief and stated so that they can be falsified.
+
+**Label correction.** Report v1.0 labelled these "H1–H7". That collided with the frozen hypotheses, and in particular presented a frequency-locality assumption under the label H1. v1.1 renames them W1–W7. Their content is unchanged.
+
+- **W1 (frequency locality).** Presentation-attack artefacts concentrate in high spatial frequencies, so bona fide and spoof faces should differ more in the detail bands than in LL. *Tested by:* P3.02, P3.04. This is an exploratory working question, not a frozen GPAT hypothesis.
+- **W2 (cost of the LL lock).** Freezing LL (γ = 0) is GPAT's mechanism for protecting target content (the mechanism behind frozen H1). Its cost is that every residual component inside LL becomes unrepresentable. *Tested by:* P3.01 (exactness), P3.08 (cost, on a designed synthetic library).
+- **W3 (budget adequacy).** A detail-coefficient budget of 0.15 in normalised units is large enough to express realistic artefacts and small enough to keep the image close to the target. *Tested by:* P3.08, P3.09.
+- **W4 (gamma ablation meaning).** γ ∈ {0.02, 0.05, 0.10} spans a meaningful range of controlled LL variation. *Tested by:* P3.09, P3.10.
+- **W5 (Haar suitability).** The Haar basis at level 1 is a suitable decomposition for the constraint compared with smoother orthogonal bases and deeper levels. *Tested by:* P3.05, P3.06.
+- **W6 (export safety).** The LL guarantee survives conversion to an 8-bit image. *Tested by:* P3.10.
+- **W7 (cross-domain stability).** Frequency summary cues learned on some TRAIN domains generalise to others rather than encoding the domain. *Tested by:* P3.04 cross-domain probes on summary statistics. This does not test the learned artifact encoder.
+
+**Type of each question.** W1 and W7 are empirical. W2, W3, W5 and W6 have both mathematical parts (Chapter 5) and empirical parts. W4 is a design-range question.
 
 ---
 
@@ -352,14 +389,15 @@ The training-fold AUC of the pooled LL probe is [[p_ll_train]], so these linear 
 - **Nonlinear probe.** The MLP partly repairs the inversion (HF LODO → MSU-MFSD [[x_lodo_msu_mlp_hf]]).
 
 **Dataset identity.** A three-class dataset-identity probe separates the TRAIN datasets with macro AUC:
-- HF: [[id_hf]] (balanced accuracy [[id_hf_bacc]]);
+- HF summary statistics: [[id_hf]] (balanced accuracy [[id_hf_bacc]]);
 - all Haar bands: [[id_all]];
 - LL: [[id_ll]];
 - Fourier: [[id_fft]].
 
 **Interpretation.**
-- *Exploratory association:* the detail-band statistics that separate bona fide from spoof *inside* a TRAIN dataset change direction *across* datasets, and they encode the dataset itself almost perfectly. In this TRAIN population HF cues behave as domain-specific shortcuts more than as a shared artefact signature.
+- *Exploratory association:* the detail-band summary statistics that separate bona fide from spoof *inside* a TRAIN dataset change direction *across* datasets, and they encode the dataset itself almost perfectly. In this TRAIN population HF summary cues behave as domain-specific shortcuts more than as a shared artefact signature.
 - *Research limitation:* the probes see fixed summaries, not images. A CNN could find shared HF structure that these summaries miss. The inversion results show only that the *summary-level* HF cue is not shared.
+- *Scope of "leakage":* what is measured here is dataset information in hand-crafted band summary statistics. It is not a measurement of leakage in GPAT's learned artifact encoder, whose features were never computed because no GPAT model was trained. Summary-feature leakage is neither necessary nor sufficient for encoder leakage: a learned encoder could discard this information, or could encode domain information that these summaries miss.
 
 ---
 
@@ -413,7 +451,7 @@ The training-fold AUC of the pooled LL probe is [[p_ll_train]], so these linear 
 
 **What changes as the level deepens (T15, Haar).** The locked approximation subspace shrinks, so more of a residual becomes editable.
 
-| Level | Mean unreachable fraction of library residuals | L∞ gain | 2×2 block-mean drift gain | Editable detail energy of a live face (median) |
+| Level | Mean unreachable fraction of the designed synthetic library residuals | L∞ gain | 2×2 block-mean drift gain | Editable detail energy of a live face (median) |
 |---|---|---|---|---|
 | 1 | [[lv_unreach_1]] | [[g_haar]] | [[bm_haar]] | [[lv_ed_1]] |
 | 2 | [[lv_unreach_2]] | [[lv_g_2]] | [[lv_bm_2]] | [[lv_ed_2]] |
@@ -434,7 +472,7 @@ The training-fold AUC of the pooled LL probe is [[p_ll_train]], so these linear 
 
 ![F16 residual library](../figures/F16_reference_residual_library.png)
 
-**Why the reference is synthetic.** No real TRAIN spoof frame is pixel-registered to a bona fide frame, so a true "spoof residual" cannot be defined without fabricating an alignment. The optional real-residual experiment is therefore NOT_APPLICABLE (T25).
+**Why the reference is synthetic.** No real TRAIN spoof frame is pixel-registered to a bona fide frame, so a true "spoof residual" cannot be defined without fabricating an alignment. The optional real-residual experiment **P3.08-REAL therefore remains unsupported**: registered real live/spoof residual ground truth is unavailable (T25). v1.0 used the label NOT_APPLICABLE.
 
 **The synthetic residual library (T17).** [[lib_n]] unit-RMS residual shapes, scaled to RMS 0.01, 0.03, 0.10 and 0.30:
 - DC, colour cast, gradients, low-frequency blob;
@@ -446,8 +484,8 @@ The training-fold AUC of the pooled LL probe is [[p_ll_train]], so these linear 
 
 ![F17 approximation error](../figures/F17_constrained_approximation_error.png)
 
-**Results at γ = 0, α = 0.15 (MEASURED, T18–T20).**
-- **Small residuals (RMS 0.01).** Mean relative squared error [[e_g0_a15_m01]] (median [[e_g0_a15_m01_med]]). This equals the library's mean LL energy share ([[lib_ll_mean]]): the loss is entirely the locked LL component.
+**Results at γ = 0, α = 0.15 (MEASURED on the designed synthetic library, T18–T20).** Every fraction and error in this chapter, including the [[lib_ll_mean]] mean LL share, describes the designed synthetic library only. None of them is an estimate for real presentation-attack residuals.
+- **Small residuals (RMS 0.01).** Mean relative squared error [[e_g0_a15_m01]] (median [[e_g0_a15_m01_med]]). This equals the synthetic library's mean LL energy share ([[lib_ll_mean]]): the loss is entirely the locked LL component.
 - **Residual RMS 0.10.** Mean error [[e_g0_a15_m10]]. The loss splits into LL [[llerr_a15_m10]] and HF budget [[hferr_a15_m10]] (squared normalised units summed over the library).
 - **Residual RMS 0.30.** Mean error [[e_g0_a15_m30]]. The HF budget now binds: [[hferr_a15_m30]] vs LL [[llerr_a15_m30]].
 
@@ -490,7 +528,7 @@ The training-fold AUC of the pooled LL probe is [[p_ll_train]], so these linear 
   - raising α to 1.0 removes only [[e_g0_a15_m10]] − [[e_a100_m10]] of relative error.
 - It binds only for strong residuals: RMS 0.30 gives [[e_a15_m30]] at α = 0.15 vs [[e_a100_m30]] at α = 1.0.
 - About [[oor_native_a15_m10]] of native output pixels leave [−1, 1] at RMS 0.10.
-- *Answer to H3:* α = 0.15 is not the main restriction. The LL lock is.
+- *Answer to W3 (on the designed synthetic library):* α = 0.15 is not the main restriction. The LL lock is.
 
 ### 12.2 Gamma at α = 0.15 (MEASURED, T19)
 
@@ -587,11 +625,11 @@ The status values below describe *current evidence*. They authorise no change.
 |---|---|---|
 | Haar basis | **SUPPORTED_BY_CURRENT_EVIDENCE** | It is the only basis with zero block-mean drift ([[bm_haar]]), the lowest L∞ gain ([[g_haar]]), exact energy under reflect ([[er_haar]]) and the lowest seam-free shift sensitivity ([[sh_crop_haar]]). Its constrained approximation is no worse ([[lib_haar_eq]]). Its discriminability is not superior ([[bp_haar]] vs [[bp_sym4]]); this matters only if the basis were chosen for discrimination, which the design does not claim. |
 | Level-1 decomposition | **SUPPORTED_BY_CURRENT_EVIDENCE** | It is the only level at which the LL lock equals local-mean preservation (drift gain [[bm_haar]] vs [[lv_bm_2]] at level 2). Deeper levels add editable energy ([[lv_ed_1]] → [[lv_ed_3]]) by giving up that property. |
-| Hard LL constraint (γ = 0) | **PARTIALLY_SUPPORTED** | It is exact as implemented (Chapter 5). However, it excludes [[lib_ll_mean]] of the mean library residual energy, and LL carries as much linearly decodable liveness information as HF ([[p_ll]] vs [[p_hf_pca]] at matched dimension). The constraint is coherent for identity and geometry preservation, but it limits which artefacts GPAT can synthesise. |
+| Hard LL constraint (γ = 0) | **PARTIALLY_SUPPORTED** | It is exact as implemented (Chapter 5). However, it excludes [[lib_ll_mean]] of the mean residual energy of the designed synthetic library (the real-artefact share is unmeasured), and LL carries as much linearly decodable liveness information as HF ([[p_ll]] vs [[p_hf_pca]] at matched dimension). The constraint is coherent for identity and geometry preservation, but it limits which artefacts GPAT can synthesise. |
 | HF residual budget (α ≤ 0.15) | **SUPPORTED_BY_CURRENT_EVIDENCE** (frozen max) / **PARTIALLY_SUPPORTED** (curriculum start) | At 0.15 it is near-non-binding up to RMS 0.10 ([[e_g0_a15_m10]] vs [[e_a100_m10]] at α = 1). It is below the 99th-percentile natural LH coefficient ([[live_LH_q99]]) but above the HH one ([[live_HH_q99]]). The early-curriculum budgets 0.02–0.05 are binding ([[e_a02_m10]], [[e_a05_m10]]). |
 | Gamma ablation range {0.02, 0.05, 0.10} | **CHALLENGED_BY_CURRENT_EVIDENCE** (as a capacity ablation) | The maximum float LL movement ([[x_native_g10_lsb]] levels) is below one quantisation step and comparable to the mean post-export drift ([[x_u8_mean_lsb]] levels). Approximation changes little at RMS ≥ 0.03 ([[e_g0_m03]] → [[e_g10_m03]]). The values remain valid as a minimal-perturbation sanity ablation. |
 | High-pass representation | **SUPPORTED_BY_CURRENT_EVIDENCE** (implementation) / **INCONCLUSIVE** (information content) | Padding and kernel match OpenCV reflect-101 ([[m12_hp]]). High-pass statistics are almost redundant with Haar HF ([[rho_hfc_hpfrac]]), and their pooled probe AUC ([[p_hp]]) and LODO MSU-MFSD AUC ([[x_lodo_msu_hp]]) mirror HF. |
-| Artifact-encoder input (HP RGB + upsampled LH/HL/HH, no LL; A10 D10.16) | **REQUIRES_FURTHER_INVESTIGATION** | The input deliberately excludes LL, consistent with the design. However, the same HF content identifies the TRAIN dataset at AUC [[id_hf]] and inverts across domains ([[x_lodo_msu_hf]]). Whether the learned artifact code encodes domain rather than attack needs Phase 3C leakage probes on actual encoder features. |
+| Artifact-encoder input (HP RGB + upsampled LH/HL/HH, no LL; A10 D10.16) | **REQUIRES_FURTHER_INVESTIGATION** | The input deliberately excludes LL, consistent with the design. However, the same HF content identifies the TRAIN dataset at AUC [[id_hf]] and inverts across domains ([[x_lodo_msu_hf]]). These are summary-feature results; they are not measurements of leakage in the learned artifact encoder. Whether the learned artifact code encodes domain rather than attack needs Phase 3C leakage probes on actual encoder features. |
 | Export policy (clamp at export, `teacher_uint8`) | **CHALLENGED_BY_CURRENT_EVIDENCE** (for the LL guarantee after export) | The LL guarantee is exact in float but not after export: up to [[x_clip_lsb]] levels of block-mean drift and [[x_u8_rel]] relative LL error. A block-mean-preserving projection limits this to [[x_proj_u8_lsb]] levels. It is an exploratory reference, not a proposal. |
 
 ---
@@ -605,7 +643,10 @@ The status values below describe *current evidence*. They authorise no change.
    - Within-class acquisition effects reach [[cf_msu_cam_hprms_live]].
 4. **Correlated frames.** Video means and group resampling address frame correlation; residual within-group correlation across videos remains.
 5. **SiW-Mv2 content groups.** They are not subject-disjoint, so CV and bootstrap independence is optimistic for SiW-Mv2.
-6. **No real spoof residual ground truth.** Approximation results rest on a designed residual library (Chapter 11).
+6. **No real spoof residual ground truth.**
+   - Approximation results rest on a designed synthetic residual library (Chapter 11).
+   - The [[lib_ll_mean]] unreachable-energy share applies to the designed synthetic library only.
+   - P3.08-REAL remains unsupported.
 7. **Diagnostic probes.**
    - They see fixed statistics.
    - Their AUCs bound neither GPAT nor any detector.
@@ -617,6 +658,13 @@ The status values below describe *current evidence*. They authorise no change.
    - No GPAT model was trained, no bank generated, no detector evaluated.
    - Every statement about GPAT behaviour concerns the generator *parameterisation*, not learned generators.
 10. **Export operator assumption.** No GPAT bank exporter exists. The export analysis assumes the qualified `teacher_uint8` conversion.
+11. **Summary-feature vs learned-encoder leakage.**
+    - Dataset decodability (AUC [[id_hf]]) and cross-domain inversion are properties of hand-crafted band summary statistics.
+    - They are not evidence that GPAT's learned artifact encoder leaks domain or identity information.
+12. **Frozen hypotheses untested.** Phase 3A/B tests none of the frozen hypotheses H1–H6 (Chapter 2.2). P3.07 and P3.11 are DEFERRED_TO_PHASE3C.
+13. **Execution records.** No continuous research diary was maintained during execution.
+    - The chronology of this phase was reconstructed retrospectively, after execution, from timestamps, run logs, stage records, artifacts and the session transcript.
+    - Retrospective records are labelled RETROSPECTIVE_RECONSTRUCTION (`corrections/v1.1/closure/`).
 
 ---
 
@@ -624,10 +672,11 @@ The status values below describe *current evidence*. They authorise no change.
 
 These are research recommendations, not approved design decisions. Each one is tied to evidence above.
 
-1. **Phase 3C: identity and domain leakage of HF content** (from Chapter 8: dataset-identity AUC [[id_hf]]; LODO inversion [[x_lodo_msu_hf]]).
+1. **Phase 3C: identity and domain leakage (P3.11, DEFERRED_TO_PHASE3C)** (motivated by Chapter 8: summary-feature dataset-identity AUC [[id_hf]]; LODO inversion [[x_lodo_msu_hf]]).
    - Probe the actual artifact-encoder features for dataset, device and identity information.
+   - The summary-feature results in this report do not substitute for that probe.
    - Use TRAIN-only, group-aware CV.
-2. **Phase 3C: geometry sensitivity of the LL lock** (from Chapters 5 and 10).
+2. **Phase 3C: geometry sensitivity of the LL lock (P3.07, DEFERRED_TO_PHASE3C)** (from Chapters 5 and 10; this tests the mechanism behind frozen H1).
    - Quantify how much face-geometry and identity-embedding change different γ and level choices cause on TRAIN faces.
    - Include the export path.
 3. **Export LL drift (INVESTIGATE_FURTHER).**
@@ -665,20 +714,51 @@ These are research recommendations, not approved design decisions. Each one is t
 | numerical | [[t_numerical]] |
 | total of completed stages | [[t_total]] |
 
-**Execution history.**
-- A smoke run (6 bona fide + 6 spoof videos per dataset) preceded the full run.
-- Two smoke launch failures were fixed before any measurement and are preserved in `launch/`:
-  - a YAML quoting error;
-  - a wrong assumption that `split_v1.sha256` is the face hash. It is the frame hash.
+**Execution history** (from the original launch records; corrected and completed in v1.1).
+- **Smoke run.** A smoke run (6 bona fide + 6 spoof videos per dataset) preceded the full run.
+- **The protocol was fixed before the smoke run.** The protocol YAML was frozen for the smoke run at 2026-12-06T13:57:22Z, before any real-data outcome, and frozen again, byte-identical (same SHA-256), for the full run at 14:21:29Z.
+- **Three smoke launches failed.** v1.0 reported only two. All three are preserved in `launch/`, with byte copies in `corrections/v1.1/closure/original_records/launch/`:
+  1. attempt 0: a YAML quoting error;
+  2. attempt 1: a wrong assumption that `split_v1.sha256` is the face hash. It is the frame hash;
+  3. `smoke_r1b`, exit code 1: a `KeyError` in the figure builder's heatmap pivot. This is presentation code.
+
+  The smoke computation itself (`smoke_r1`) completed with exit code 0.
+- **Code changes between the two protocol freezes.** Research code changed between the smoke freeze and the full-run freeze. Neither v1.0 nor its environment lock recorded this, because both compare only against the full-run freeze. The changes were:
+  - the firewall identity check: frame hash vs face hash;
+  - creation of the table, figure and audit builders;
+  - a performance rewrite of the background and export metric computation in `approx.py` and `export_audit.py`.
+
+  For the rewrite, the slow reference implementation was kept, and a unit test (`test_fast_stage_metrics_equal_reference`) asserts equality with it (rtol 1e-6).
+- **The full run itself.** The full run used the code hashed at its freeze. After it, only presentation and audit code changed (`audit/ENVIRONMENT_LOCK.json`).
+
+**Experiment registry (v1.1, `corrections/v1.1/audit/EXPERIMENT_REGISTRY.json`).**
+- COMPLETED: P3-A, P3.01–P3.06 and P3.08–P3.10.
+- DEFERRED_TO_PHASE3C: P3.07, P3.11.
+- UNSUPPORTED: P3.08-REAL, because there is no registered real live/spoof residual ground truth.
 
 **Evidence and audit outputs.**
-- `audit/EVIDENCE_SHA256.txt`: hashes every run file.
-- `audit/PHASE3_INDEPENDENT_AUDIT.json` / `.md`: an independent auditor that imports none of the research package checks the 15 required properties. Its result is reported there, not asserted here.
-- `reports/claims.json`: every number in this report, with its source selector.
+- **v1.0, preserved unchanged:**
+  - `audit/EVIDENCE_SHA256.txt` hashes every run file at v1.0.
+  - `audit/PHASE3_INDEPENDENT_AUDIT.json` / `.md` record the v1.0 independent audit of the 15 required properties.
+  - `reports/claims.json` holds the v1.0 claims.
+- **v1.1:**
+  - `corrections/v1.1/audit/EVIDENCE_SHA256_v1.1.txt` hashes every run file including the corrections.
+  - `corrections/v1.1/audit/PHASE3_CLOSURE_AUDIT.json` / `.md` contain an independent closure audit. It re-verifies the v1.0 evidence and checks the corrections, the claims, the environment lock, the execution records and synchronisation.
+  - `claims_v1.1.json` holds every number in this report, with its source selector.
+
+**Execution records.**
+- No continuous research diary was maintained during execution.
+- `corrections/v1.1/closure/` contains:
+  - `DIARY_COMPLETENESS_AUDIT.md`, the disclosure of the missing diary;
+  - `ORIGINAL_RECORDS_MANIFEST.json`, the inventory of the original timestamped records;
+  - `RETROSPECTIVE_EXECUTION_CHRONOLOGY.md`, a chronology labelled RETROSPECTIVE_RECONSTRUCTION. Every entry cites its source record.
 
 **Disclosures.**
 - *During host discovery, before the firewall code existed:*
   - a short directory listing showed two file names in each `faces_256/<dataset>` directory; no image was opened;
   - `git fetch --dry-run` was run on the host clone.
-- Python packages were installed unpinned into an isolated venv; the exact versions are recorded.
+- Python packages were installed unpinned into a venv; the exact versions are recorded.
+  - The venv was created with `--system-site-packages` on top of the host conda environment `gpat-m7-gpu`. The analysis libraries (numpy, pandas, torch, ptwt, scikit-learn and others) are therefore inherited from that environment.
+  - The environment is not hermetic. The v1.1 lock compares the preflight freeze with the live environment.
+- Packages for PDF rendering and PDF checking were added to the venv after the preflight freeze. They were not used by any computed stage. The v1.1 environment lock (`corrections/v1.1/audit/ENVIRONMENT_LOCK.json`, field `post_preflight_package_delta`) lists the delta and verifies it against the live venv.
 - File access times could not be used as evidence of non-access to TEST, because checking them would have required touching TEST rows.

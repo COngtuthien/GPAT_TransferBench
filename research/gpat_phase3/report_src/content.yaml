@@ -1,8 +1,25 @@
 # T24 research-question answers, T26 limitations, registry notes. Numbers are [[claim]] tokens (resolved from tables).
+# v1.1 (documentation correction): extra registry entries for experiments not executed in Phase 3A/B.
+registry_additional:
+  - id: P3.07
+    title: "Phase 3C item (number not defined in the Phase 3A/B master brief)"
+    mandatory: false
+    status: DEFERRED_TO_PHASE3C
+    reason: "Deferred to Phase 3C by the owner closure instruction of 2026-12-06. Not executed in Phase 3A/B; Phase 3C (geometry sensitivity / identity leakage) is out of scope and not started. v1.0 recorded P3.07 as a numbering gap (NOT_APPLICABLE)."
+  - id: P3.11
+    title: "Phase 3C item (number not defined in the Phase 3A/B master brief)"
+    mandatory: false
+    status: DEFERRED_TO_PHASE3C
+    reason: "Deferred to Phase 3C by the owner closure instruction of 2026-12-06. Not executed in Phase 3A/B; Phase 3C is out of scope and not started. v1.0 did not list P3.11."
+  - id: P3.08-REAL
+    title: "Real paired spoof residual approximation (optional)"
+    mandatory: false
+    status: UNSUPPORTED
+    reason: "Registered real live/spoof residual ground truth is unavailable: TRAIN spoof captures are re-acquisitions, not pixel-registered to a bona fide frame, so a real residual cannot be defined without fabricating alignment. v1.0 used the label NOT_APPLICABLE."
 registry_notes:
   P3.05: {note: "Frozen circular-shift measurement contaminated by the wrap seam; complemented (not replaced) by the pre-registered crop test and a POST_HOC_DIAGNOSTIC_AFTER_RESULTS interior-only test (wavelet/POSTHOC_shift_interior_only.csv)."}
   P3.06: {note: "Same shift caveat as P3.05 for levels 2-3."}
-  P3.08: {note: "Executed on a designed 37-residual library (coefficient domain + 96 TRAIN live backgrounds). The optional real paired-residual variant is NOT_APPLICABLE (no registered live/spoof pairs)."}
+  P3.08: {note: "Executed on a designed 37-residual library (coefficient domain + 96 TRAIN live backgrounds). The optional real paired-residual variant P3.08-REAL remains unsupported (no registered real live/spoof residual ground truth)."}
   P3.10: {note: "One CUDA fp16 autocast-boundary check ran on the idle RTX 3090 (no other compute process present); all other numerical work on CPU."}
 rq:
   - rq: RQ1
@@ -37,17 +54,17 @@ rq:
     pointers: "Ch.7; T06, T07; F05, F06"
   - rq: RQ4
     question: Are apparent frequency cues consistent across TRAIN domains, or do they suggest domain shortcuts?
-    answer: "They suggest domain shortcuts. HF statistics identify the dataset with macro AUC [[id_hf]] and an HF probe trained on two datasets inverts on MSU-MFSD (AUC [[x_lodo_msu_hf]]); within-bona-fide acquisition effects reach [[cf_msu_cam_hprms_live]]."
+    answer: "At the level of hand-crafted summary features they suggest domain shortcuts. HF summary statistics identify the dataset with macro AUC [[id_hf]] and an HF probe trained on two datasets inverts on MSU-MFSD (AUC [[x_lodo_msu_hf]]); within-bona-fide acquisition effects reach [[cf_msu_cam_hprms_live]]."
     measured_evidence: "T12 LODO / single-source / dataset-identity; T23 F-CONFOUND ([[n_confound_sig]]/[[n_confound]] significant)."
     mathematical_derivation: "n/a"
     exploratory_association: "LL statistics transfer better to MSU-MFSD (LODO [[x_lodo_msu_ll]]) but not to SiW-Mv2 ([[x_lodo_siw_ll]])."
     plausible_explanation: "Each dataset's capture pipeline sets its own HF texture baseline."
     unverified_hypothesis: "A learned artifact encoder on HF input will encode dataset identity."
-    research_limitation: "Three TRAIN domains only; summary-statistic probes."
+    research_limitation: "Three TRAIN domains only; summary-statistic probes. Summary-feature domain leakage is not equivalent to leakage in the learned artifact encoder, which was not trained or probed (Phase 3C, P3.11 DEFERRED_TO_PHASE3C)."
     pointers: "Ch.8; T12; F12"
   - rq: RQ5
     question: What artifact-like residual structures cannot be represented under gamma = 0?
-    answer: "Everything with non-zero 2x2 block means: DC offsets, colour casts, gradients and low-frequency blobs (error 1.000), DoG/blur-like structure ([[e_dog_a15_m10]]), 1/f noise ([[e_pink_a15_m10]]), Gabor ([[e_gabor_a15_m10]]) and oscillations with period >= 4 ([[e_osc_a15_m10]]); the library mean loses [[lib_ll_mean]] of its energy."
+    answer: "Everything with non-zero 2x2 block means: DC offsets, colour casts, gradients and low-frequency blobs (error 1.000), DoG/blur-like structure ([[e_dog_a15_m10]]), 1/f noise ([[e_pink_a15_m10]]), Gabor ([[e_gabor_a15_m10]]) and oscillations with period >= 4 ([[e_osc_a15_m10]]); the mean residual of the designed synthetic library loses [[lib_ll_mean]] of its energy (a property of that library, not an estimate for real attack artefacts)."
     measured_evidence: "T17-T18 coefficient-domain optimum over [[n_coef_rows]] cases; formula agreement [[f_max_formula]]."
     mathematical_derivation: "Reachable-set closure is the coefficient box; E_min = sum of LL^2 + sum max(|XX| - alpha, 0)^2 at gamma = 0."
     exploratory_association: "n/a"
@@ -87,7 +104,7 @@ rq:
     pointers: "Ch.9; T13-T16; F13, F15"
   - rq: RQ9
     question: How does decomposition level affect the constrained residual subspace?
-    answer: "Deeper levels shrink the locked subspace (unreachable library fraction [[lv_unreach_1]] -> [[lv_unreach_2]] -> [[lv_unreach_3]]) and raise the editable live detail energy ([[lv_ed_1]] -> [[lv_ed_3]]), but give up local-mean preservation (drift gain [[bm_haar]] -> [[lv_bm_2]] -> [[lv_bm_3]]) and raise the L-inf gain ([[g_haar]] -> [[lv_g_3]])."
+    answer: "Deeper levels shrink the locked subspace (unreachable fraction of the designed synthetic library [[lv_unreach_1]] -> [[lv_unreach_2]] -> [[lv_unreach_3]]) and raise the editable live detail energy ([[lv_ed_1]] -> [[lv_ed_3]]), but give up local-mean preservation (drift gain [[bm_haar]] -> [[lv_bm_2]] -> [[lv_bm_3]]) and raise the L-inf gain ([[g_haar]] -> [[lv_g_3]])."
     measured_evidence: "T15; nesting monotone in [[lv_mono]] rows."
     mathematical_derivation: "Nested detail subspaces; atom abs-sums."
     exploratory_association: "n/a"
@@ -117,7 +134,7 @@ rq:
     pointers: "Ch.15"
   - rq: RQ12
     question: Which findings challenge its assumptions?
-    answer: "H1 (HF locality) is not supported: LL carries as much label information ([[p_ll]] vs [[p_hf_pca]]); HF cues are domain-specific (dataset-ID [[id_hf]], LODO [[x_lodo_msu_hf]]); the LL lock excludes [[lib_ll_mean]] of library residual energy; the gamma range is below quantisation; the LL guarantee does not survive export ([[x_clip_lsb]] levels)."
+    answer: "Working question W1 (HF locality; an exploratory question, not the frozen H1, which concerns target identity/geometry preservation and is untested here) is not supported: in summary statistics LL carries as much label information ([[p_ll]] vs [[p_hf_pca]]); HF summary cues are domain-specific (dataset-ID [[id_hf]], LODO [[x_lodo_msu_hf]]; not a learned-encoder measurement); the LL lock excludes [[lib_ll_mean]] of the designed synthetic library's residual energy; the gamma range is below quantisation; the LL guarantee does not survive export ([[x_clip_lsb]] levels)."
     measured_evidence: "T10, T12, T19, T22."
     mathematical_derivation: "Reachable-set analysis."
     exploratory_association: "Acquisition confounds as large as live/spoof effects."
@@ -141,7 +158,7 @@ limitations:
   - {id: L03, category: data, item: "SiW-Mv2 groups are content groups, not subjects", impact: "SiW-Mv2 CV/bootstrap independence optimistic", status: LIMITATION}
   - {id: L04, category: data, item: "CASIA-FASD faces upsampled from 112 px", impact: "Lower native HF (LH q99 [[casia_live_LH_q99]] vs pooled [[live_LH_q99]])", status: LIMITATION}
   - {id: L05, category: statistics, item: "Correlated frames and features", impact: "Video means + group resampling; features partially redundant (rho [[rho_hfc_hpfrac]])", status: MITIGATED_PARTIALLY}
-  - {id: L06, category: ground_truth, item: "No registered real spoof residuals", impact: "Approximation uses designed library; real-residual P3.08 variant NOT_APPLICABLE", status: BLOCKER_FOR_OPTIONAL_VARIANT}
+  - {id: L06, category: ground_truth, item: "No registered real spoof residuals", impact: "Approximation uses a designed synthetic library; its [[lib_ll_mean]] unreachable share is not a real-artefact estimate; P3.08-REAL remains unsupported", status: BLOCKER_FOR_OPTIONAL_VARIANT}
   - {id: L07, category: probes, item: "Diagnostic probes on fixed summaries (LR/MLP)", impact: "AUCs are not detector performance", status: LIMITATION}
   - {id: L08, category: protocol_deviation, item: "Frozen circular-shift test contaminated by wrap seam", impact: "Haar circular dxy shift [[sh_circ_haar]] vs seam-free [[sh_crop_haar]]; post-hoc diagnostic added and labelled", status: DISCLOSED_POST_HOC}
   - {id: L09, category: wavelet, item: "Reflect padding non-orthogonal for long filters", impact: "db4 energy ratio [[er_db4]]", status: LIMITATION}
@@ -149,4 +166,9 @@ limitations:
   - {id: L11, category: export, item: "No GPAT exporter exists; teacher_uint8 assumed", impact: "Export findings conditional on that operator", status: ASSUMPTION}
   - {id: L12, category: process, item: "Discovery-time listing of 2 file names per faces_256 dataset dir; git fetch --dry-run on host clone; unpinned venv installs", impact: "No image opened; versions recorded in ENVIRONMENT_LOCK", status: DISCLOSED}
   - {id: L13, category: process, item: "Figure/table/report/audit code edited after protocol freeze", impact: "Presentation only; computed stages ran with frozen-time analysis code (ENVIRONMENT_LOCK lists changed files)", status: DISCLOSED}
-  - {id: L14, category: process, item: "Smoke attempts 0 and 1 failed before measurement (YAML quoting; split sha256 is frame hash, not face hash)", impact: "Fixed before any data outcome; logs preserved", status: DISCLOSED}
+  - {id: L14, category: process, item: "Three smoke launches failed: attempt 0 (YAML quoting), attempt 1 (split sha256 is the frame hash, not the face hash), smoke_r1b exit 1 (figure heatmap KeyError); v1.0 reported only two", impact: "All fixed before the full run; logs preserved and copied to corrections/v1.1/closure/original_records; protocol YAML unchanged (same sha256) from the smoke freeze 13:57:22Z", status: DISCLOSED_CORRECTED_V1_1}
+  - {id: L18, category: process, item: "Research code changed between the smoke freeze and the full-run freeze (firewall identity check; table/figure/audit builders created; performance rewrite of approx/export metrics with retained reference implementation and an equality unit test)", impact: "Full run used the code hashed at its own freeze; v1.0 environment lock compared only against that freeze", status: DISCLOSED_V1_1}
+  - {id: L19, category: environment, item: "venv created with --system-site-packages on the host conda env gpat-m7-gpu (analysis libraries inherited; not hermetic)", impact: "v1.1 environment lock verifies the preflight freeze against the live environment", status: DISCLOSED_V1_1}
+  - {id: L15, category: interpretation, item: "Summary-feature domain leakage (dataset-ID AUC [[id_hf]]) is not learned artifact-encoder leakage", impact: "Encoder leakage untested; P3.11 DEFERRED_TO_PHASE3C", status: LIMITATION}
+  - {id: L16, category: hypotheses, item: "Frozen hypotheses H1-H6 (spec section 1) not tested; v1.0 mislabelled working questions as H1-H7", impact: "Working questions renamed W1-W7 in v1.1; frozen H1 is target identity/geometry preservation; P3.07 DEFERRED_TO_PHASE3C", status: CORRECTED_V1_1}
+  - {id: L17, category: records, item: "No continuous research diary maintained during execution", impact: "Chronology reconstructed retrospectively from timestamps, logs, artifacts and session transcript; labelled RETROSPECTIVE_RECONSTRUCTION", status: DISCLOSED}

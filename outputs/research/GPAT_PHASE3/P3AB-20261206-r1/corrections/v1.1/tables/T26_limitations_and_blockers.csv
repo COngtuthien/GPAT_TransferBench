@@ -1,0 +1,20 @@
+id,category,item,impact,status
+L01,authority,"Post-TEST exploratory status (M11 already evaluated TEST); TRAIN-only, never TEST/VAL","Findings are exploratory, not confirmatory",LIMITATION
+L02,data,"Dataset, device, resolution history and attack mix aliased",Within-bona-fide acquisition deltas up to +1.00,LIMITATION
+L03,data,"SiW-Mv2 groups are content groups, not subjects",SiW-Mv2 CV/bootstrap independence optimistic,LIMITATION
+L04,data,CASIA-FASD faces upsampled from 112 px,Lower native HF (LH q99 0.148 vs pooled 0.243),LIMITATION
+L05,statistics,Correlated frames and features,Video means + group resampling; features partially redundant (rho 0.99),MITIGATED_PARTIALLY
+L06,ground_truth,No registered real spoof residuals,Approximation uses a designed synthetic library; its 0.627 unreachable share is not a real-artefact estimate; P3.08-REAL remains unsupported,BLOCKER_FOR_OPTIONAL_VARIANT
+L07,probes,Diagnostic probes on fixed summaries (LR/MLP),AUCs are not detector performance,LIMITATION
+L08,protocol_deviation,Frozen circular-shift test contaminated by wrap seam,Haar circular dxy shift 1.27 vs seam-free 0.042; post-hoc diagnostic added and labelled,DISCLOSED_POST_HOC
+L09,wavelet,Reflect padding non-orthogonal for long filters,db4 energy ratio 1.081,LIMITATION
+L10,scope,"No GPAT training, bank or downstream evaluation",Statements concern the parameterisation only,OUT_OF_SCOPE
+L11,export,No GPAT exporter exists; teacher_uint8 assumed,Export findings conditional on that operator,ASSUMPTION
+L12,process,Discovery-time listing of 2 file names per faces_256 dataset dir; git fetch --dry-run on host clone; unpinned venv installs,No image opened; versions recorded in ENVIRONMENT_LOCK,DISCLOSED
+L13,process,Figure/table/report/audit code edited after protocol freeze,Presentation only; computed stages ran with frozen-time analysis code (ENVIRONMENT_LOCK lists changed files),DISCLOSED
+L14,process,"Three smoke launches failed: attempt 0 (YAML quoting), attempt 1 (split sha256 is the frame hash, not the face hash), smoke_r1b exit 1 (figure heatmap KeyError); v1.0 reported only two",All fixed before the full run; logs preserved and copied to corrections/v1.1/closure/original_records; protocol YAML unchanged (same sha256) from the smoke freeze 13:57:22Z,DISCLOSED_CORRECTED_V1_1
+L18,process,Research code changed between the smoke freeze and the full-run freeze (firewall identity check; table/figure/audit builders created; performance rewrite of approx/export metrics with retained reference implementation and an equality unit test),Full run used the code hashed at its own freeze; v1.0 environment lock compared only against that freeze,DISCLOSED_V1_1
+L19,environment,venv created with --system-site-packages on the host conda env gpat-m7-gpu (analysis libraries inherited; not hermetic),v1.1 environment lock verifies the preflight freeze against the live environment,DISCLOSED_V1_1
+L15,interpretation,Summary-feature domain leakage (dataset-ID AUC 0.987) is not learned artifact-encoder leakage,Encoder leakage untested; P3.11 DEFERRED_TO_PHASE3C,LIMITATION
+L16,hypotheses,Frozen hypotheses H1-H6 (spec section 1) not tested; v1.0 mislabelled working questions as H1-H7,Working questions renamed W1-W7 in v1.1; frozen H1 is target identity/geometry preservation; P3.07 DEFERRED_TO_PHASE3C,CORRECTED_V1_1
+L17,records,No continuous research diary maintained during execution,"Chronology reconstructed retrospectively from timestamps, logs, artifacts and session transcript; labelled RETROSPECTIVE_RECONSTRUCTION",DISCLOSED

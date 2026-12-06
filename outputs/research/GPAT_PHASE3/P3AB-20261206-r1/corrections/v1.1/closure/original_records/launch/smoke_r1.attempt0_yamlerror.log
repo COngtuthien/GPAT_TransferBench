@@ -1,0 +1,54 @@
+Traceback (most recent call last):
+  File "/media/ext_data/student20261_gpat_phase3/code/run_phase3.py", line 748, in <module>
+    main()
+  File "/media/ext_data/student20261_gpat_phase3/code/run_phase3.py", line 719, in main
+    ctx = Ctx(a)
+          ^^^^^^
+  File "/media/ext_data/student20261_gpat_phase3/code/run_phase3.py", line 43, in __init__
+    self.protocol = C.load_yaml(self.protocol_path)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/ext_data/student20261_gpat_phase3/code/src/p3/common.py", line 183, in load_yaml
+    return yaml.safe_load(f)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 36, in get_single_node
+    document = self.compose_document()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 82, in compose_node
+    node = self.compose_sequence_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/composer.py", line 110, in compose_sequence_node
+    while not self.check_event(SequenceEndEvent):
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/yaml/parser.py", line 483, in parse_flow_sequence_entry
+    raise ParserError("while parsing a flow sequence", self.marks[-1],
+yaml.parser.ParserError: while parsing a flow sequence
+  in "/media/ext_data/student20261_gpat_phase3/code/configs/protocol_v1.yaml", line 197, column 11
+expected ',' or ']', but got '['
+  in "/media/ext_data/student20261_gpat_phase3/code/configs/protocol_v1.yaml", line 197, column 46

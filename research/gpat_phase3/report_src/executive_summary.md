@@ -2,6 +2,13 @@
 
 **Status:** POST_TEST_EXPLORATORY_TRAIN_ONLY. TRAIN data only, no TEST or VAL access, no GPAT training, and no change to any frozen decision.
 
+**Document version v1.1 (documentation correction).** v1.0 is preserved unchanged; see `CORRECTION_NOTICE_v1.1.md`. No number changed. The corrections:
+- Frozen H1 is *target preservation* (identity and geometry), not an HF-locality assumption. Phase 3A/B tests none of the frozen hypotheses H1–H6.
+- P3.07 and P3.11 are DEFERRED_TO_PHASE3C.
+- P3.08-REAL remains unsupported, because no registered real live/spoof residual ground truth exists.
+- The [[lib_ll_mean]] unreachable share applies to the designed synthetic library only.
+- Summary-feature leakage is not learned-encoder leakage.
+
 **Scope.**
 - [[n_frames]] TRAIN frames: [[n_videos]] videos, [[n_groups]] allocation groups, from CASIA-FASD, MSU-MFSD and SiW-Mv2.
 - [[n_math_checks]] synthetic mathematical checks.
@@ -17,12 +24,13 @@
 3. **Live/spoof frequency differences are small, dataset-specific and attack-specific.**
    - Only [[n_sign_consistent]]/[[n_pooled_features]] features are sign-consistent across the three datasets.
    - In CASIA-FASD, print and replay move the HF ratio in opposite directions ([[a_casia_print_hfc]] / [[a_casia_replay_hfc]]).
-4. **LL carries as much linear liveness information as HF, and HF cues look like domain shortcuts.**
+4. **In band summary statistics, LL carries as much linear liveness information as HF, and HF summary cues look like domain shortcuts.**
    - Probe AUC: LL [[p_ll]] vs HF [[p_hf_pca]] at matched dimension.
-   - HF identifies the dataset with AUC [[id_hf]].
+   - HF summary statistics identify the dataset with AUC [[id_hf]].
    - An HF probe trained on two datasets inverts on MSU-MFSD (AUC [[x_lodo_msu_hf]]).
-5. **The LL lock, not alpha, limits what GPAT can represent.**
-   - The mean library residual loses [[lib_ll_mean]] of its energy at gamma = 0.
+   - These are hand-crafted summary-feature probes. They are not evidence of leakage in GPAT's learned artifact encoder, which was not trained or probed.
+5. **On a designed synthetic residual library, the LL lock, not alpha, limits what the GPAT parameterisation can represent.**
+   - The mean residual of the designed synthetic library loses [[lib_ll_mean]] of its energy at gamma = 0. This is not an estimate for real attack artefacts.
    - alpha = 0.15 is near-non-binding up to RMS 0.10 ([[e_g0_a15_m10]] vs [[e_a100_m10]] at alpha = 1).
 6. **The gamma ablations move block means by at most [[x_native_g10_lsb]] 8-bit levels,** below one quantisation step.
 7. **The LL guarantee does not survive export.** Clipping and uint8 export give up to [[x_clip_lsb]] levels of block-mean drift and [[x_u8_rel]] relative LL error.
@@ -43,6 +51,6 @@
 | Artifact-encoder input | REQUIRES_FURTHER_INVESTIGATION |
 | Export policy | CHALLENGED_BY_CURRENT_EVIDENCE (for the post-export LL guarantee) |
 
-**Next research step.** Phase 3C, owner authorisation required:
+**Next research step.** Phase 3C (P3.07 and P3.11, DEFERRED_TO_PHASE3C), owner authorisation required:
 - domain and identity leakage probes on artifact-encoder features;
 - geometry sensitivity of the LL lock, including the export path.

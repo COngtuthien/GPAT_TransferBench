@@ -1,0 +1,83 @@
+[14:14:36] preflight skip_completed 
+[14:14:36] allowlist skip_completed 
+[14:14:36] firewall skip_completed 
+[14:14:36] math skip_completed 
+[14:14:36] features skip_completed 
+[14:14:36] freq skip_completed 
+[14:14:36] attack skip_completed 
+[14:14:36] probes skip_completed 
+[14:14:36] wavelets skip_completed 
+[14:14:36] approx residual_done residual=constant_offset
+[14:14:37] approx residual_done residual=color_cast
+[14:14:37] approx residual_done residual=linear_gradient_h
+[14:14:38] approx residual_done residual=linear_gradient_v
+[14:14:38] approx residual_done residual=gaussian_blob_lowfreq
+[14:14:39] approx residual_done residual=oscillation_h_P2
+[14:14:39] approx residual_done residual=oscillation_v_P2
+[14:14:40] approx residual_done residual=oscillation_diag_P2
+[14:14:40] approx residual_done residual=oscillation_h_P4
+[14:14:41] approx residual_done residual=oscillation_v_P4
+[14:14:41] approx residual_done residual=oscillation_diag_P4
+[14:14:42] approx residual_done residual=oscillation_h_P8
+[14:14:42] approx residual_done residual=oscillation_v_P8
+[14:14:43] approx residual_done residual=oscillation_diag_P8
+[14:14:43] approx residual_done residual=oscillation_h_P16
+[14:14:43] approx residual_done residual=oscillation_v_P16
+[14:14:44] approx residual_done residual=oscillation_diag_P16
+[14:14:44] approx residual_done residual=oscillation_h_P32
+[14:14:45] approx residual_done residual=oscillation_v_P32
+[14:14:45] approx residual_done residual=oscillation_diag_P32
+[14:14:46] approx residual_done residual=checkerboard
+[14:14:46] approx residual_done residual=gabor_local
+[14:14:47] approx residual_done residual=dog_local
+[14:14:47] approx residual_done residual=beat_pattern
+[14:14:48] approx residual_done residual=mixed_gradient_checker
+[14:14:48] approx residual_done residual=white_noise_s42
+[14:14:49] approx residual_done residual=lowpass_noise_s42
+[14:14:49] approx residual_done residual=highpass_noise_s42
+[14:14:50] approx residual_done residual=pink_noise_s42
+[14:14:51] approx residual_done residual=white_noise_s1337
+[14:14:51] approx residual_done residual=lowpass_noise_s1337
+[14:14:52] approx residual_done residual=highpass_noise_s1337
+[14:14:52] approx residual_done residual=pink_noise_s1337
+[14:14:53] approx residual_done residual=white_noise_s2026
+[14:14:53] approx residual_done residual=lowpass_noise_s2026
+[14:14:54] approx residual_done residual=highpass_noise_s2026
+[14:14:54] approx residual_done residual=pink_noise_s2026
+[14:15:06] approx bg_progress done=1 of=148 wall_s=30.14255982497707 cpu_s=18.677553856
+[14:15:29] approx bg_progress done=21 of=148 wall_s=53.347344025969505 cpu_s=18.786341447999998
+[14:16:03] approx bg_progress done=41 of=148 wall_s=87.76661676215008 cpu_s=18.901018311999998
+[14:16:27] approx bg_progress done=61 of=148 wall_s=111.2824746039696 cpu_s=19.098912233
+[14:17:01] approx bg_progress done=81 of=148 wall_s=145.32153463107534 cpu_s=19.201176910999997
+[14:17:25] approx bg_progress done=101 of=148 wall_s=168.99850778910331 cpu_s=19.303722183999998
+[14:17:59] approx bg_progress done=121 of=148 wall_s=203.1217370701488 cpu_s=19.422005763999998
+[14:18:23] approx bg_progress done=141 of=148 wall_s=227.01877088099718 cpu_s=19.531533898
+[14:18:29] approx done n_coef=6216 n_bg=151848 wall_s=233.53474999801256 cpu_s=19.806232523
+[14:18:31] numerical precision_source_done source=synthetic_uniform
+[14:18:32] numerical precision_source_done source=train_live_backgrounds
+[14:18:37] numerical export_progress done=1 of=144
+[14:18:47] numerical export_progress done=21 of=144
+[14:19:02] numerical export_progress done=41 of=144
+[14:19:12] numerical export_progress done=61 of=144
+[14:19:26] numerical export_progress done=81 of=144
+[14:19:36] numerical export_progress done=101 of=144
+[14:19:50] numerical export_progress done=121 of=144
+[14:20:00] numerical export_progress done=141 of=144
+[14:20:01] numerical done wall_s=90.59955080598593 cpu_s=2.3453809230000005
+[14:20:01] main access_log_merged records=378
+[14:20:04] build_outputs tables_done n=23
+Traceback (most recent call last):
+  File "/media/ext_data/student20261_gpat_phase3/code/scripts/build_outputs.py", line 30, in <module>
+    ents = FG.build(run)
+           ^^^^^^^^^^^^^
+  File "/media/ext_data/student20261_gpat_phase3/code/src/p3/figures.py", line 196, in build
+    q = e7.pivot_table(index='row', columns='feature', values='q_bh')[feats]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/pandas/core/frame.py", line 4384, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/home/student20261/miniconda3/envs/gpat-m7-gpu/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6352, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['HF_ratio_centered', 'log_E_HF', 'LH_over_LHplusHL', 'HH_over_HF',\n       'fft_centroid', 'fft_B4_frac', 'fft_slope', 'fft_entropy', 'hp_rms',\n       'hp_kurtosis', 'LL_std_centered'],\n      dtype='str', name='feature')] are in the [columns]"
