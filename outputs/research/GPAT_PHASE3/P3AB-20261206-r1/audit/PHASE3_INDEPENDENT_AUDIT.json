@@ -1,0 +1,210 @@
+{
+  "mode": "host",
+  "run_root": "/media/ext_data/student20261_gpat_phase3/runs/P3AB-20261206-r1",
+  "n_checks": 17,
+  "n_fail": 0,
+  "overall": "PASS",
+  "checks": [
+    {
+      "id": "A01",
+      "title": "Protected production/frozen/manifest files unchanged during the run",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "n_files": 91,
+        "changed": [],
+        "git_porcelain": ""
+      }
+    },
+    {
+      "id": "A02",
+      "title": "Production GPAT modules identical to the pre-TEST boundary 1af2c32 blobs; frozen configs untouched",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "mismatches": {},
+        "n_frozen_files_checked": 40
+      }
+    },
+    {
+      "id": "A03",
+      "title": "Run root isolated (no symlinks; outside the production run roots)",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "symlinks": [],
+        "run_root": "/media/ext_data/student20261_gpat_phase3/runs/P3AB-20261206-r1"
+      }
+    },
+    {
+      "id": "A03b",
+      "title": "Historical runtime outputs (runs/, qualification/) unchanged: identical path/size/mtime listing before vs after",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "n_files": 87527,
+        "differences": []
+      }
+    },
+    {
+      "id": "A05",
+      "title": "Allowlist is a subset of split_v1 TRAIN, hash matches the recorded value",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "allowlist_rows": 14467,
+        "train_rows": 14467,
+        "is_full_train": true
+      }
+    },
+    {
+      "id": "A04",
+      "title": "Every logged image access is an allowlisted TRAIN sample; no rejected access in the real run; features/backgrounds within allowlist",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "reads": 14869,
+        "non_allowlisted_reads": 0,
+        "rejections": 0,
+        "feature_rows": 14467,
+        "backgrounds_live_train": true
+      }
+    },
+    {
+      "id": "A04b",
+      "title": "Firewall negative tests (synthetic fixtures) all behave as specified",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "cases": 12
+      }
+    },
+    {
+      "id": "A06",
+      "title": "Diagnostic CV folds: every allocation group in exactly one fold; both classes in every held-out fold",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "issues": [],
+        "n_scope_seed": 12
+      }
+    },
+    {
+      "id": "A09",
+      "title": "Aggregates match underlying records (video means, T05, Cliff deltas re-derived, T10 from T11, T19 from coefficients, E_min formula)",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "video_mean_err": 0.0,
+        "T05_err": 9.367506770274758e-17,
+        "cliffs_delta_err": 6.938893903907228e-17,
+        "T10_vs_T11_err": 3.3306690738754696e-16,
+        "T19_err": 1.1102230246251565e-16,
+        "E_min_rel_err": 4.111937128241321e-16
+      }
+    },
+    {
+      "id": "A07",
+      "title": "All 26 required tables present, non-empty, dictionary-consistent",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "problems": []
+      }
+    },
+    {
+      "id": "A08",
+      "title": "Required metrics finite or explicitly unavailable",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "t10_nonfinite_auc": 0,
+        "t23_nan_delta": 0,
+        "t23_insufficient_support_rows": 0,
+        "unexplained_nan_ci": 0
+      }
+    },
+    {
+      "id": "A10",
+      "title": "All 23 figures registered with PNG+PDF; plotting data hashes match; spot checks vs tables",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "problems": []
+      }
+    },
+    {
+      "id": "A11",
+      "title": "Bounds re-verified against assumptions: all T03 checks PASS, stress values within closed-form bounds; Haar bound (1.5 alpha) not transferred to other bases; nesting monotonicity",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "t03_failures": [],
+        "haar_linf_gain_is_1.5": "True",
+        "non_haar_gains_differ": true,
+        "level_monotone": true
+      }
+    },
+    {
+      "id": "A12",
+      "title": "Every mandatory experiment has an honest status backed by its outputs and stage records",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "problems": [],
+        "stages": {
+          "attack": "COMPLETED",
+          "posthoc_shift_seam": "COMPLETED",
+          "wavelets": "COMPLETED",
+          "preflight": "COMPLETED",
+          "numerical": "COMPLETED",
+          "math": "COMPLETED",
+          "features": "COMPLETED",
+          "allowlist": "COMPLETED",
+          "firewall": "COMPLETED",
+          "probes": "COMPLETED",
+          "approx": "COMPLETED",
+          "freq": "COMPLETED"
+        }
+      }
+    },
+    {
+      "id": "A13",
+      "title": "Every quantitative claim in the report re-derives from its source table",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "n_claims": 273,
+        "problems": []
+      }
+    },
+    {
+      "id": "A14",
+      "title": "Evidence hash manifest re-verifies (no post-hoc edits); results trace to run outputs",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "n_entries": 189,
+        "mismatch": [],
+        "restricted_not_synced_by_policy": 0
+      }
+    },
+    {
+      "id": "A15",
+      "title": "No exploratory finding presented as an approved frozen-design change; decision matrix uses only the allowed vocabulary",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "forbidden_phrases": [],
+        "recommendation_values_used": [
+          "CANDIDATE_FOR_SEPARATE_EXTENSION",
+          "INSUFFICIENT_EVIDENCE",
+          "INVESTIGATE_FURTHER",
+          "KEEP_FOR_FROZEN_REFERENCE"
+        ]
+      }
+    }
+  ],
+  "auditor": "scripts/independent_audit.py (imports no research-package module)",
+  "auditor_sha256": "a113152eaf3b1a5ee3777bc73b6c3dceed497e966204768b497b3a60ce2da5fe"
+}

@@ -1,0 +1,85 @@
+{
+  "all_pass": true,
+  "allowlist_invariants": {
+    "all_COMPLETE": true,
+    "all_rows_TRAIN": true,
+    "rel_path_rule": true,
+    "unique_sample_ids": true
+  },
+  "cases": [
+    {
+      "case": "allowlisted_valid",
+      "expected": "ACCEPT",
+      "outcome": "ACCEPTED",
+      "status": "PASS"
+    },
+    {
+      "case": "sha256_mismatch",
+      "expected": "REJECT",
+      "outcome": "REJECTED: 8a83d94d44b74afe4f81305048bf6e5b3f5f5ba22a2947652fdcf5b83290fc8c: file sha256 differs from the manifest",
+      "status": "PASS"
+    },
+    {
+      "case": "bad_shape",
+      "expected": "REJECT",
+      "outcome": "REJECTED: 4cfd63eccc4aae3388b8705807a407d510eca5e210da3d342679870a05ed8dd1: decoded shape (128, 128, 3) violates the 256x256x3 contract",
+      "status": "PASS"
+    },
+    {
+      "case": "not_in_allowlist",
+      "expected": "REJECT",
+      "outcome": "REJECTED: sample '9bc9a4f2ff5e3b2d7f968f44e1ef7e093056a22f363741faad57b73a005378f6' is not in the TRAIN allowlist",
+      "status": "PASS"
+    },
+    {
+      "case": "symlink_escape_outside_root",
+      "expected": "REJECT",
+      "outcome": "REJECTED: 505990fb6d35e8ad9a104c6e7492d732f5e033bc86fe0f8c6eb96ba3964c30b8: resolved path escapes the authorized face root",
+      "status": "PASS"
+    },
+    {
+      "case": "unknown_sample_id",
+      "expected": "REJECT",
+      "outcome": "REJECTED: sample 'not-a-sample' is not in the TRAIN allowlist",
+      "status": "PASS"
+    },
+    {
+      "case": "path_outside_root",
+      "expected": "REJECT",
+      "outcome": "REJECTED: outside_authorized_root",
+      "status": "PASS"
+    },
+    {
+      "case": "path_dotdot_escape",
+      "expected": "REJECT",
+      "outcome": "REJECTED: outside_authorized_root",
+      "status": "PASS"
+    },
+    {
+      "case": "path_wrong_dataset_dir",
+      "expected": "REJECT",
+      "outcome": "REJECTED: inconsistent_sample_identity",
+      "status": "PASS"
+    },
+    {
+      "case": "path_not_allowlisted",
+      "expected": "REJECT",
+      "outcome": "REJECTED: not_in_train_allowlist",
+      "status": "PASS"
+    },
+    {
+      "case": "split_contract_violation",
+      "expected": "REJECT",
+      "outcome": "REJECTED: split_contract_violation",
+      "status": "PASS"
+    },
+    {
+      "case": "path_allowlisted_ok",
+      "expected": "ACCEPT",
+      "outcome": "ACCEPTED",
+      "status": "PASS"
+    }
+  ],
+  "note": "synthetic fixture paths only; no real VAL/TEST file was opened",
+  "utc": "2026-12-06T14:21:32.890797Z"
+}

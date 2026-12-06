@@ -1,0 +1,40 @@
+{
+  "accounting_manifest_sha256": "65bb83e69ea7cebcb37373971e5e8f5248609b7963fd9d32aa1c0ba4377c0662",
+  "allowed_partition": "TRAIN",
+  "allowlist": {
+    "file_sha256": "751ab4eea8f4800c1dd750e902e9413051668ca01109ccd306227b6028a3f043",
+    "identity_digest": "492b91f7e9834507010350f599567e4b44f12f24aaa1b0a59c10c708b158d2e3",
+    "path": "/media/ext_data/student20261_gpat_phase3/runs/P3AB-20261206-r1/manifests/TRAIN_ALLOWLIST.parquet",
+    "rows": 14467
+  },
+  "checks": [
+    "allowlist_membership",
+    "constructed_path_only",
+    "realpath_inside_face_root",
+    "filename_equals_sample_id",
+    "directory_equals_dataset",
+    "file_sha256_equals_face_png_sha256",
+    "decoded_shape_256x256x3_uint8"
+  ],
+  "face_root": "/home/student20261/workdir/GPAT_TransferBench_runtime/data/processed/faces_256",
+  "face_root_enumeration": "FORBIDDEN (never performed by the runner)",
+  "forbidden_partitions": [
+    "VAL",
+    "TEST"
+  ],
+  "forbidden_reads": [
+    "outputs/audit/M11_TEST*",
+    "outputs/audit/M12_ANALYSIS*",
+    "/media/ext_data/student20261_gpat_m11_test_eval",
+    "any VAL/TEST manifest row",
+    "manifests/val_pairs_v1.parquet"
+  ],
+  "inventory_manifest_sha256": "f3a882c91eb3de808ded61e92f2bf20a6b611d21669420f1e1a64e244a979173",
+  "label": "POST_TEST_EXPLORATORY_TRAIN_ONLY",
+  "path_rule": "<face_root>/<dataset>/<sample_id>.png constructed from allowlist only",
+  "read_method": "pyarrow.parquet.read_table(filters=[(split == TRAIN)]) then filters=[(sample_id in allowlist)]",
+  "smoke_limit_per_dataset": 0,
+  "split_manifest": "manifests/split_v1.parquet",
+  "split_manifest_sha256": "fb9aeb369a124fc96ba855ef2ce269236c4a743fe960e73ab739412c9cb5092d",
+  "utc": "2026-12-06T14:21:32.767262Z"
+}

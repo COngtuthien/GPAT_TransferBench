@@ -1,0 +1,286 @@
+# Every quantitative statement in the Phase 3 reports is a [[token]] resolved from one declared cell (or aggregate) of a
+# run table. The independent auditor re-derives each value from the same selector. Paths are relative to the run root.
+# ---------------------------------------------------------------- population (T01)
+- {id: n_frames, table: tables/T01_TRAIN_inventory.csv, where: {dataset: ALL}, column: eligible_frames, fmt: '{:,.0f}'}
+- {id: n_videos, table: tables/T01_TRAIN_inventory.csv, where: {dataset: ALL}, column: canonical_videos, fmt: '{:,.0f}'}
+- {id: n_groups, table: tables/T01_TRAIN_inventory.csv, where: {dataset: ALL}, column: allocation_groups, fmt: '{:,.0f}'}
+- {id: n_live_videos, table: tables/T01_TRAIN_inventory.csv, where: {dataset: ALL}, column: live_videos, fmt: '{:,.0f}'}
+- {id: n_spoof_videos, table: tables/T01_TRAIN_inventory.csv, where: {dataset: ALL}, column: spoof_videos, fmt: '{:,.0f}'}
+- {id: n_frames_analysed, table: tables/T01_TRAIN_inventory.csv, where: {dataset: ALL}, column: frames_analysed, fmt: '{:,.0f}'}
+- {id: n_decode_fail, table: tables/T01_TRAIN_inventory.csv, where: {dataset: ALL}, column: decode_or_integrity_failures, fmt: '{:.0f}'}
+- {id: casia_frames, table: tables/T01_TRAIN_inventory.csv, where: {dataset: casia_fasd}, column: eligible_frames, fmt: '{:,.0f}'}
+- {id: msu_frames, table: tables/T01_TRAIN_inventory.csv, where: {dataset: msu_mfsd}, column: eligible_frames, fmt: '{:,.0f}'}
+- {id: siw_frames, table: tables/T01_TRAIN_inventory.csv, where: {dataset: siwmv2}, column: eligible_frames, fmt: '{:,.0f}'}
+- {id: casia_videos, table: tables/T01_TRAIN_inventory.csv, where: {dataset: casia_fasd}, column: canonical_videos, fmt: '{:,.0f}'}
+- {id: msu_videos, table: tables/T01_TRAIN_inventory.csv, where: {dataset: msu_mfsd}, column: canonical_videos, fmt: '{:,.0f}'}
+- {id: siw_videos, table: tables/T01_TRAIN_inventory.csv, where: {dataset: siwmv2}, column: canonical_videos, fmt: '{:,.0f}'}
+- {id: casia_groups, table: tables/T01_TRAIN_inventory.csv, where: {dataset: casia_fasd}, column: allocation_groups, fmt: '{:.0f}'}
+- {id: msu_groups, table: tables/T01_TRAIN_inventory.csv, where: {dataset: msu_mfsd}, column: allocation_groups, fmt: '{:.0f}'}
+- {id: siw_groups, table: tables/T01_TRAIN_inventory.csv, where: {dataset: siwmv2}, column: allocation_groups, fmt: '{:,.0f}'}
+- {id: siw_m2_excluded, table: tables/T01_TRAIN_inventory.csv, where: {dataset: siwmv2}, column: m2_excluded_frames_of_train_videos, fmt: '{:.0f}'}
+- {id: n_raw_attack_cells, table: tables/T02_dataset_and_attack_distribution.csv, where: {}, column: frames, agg: count, fmt: '{:.0f}'}
+# ---------------------------------------------------------------- mathematics (T03)
+- {id: n_math_checks, table: tables/T03_mathematical_verification.csv, where: {}, column: value, agg: count, fmt: '{:.0f}'}
+- {id: n_math_pass, table: tables/T03_mathematical_verification.csv, where: {status: PASS}, column: value, agg: count, fmt: '{:.0f}'}
+- {id: m02_d11, table: tables/T03_mathematical_verification.csv, where: {check_id: M02_D11_reproduction}, column: value, fmt: '{:.2e}'}
+- {id: m03_max, table: tables/T03_mathematical_verification.csv, where: {check_id: M03_reconstruction}, column: value, agg: max, fmt: '{:.2e}'}
+- {id: m04_max, table: tables/T03_mathematical_verification.csv, where: {check_id: M04_parseval}, column: value, agg: max, fmt: '{:.2e}'}
+- {id: m05_redwt_max, table: tables/T03_mathematical_verification.csv, where: {check_id: M05_LL_invariance_redwt}, column: value, agg: max, fmt: '{:.2e}'}
+- {id: m05_ref64_max, table: tables/T03_mathematical_verification.csv, where: {check_id: M05_LL_invariance_ref64}, column: value, agg: max, fmt: '{:.2e}'}
+- {id: m05_internal_min, table: tables/T03_mathematical_verification.csv, where: {check_id: M05_LL_invariance_internal}, column: value, agg: min, fmt: '{:.0f}'}
+- {id: m07_max, table: tables/T03_mathematical_verification.csv, where: {check_id: M07_residual_energy}, column: value, agg: max, fmt: '{:.2e}'}
+- {id: m10_max, table: tables/T03_mathematical_verification.csv, where: {check_id: M10_prod_vs_ref64_xhat}, column: value, agg: max, fmt: '{:.2e}'}
+- {id: m09_linf_g0, table: tables/T03_mathematical_verification.csv, where: {check_id: M09_bounds_stress, fixture: random_sign, seed: 1337, metric: gamma=0.0 linf}, column: value, fmt: '{:.4f}'}
+- {id: m09_rmse_g0, table: tables/T03_mathematical_verification.csv, where: {check_id: M09_bounds_stress, fixture: random_sign, seed: 1337, metric: gamma=0.0 rmse}, column: value, fmt: '{:.4f}'}
+- {id: m09_bm_g0, table: tables/T03_mathematical_verification.csv, where: {check_id: M09_bounds_stress, fixture: random_sign, seed: 1337, metric: gamma=0.0 block_mean_drift_max}, column: value, fmt: '{:.1e}'}
+- {id: m11_llgrad_g0, table: tables/T03_mathematical_verification.csv, where: {check_id: M11_autograd, metric: gamma=0.0 max_abs_grad_LL_logits}, column: value, fmt: '{:.1f}'}
+- {id: m11_fd_max, table: tables/T03_mathematical_verification.csv, where: {check_id: M11_autograd, metric: gamma=0.0 directional_derivative_rel_err}, column: value, fmt: '{:.1e}'}
+- {id: m12_hp, table: tables/T03_mathematical_verification.csv, where: {check_id: M12_highpass_padding, metric: max_abs_vs_cv2_BORDER_REFLECT_101}, column: value, fmt: '{:.1e}'}
+# ---------------------------------------------------------------- frequency (T04 / T23 F-P302 / pooled)
+- {id: live_hf_ratio_c, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: POOLED_video_weighted, label_binary: 0, feature: HF_ratio_centered}, column: median, fmt: '{:.4f}'}
+- {id: live_LH_q99, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: POOLED_video_weighted, label_binary: 0, feature: haar_LH_q99_abs}, column: median, fmt: '{:.3f}'}
+- {id: live_HL_q99, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: POOLED_video_weighted, label_binary: 0, feature: haar_HL_q99_abs}, column: median, fmt: '{:.3f}'}
+- {id: live_HH_q99, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: POOLED_video_weighted, label_binary: 0, feature: haar_HH_q99_abs}, column: median, fmt: '{:.3f}'}
+- {id: live_LH_rms, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: POOLED_video_weighted, label_binary: 0, feature: haar_LH_rms}, column: median, fmt: '{:.3f}'}
+- {id: casia_live_LH_q99, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: casia_fasd, label_binary: 0, feature: haar_LH_q99_abs}, column: median, fmt: '{:.3f}'}
+- {id: msu_live_dcshare, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: msu_mfsd, label_binary: 0, feature: DC_share_of_LL_orig}, column: median, fmt: '{:.3f}'}
+- {id: msu_spoof_dcshare, table: tables/T04_wavelet_energy_statistics.csv, where: {dataset: msu_mfsd, label_binary: 1, feature: DC_share_of_LL_orig}, column: median, fmt: '{:.3f}'}
+- {id: n_p302, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: n_p302_sig, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, significant_q05: 'True'}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: d_casia_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_casia_hfc_lo, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: HF_ratio_centered}, column: ci_low, fmt: '{:+.3f}'}
+- {id: d_casia_hfc_hi, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: HF_ratio_centered}, column: ci_high, fmt: '{:+.3f}'}
+- {id: d_msu_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_msu_hfc_lo, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: HF_ratio_centered}, column: ci_low, fmt: '{:+.3f}'}
+- {id: d_msu_hfc_hi, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: HF_ratio_centered}, column: ci_high, fmt: '{:+.3f}'}
+- {id: d_siw_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: siwmv2, feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_siw_hfc_q, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: siwmv2, feature: HF_ratio_centered}, column: q_bh, fmt: '{:.3f}'}
+- {id: d_casia_hhhf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: HH_over_HF}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_casia_hhhf_lo, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: HH_over_HF}, column: ci_low, fmt: '{:+.3f}'}
+- {id: d_casia_hhhf_hi, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: HH_over_HF}, column: ci_high, fmt: '{:+.3f}'}
+- {id: d_siw_hhhf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: siwmv2, feature: HH_over_HF}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_msu_hhhf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: HH_over_HF}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_casia_logehf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_msu_logehf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_siw_logehf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: siwmv2, feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_casia_b4, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: fft_B4_frac}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_msu_b4, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: fft_B4_frac}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_siw_b4, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: siwmv2, feature: fft_B4_frac}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_casia_hprms, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: hp_rms}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_msu_hprms, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: hp_rms}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_siw_hprms, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: siwmv2, feature: hp_rms}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_msu_llstd, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: LL_std_centered}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: d_msu_llstd_lo, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: LL_std_centered}, column: ci_low, fmt: '{:+.3f}'}
+- {id: d_msu_llstd_hi, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: msu_mfsd, feature: LL_std_centered}, column: ci_high, fmt: '{:+.3f}'}
+- {id: d_casia_llstd, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P302, dataset: casia_fasd, feature: LL_std_centered}, column: cliffs_delta, fmt: '{:+.3f}'}
+- {id: pool_hhhf, table: frequency/pooled_balanced_effects.csv, where: {feature: HH_over_HF}, column: pooled_balanced_delta, fmt: '{:+.3f}'}
+- {id: pool_hhhf_lo, table: frequency/pooled_balanced_effects.csv, where: {feature: HH_over_HF}, column: ci_low, fmt: '{:+.3f}'}
+- {id: pool_hhhf_hi, table: frequency/pooled_balanced_effects.csv, where: {feature: HH_over_HF}, column: ci_high, fmt: '{:+.3f}'}
+- {id: pool_hfc, table: frequency/pooled_balanced_effects.csv, where: {feature: HF_ratio_centered}, column: pooled_balanced_delta, fmt: '{:+.3f}'}
+- {id: pool_hfc_lo, table: frequency/pooled_balanced_effects.csv, where: {feature: HF_ratio_centered}, column: ci_low, fmt: '{:+.3f}'}
+- {id: pool_hfc_hi, table: frequency/pooled_balanced_effects.csv, where: {feature: HF_ratio_centered}, column: ci_high, fmt: '{:+.3f}'}
+- {id: n_sign_consistent, table: frequency/pooled_balanced_effects.csv, where: {sign_consistent_all_3: 'True'}, column: feature, agg: count, fmt: '{:.0f}'}
+- {id: n_pooled_features, table: frequency/pooled_balanced_effects.csv, where: {}, column: feature, agg: count, fmt: '{:.0f}'}
+- {id: rho_luma_hforig, table: frequency/covariate_correlations.csv, where: {dataset: ALL, label: both, covariate: luma_mean, feature: HF_ratio_orig}, column: spearman_rho, fmt: '{:.2f}'}
+- {id: rho_luma_hfc, table: frequency/covariate_correlations.csv, where: {dataset: ALL, label: both, covariate: luma_mean, feature: HF_ratio_centered}, column: spearman_rho, fmt: '{:.2f}'}
+- {id: rho_hfc_hpfrac, table: frequency/representation_correlations.csv, where: {dataset: ALL, feature_a: HF_ratio_centered, feature_b: hp_energy_fraction}, column: spearman_rho, fmt: '{:.2f}'}
+- {id: rho_logehf_hprms, table: frequency/representation_correlations.csv, where: {dataset: ALL, feature_a: log_E_HF, feature_b: hp_rms}, column: spearman_rho, fmt: '{:.2f}'}
+- {id: rho_hfc_b4, table: frequency/representation_correlations.csv, where: {dataset: ALL, feature_a: HF_ratio_centered, feature_b: fft_B4_frac}, column: spearman_rho, fmt: '{:.2f}'}
+# ---------------------------------------------------------------- confounds (T23 F-CONFOUND)
+- {id: cf_msu_cam_hprms_live, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-CONFOUND, comparison: 'msu_mfsd:camera_android_vs_laptop:label0', feature: hp_rms}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: cf_msu_cam_hfc_live, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-CONFOUND, comparison: 'msu_mfsd:camera_android_vs_laptop:label0', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: cf_casia_low_logehf_live, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-CONFOUND, comparison: 'casia_fasd:quality_low_vs_normal:label0', feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: cf_casia_low_llstd_live, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-CONFOUND, comparison: 'casia_fasd:quality_low_vs_normal:label0', feature: LL_std_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: n_confound, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-CONFOUND}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: n_confound_sig, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-CONFOUND, significant_q05: 'True'}, column: q_bh, agg: count, fmt: '{:.0f}'}
+# ---------------------------------------------------------------- attacks (T23 F-P303)
+- {id: n_macro, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: n_macro_sig, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, significant_q05: 'True'}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: n_raw, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: n_raw_sig, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW, significant_q05: 'True'}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: a_casia_print_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'casia_fasd:print_vs_live', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_casia_replay_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'casia_fasd:replay_vs_live', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_casia_replay_hfc_lo, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'casia_fasd:replay_vs_live', feature: HF_ratio_centered}, column: ci_low, fmt: '{:+.2f}'}
+- {id: a_casia_replay_hfc_hi, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'casia_fasd:replay_vs_live', feature: HF_ratio_centered}, column: ci_high, fmt: '{:+.2f}'}
+- {id: a_casia_print_b4, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'casia_fasd:print_vs_live', feature: fft_B4_frac}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_casia_replay_b4, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'casia_fasd:replay_vs_live', feature: fft_B4_frac}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_msu_replay_llstd, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'msu_mfsd:replay_vs_live', feature: LL_std_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_msu_print_llstd, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'msu_mfsd:print_vs_live', feature: LL_std_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_msu_replay_logehf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'msu_mfsd:replay_vs_live', feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_msu_print_logehf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'msu_mfsd:print_vs_live', feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_siw_mask2d_logehf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'siwmv2:mask_2d_vs_live', feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_siw_mask2d_n, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'siwmv2:mask_2d_vs_live', feature: log_E_HF}, column: n_groups_case, fmt: '{:.0f}'}
+- {id: a_siw_print_logehf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'siwmv2:print_vs_live', feature: log_E_HF}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_siw_replay_hhhf, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'siwmv2:replay_vs_live', feature: HH_over_HF}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: a_siw_mask3d_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-MACRO, comparison: 'siwmv2:mask_3d_vs_live', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: r_casia7_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW, comparison: 'casia_fasd:7_vs_live', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: r_casia6_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW, comparison: 'casia_fasd:6_vs_live', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: r_siw_mouth_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW, comparison: 'siwmv2:Partial_Mouth_vs_live', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: r_siw_transp_hfc, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW, comparison: 'siwmv2:Mask_TransparentMask_vs_live', feature: HF_ratio_centered}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: r_msu_iphone_b4, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW, comparison: 'msu_mfsd:iphone_video_vs_live', feature: fft_B4_frac}, column: cliffs_delta, fmt: '{:+.2f}'}
+- {id: r_msu_ipad_b4, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P303-RAW, comparison: 'msu_mfsd:ipad_video_vs_live', feature: fft_B4_frac}, column: cliffs_delta, fmt: '{:+.2f}'}
+# ---------------------------------------------------------------- probes (T10 / T12)
+- {id: p_rgb, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R0, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_ll, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R1, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_ll_lo, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R1, variant: full, scope: pooled_3_datasets}, column: oof_auc_seed42_ci_low, fmt: '{:.3f}'}
+- {id: p_ll_hi, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R1, variant: full, scope: pooled_3_datasets}, column: oof_auc_seed42_ci_high, fmt: '{:.3f}'}
+- {id: p_lh, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R2, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_hl, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R3, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_hh, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R4, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_hf, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R5, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_hf_pca, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R5, variant: pca15, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_hf_pca_lo, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R5, variant: pca15, scope: pooled_3_datasets}, column: oof_auc_seed42_ci_low, fmt: '{:.3f}'}
+- {id: p_hf_pca_hi, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R5, variant: pca15, scope: pooled_3_datasets}, column: oof_auc_seed42_ci_high, fmt: '{:.3f}'}
+- {id: p_all, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R6, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_fft, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R7, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_hp, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R8, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pm_ll, table: tables/T10_subband_probe_results.csv, where: {model: mlp, rep: R1, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pm_hf, table: tables/T10_subband_probe_results.csv, where: {model: mlp, rep: R5, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pm_hf_pca, table: tables/T10_subband_probe_results.csv, where: {model: mlp, rep: R5, variant: pca15, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pm_all, table: tables/T10_subband_probe_results.csv, where: {model: mlp, rep: R6, variant: full, scope: pooled_3_datasets}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pw_msu_ll, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R1, variant: full, scope: within_msu_mfsd}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pw_msu_hf, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R5, variant: full, scope: within_msu_mfsd}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pw_casia_ll, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R1, variant: full, scope: within_casia_fasd}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pw_casia_hf, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R5, variant: full, scope: within_casia_fasd}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pw_siw_ll, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R1, variant: full, scope: within_siwmv2}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pw_siw_hf, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R5, variant: full, scope: within_siwmv2}, column: auc_mean, fmt: '{:.3f}'}
+- {id: pw_siw_hl, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R3, variant: full, scope: within_siwmv2}, column: auc_mean, fmt: '{:.3f}'}
+- {id: p_ll_train, table: tables/T10_subband_probe_results.csv, where: {model: lr, rep: R1, variant: full, scope: pooled_3_datasets}, column: train_auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_msu_hf, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R5, variant: full, direction: 'LODO:train_others->test_msu_mfsd'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_msu_ll, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R1, variant: full, direction: 'LODO:train_others->test_msu_mfsd'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_msu_hp, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R8, variant: full, direction: 'LODO:train_others->test_msu_mfsd'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_casia_hl, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R3, variant: full, direction: 'LODO:train_others->test_casia_fasd'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_siw_hf, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R5, variant: full, direction: 'LODO:train_others->test_siwmv2'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_siw_ll, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R1, variant: full, direction: 'LODO:train_others->test_siwmv2'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_siw_fft, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R7, variant: full, direction: 'LODO:train_others->test_siwmv2'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_lodo_msu_mlp_hf, table: tables/T12_probe_cross_domain_results.csv, where: {model: mlp, rep: R5, variant: full, direction: 'LODO:train_others->test_msu_mfsd'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_s_siw_msu_hf, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R5, variant: full, direction: 'SINGLE:siwmv2->msu_mfsd'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: x_s_siw_msu_ll, table: tables/T12_probe_cross_domain_results.csv, where: {model: lr, rep: R1, variant: full, direction: 'SINGLE:siwmv2->msu_mfsd'}, column: auc_mean, fmt: '{:.3f}'}
+- {id: id_hf, table: tables/T12_probe_cross_domain_results.csv, where: {direction: DATASET_IDENTITY_3class_groupCV, rep: R5}, column: auc_mean, agg: mean, fmt: '{:.3f}'}
+- {id: id_ll, table: tables/T12_probe_cross_domain_results.csv, where: {direction: DATASET_IDENTITY_3class_groupCV, rep: R1}, column: auc_mean, agg: mean, fmt: '{:.3f}'}
+- {id: id_all, table: tables/T12_probe_cross_domain_results.csv, where: {direction: DATASET_IDENTITY_3class_groupCV, rep: R6}, column: auc_mean, agg: mean, fmt: '{:.3f}'}
+- {id: id_fft, table: tables/T12_probe_cross_domain_results.csv, where: {direction: DATASET_IDENTITY_3class_groupCV, rep: R7}, column: auc_mean, agg: mean, fmt: '{:.3f}'}
+- {id: id_hf_bacc, table: tables/T12_probe_cross_domain_results.csv, where: {direction: DATASET_IDENTITY_3class_groupCV, rep: R5}, column: balanced_accuracy_mean, agg: mean, fmt: '{:.3f}'}
+# ---------------------------------------------------------------- wavelet basis / level (T14 / T15 / T16 / post-hoc)
+- {id: g_haar, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: linf_gain_sum_abs_atoms, fmt: '{:.2f}'}
+- {id: g_db2, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db2}, column: linf_gain_sum_abs_atoms, fmt: '{:.2f}'}
+- {id: g_db4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db4}, column: linf_gain_sum_abs_atoms, fmt: '{:.2f}'}
+- {id: g_sym4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: sym4}, column: linf_gain_sum_abs_atoms, fmt: '{:.2f}'}
+- {id: g_coif1, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: coif1}, column: linf_gain_sum_abs_atoms, fmt: '{:.2f}'}
+- {id: bm_haar, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: block2x2_mean_drift_gain, fmt: '{:.2f}'}
+- {id: bm_db2, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db2}, column: block2x2_mean_drift_gain, fmt: '{:.2f}'}
+- {id: bm_db4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db4}, column: block2x2_mean_drift_gain, fmt: '{:.2f}'}
+- {id: bm_sym4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: sym4}, column: block2x2_mean_drift_gain, fmt: '{:.2f}'}
+- {id: bm_coif1, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: coif1}, column: block2x2_mean_drift_gain, fmt: '{:.2f}'}
+- {id: am_db4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db4}, column: alpha_matching_haar_L1_linf_0.225, fmt: '{:.3f}'}
+- {id: er_db4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db4}, column: ptwt_reflect_coef_energy_ratio_mean, fmt: '{:.3f}'}
+- {id: er_db4_max, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db4}, column: ptwt_reflect_coef_energy_ratio_max, fmt: '{:.3f}'}
+- {id: er_haar, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: ptwt_reflect_coef_energy_ratio_mean, fmt: '{:.3f}'}
+- {id: bd_haar, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: reflect_border_detail_energy_fraction_mean, fmt: '{:.3f}'}
+- {id: bd_db4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db4}, column: reflect_border_detail_energy_fraction_mean, fmt: '{:.3f}'}
+- {id: bd_db2_mode, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db2}, column: D1_energy_rel_diff_reflect_vs_periodization_mean, fmt: '{:.3f}'}
+- {id: rt_haar, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: runtime_fwd_ms_per_image_median, fmt: '{:.3f}'}
+- {id: rt_db2, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db2}, column: runtime_fwd_ms_per_image_median, fmt: '{:.3f}'}
+- {id: bp_haar, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: basis_probe_auc_mean, fmt: '{:.3f}'}
+- {id: bp_sym4, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: sym4}, column: basis_probe_auc_mean, fmt: '{:.3f}'}
+- {id: bp_db2, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db2}, column: basis_probe_auc_mean, fmt: '{:.3f}'}
+- {id: bp_haar_sd, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: basis_probe_auc_sd_over_seeds, fmt: '{:.3f}'}
+- {id: bp_haar_casia, table: probes/basis_energy_probe.csv, where: {basis: haar}, column: auc_casia_fasd_mean, agg: mean, fmt: '{:.3f}'}
+- {id: bp_sym4_casia, table: probes/basis_energy_probe.csv, where: {basis: sym4}, column: auc_casia_fasd_mean, agg: mean, fmt: '{:.3f}'}
+- {id: lib_haar_eq, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: haar}, column: lib_mean_rel_err_L1_equal_alpha_0.15, fmt: '{:.3f}'}
+- {id: lib_db2_eq, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db2}, column: lib_mean_rel_err_L1_equal_alpha_0.15, fmt: '{:.3f}'}
+- {id: lib_coif1_eq, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: coif1}, column: lib_mean_rel_err_L1_equal_alpha_0.15, fmt: '{:.3f}'}
+- {id: lib_db4_lm, table: tables/T14_wavelet_basis_comparison.csv, where: {basis: db4}, column: lib_mean_rel_err_L1_linf_matched_0.225, fmt: '{:.3f}'}
+- {id: n_basis_sig, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P305-BASIS, significant_q05: 'True'}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: n_basis, table: tables/T23_statistical_effect_sizes.csv, where: {family: F-P305-BASIS}, column: q_bh, agg: count, fmt: '{:.0f}'}
+- {id: lv_unreach_1, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 1}, column: lib_mean_unreachable_fraction, fmt: '{:.3f}'}
+- {id: lv_unreach_2, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 2}, column: lib_mean_unreachable_fraction, fmt: '{:.3f}'}
+- {id: lv_unreach_3, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 3}, column: lib_mean_unreachable_fraction, fmt: '{:.3f}'}
+- {id: lv_g_2, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 2}, column: linf_gain_sum_abs_atoms, fmt: '{:.3f}'}
+- {id: lv_g_3, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 3}, column: linf_gain_sum_abs_atoms, fmt: '{:.3f}'}
+- {id: lv_bm_2, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 2}, column: block2x2_mean_drift_gain, fmt: '{:.3f}'}
+- {id: lv_bm_3, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 3}, column: block2x2_mean_drift_gain, fmt: '{:.3f}'}
+- {id: lv_box_1, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 1}, column: lib_mean_rel_err_box_alpha015, fmt: '{:.3f}'}
+- {id: lv_box_3, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 3}, column: lib_mean_rel_err_box_alpha015, fmt: '{:.3f}'}
+- {id: lv_ed_1, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 1}, column: editable_detail_energy_frac_median_live, fmt: '{:.4f}'}
+- {id: lv_ed_2, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 2}, column: editable_detail_energy_frac_median_live, fmt: '{:.4f}'}
+- {id: lv_ed_3, table: tables/T15_decomposition_level_comparison.csv, where: {basis: haar, level: 3}, column: editable_detail_energy_frac_median_live, fmt: '{:.4f}'}
+- {id: lv_mono, table: tables/T15_decomposition_level_comparison.csv, where: {monotone_all: 'True'}, column: basis, agg: count, fmt: '{:.0f}'}
+- {id: sh_circ_haar, table: tables/T16_shift_sensitivity.csv, where: {basis: haar, level: 1, shift: dxy1, mode: periodization_circular_controlled}, column: rel_change_detail_energy_mean, fmt: '{:.2f}'}
+- {id: sh_circ_coif1, table: tables/T16_shift_sensitivity.csv, where: {basis: coif1, level: 1, shift: dxy1, mode: periodization_circular_controlled}, column: rel_change_detail_energy_mean, fmt: '{:.2f}'}
+- {id: sh_crop_haar, table: tables/T16_shift_sensitivity.csv, where: {basis: haar, mode: ptwt_reflect_crop248_production_compatible}, column: rel_change_detail_energy_mean, agg: mean, fmt: '{:.3f}'}
+- {id: sh_crop_sym4, table: tables/T16_shift_sensitivity.csv, where: {basis: sym4, mode: ptwt_reflect_crop248_production_compatible}, column: rel_change_detail_energy_mean, agg: mean, fmt: '{:.3f}'}
+- {id: sh_crop_coif1, table: tables/T16_shift_sensitivity.csv, where: {basis: coif1, mode: ptwt_reflect_crop248_production_compatible}, column: rel_change_detail_energy_mean, agg: mean, fmt: '{:.3f}'}
+- {id: sh_int_haar, table: wavelet/POSTHOC_shift_interior_only.csv, where: {basis: haar, level: 1}, column: rel_change_detail_energy_mean, agg: mean, fmt: '{:.3f}'}
+- {id: sh_int_db2, table: wavelet/POSTHOC_shift_interior_only.csv, where: {basis: db2, level: 1}, column: rel_change_detail_energy_mean, agg: mean, fmt: '{:.3f}'}
+- {id: sh_int_sym4, table: wavelet/POSTHOC_shift_interior_only.csv, where: {basis: sym4, level: 1}, column: rel_change_detail_energy_mean, agg: mean, fmt: '{:.3f}'}
+# ---------------------------------------------------------------- approximation (T17-T20)
+- {id: lib_n, table: tables/T17_ground_truth_residual_library.csv, where: {}, column: E_LL_frac, agg: count, fmt: '{:.0f}'}
+- {id: lib_ll_mean, table: tables/T17_ground_truth_residual_library.csv, where: {}, column: E_LL_frac, agg: mean, fmt: '{:.3f}'}
+- {id: e_g0_a15_m01, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.0, magnitude_rms: 0.01}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g0_a15_m01_med, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.0, magnitude_rms: 0.01}, column: rel_err_median, fmt: '{:.3f}'}
+- {id: e_g0_a15_m10, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.0, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g0_a15_m30, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.0, magnitude_rms: 0.3}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g10_m01, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.1, magnitude_rms: 0.01}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g10_m03, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.1, magnitude_rms: 0.03}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g0_m03, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.0, magnitude_rms: 0.03}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g10_m10, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.1, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g100_m10, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 1.0, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_g50_m01, table: tables/T19_gamma_sensitivity.csv, where: {family: ALL_LIBRARY, gamma: 0.5, magnitude_rms: 0.01}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_cc_g10_m10, table: tables/T19_gamma_sensitivity.csv, where: {family: color_cast, gamma: 0.1, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_a02_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.02, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_a05_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.05, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_a100_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 1.0, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_a15_m30, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.15, magnitude_rms: 0.3}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_a100_m30, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 1.0, magnitude_rms: 0.3}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: hferr_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.15, magnitude_rms: 0.1}, column: HF_budget_error_mean, fmt: '{:.1f}'}
+- {id: llerr_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.15, magnitude_rms: 0.1}, column: LL_error_mean, fmt: '{:,.0f}'}
+- {id: hferr_a15_m30, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.15, magnitude_rms: 0.3}, column: HF_budget_error_mean, fmt: '{:,.0f}'}
+- {id: llerr_a15_m30, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.15, magnitude_rms: 0.3}, column: LL_error_mean, fmt: '{:,.0f}'}
+- {id: hferr_a15_m03, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.15, magnitude_rms: 0.03}, column: HF_budget_error_mean, fmt: '{:.2f}'}
+- {id: e_cb_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: checkerboard, alpha: 0.15, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_wn_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: white_noise, alpha: 0.15, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_wn_a02_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: white_noise, alpha: 0.02, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_pink_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: pink_noise, alpha: 0.15, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_gabor_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: gabor_local, alpha: 0.15, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_osc_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: oscillation_h, alpha: 0.15, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: e_dog_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: dog_local, alpha: 0.15, magnitude_rms: 0.1}, column: rel_err_mean, fmt: '{:.3f}'}
+- {id: oor_native_a15_m10, table: tables/T20_residual_budget_sensitivity.csv, where: {family: ALL_LIBRARY, alpha: 0.15, magnitude_rms: 0.1}, column: bg_out_of_range_frac_mean__native_float, fmt: '{:.1%}'}
+- {id: f_max_formula, table: approximation/coefficient_domain.parquet, where: {}, column: formula_abs_diff, agg: max, fmt: '{:.1e}'}
+- {id: n_coef_rows, table: approximation/coefficient_domain.parquet, where: {}, column: formula_abs_diff, agg: count, fmt: '{:,.0f}'}
+# ---------------------------------------------------------------- export & precision (T21 / T22)
+- {id: x_clip_lsb, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: clipped}, column: block_mean_drift_max_lsb, fmt: '{:.2f}'}
+- {id: x_u8_lsb, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: uint8_png_decoded}, column: block_mean_drift_max_lsb, fmt: '{:.2f}'}
+- {id: x_u8_mean_lsb, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: uint8_png_decoded}, column: block_mean_drift_mean_abs, scale: 127.5, fmt: '{:.2f}'}
+- {id: x_clip_rel, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: clipped}, column: LL_rel_err_mean, fmt: '{:.2%}'}
+- {id: x_u8_rel, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: uint8_png_decoded}, column: LL_rel_err_mean, fmt: '{:.2%}'}
+- {id: x_wc_u8_rel, table: tables/T22_export_LL_drift.csv, where: {residual: worst_case_random_sign_s42, gamma: 0.0, alpha: 0.15, stage: uint8_png_decoded}, column: LL_rel_err_mean, fmt: '{:.2%}'}
+- {id: x_wc_clipfrac, table: tables/T22_export_LL_drift.csv, where: {residual: worst_case_random_sign_s42, gamma: 0.0, alpha: 0.15, stage: clipped}, column: frac_clipped_mean, fmt: '{:.1%}'}
+- {id: x_wn_clipfrac, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: clipped}, column: frac_clipped_mean, fmt: '{:.1%}'}
+- {id: x_native_g10_lsb, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.1, alpha: 0.15, stage: native_float}, column: block_mean_drift_max_lsb, fmt: '{:.2f}'}
+- {id: x_native_g0, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: native_float}, column: block_mean_drift_max, fmt: '{:.1e}'}
+- {id: x_proj_u8_lsb, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: REFERENCE_block_projection_uint8}, column: block_mean_drift_max_lsb, fmt: '{:.2f}'}
+- {id: x_proj_u8_rel, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: REFERENCE_block_projection_uint8}, column: LL_rel_err_mean, fmt: '{:.2%}'}
+- {id: x_proj_rmse, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: REFERENCE_block_projection_float}, column: pixel_rmse_vs_native_mean, fmt: '{:.4f}'}
+- {id: x_clip_rmse, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: clipped}, column: pixel_rmse_vs_native_mean, fmt: '{:.4f}'}
+- {id: x_proj_det, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: REFERENCE_block_projection_float}, column: detail_energy_rel_change_mean, fmt: '{:+.1%}'}
+- {id: x_clip_det, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: clipped}, column: detail_energy_rel_change_mean, fmt: '{:+.1%}'}
+- {id: x_n_bg, table: tables/T22_export_LL_drift.csv, where: {residual: white_noise_s42_rms0.10, gamma: 0.0, alpha: 0.15, stage: clipped}, column: n_backgrounds, fmt: '{:.0f}'}
+- {id: n_fp32_recon, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: float32_production, metric: recon_max_abs}, column: value, fmt: '{:.1e}'}
+- {id: n_fp32_ll, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: float32_production, metric: gamma=0.0 LL_redwt_max_abs_err_vs_target}, column: value, fmt: '{:.1e}'}
+- {id: n_fp32_vs64, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: float32_vs_float64, metric: gamma=0.0 x_hat_max_abs_diff}, column: value, fmt: '{:.1e}'}
+- {id: n_bf16_ll, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: EXPLORATORY_STRESS_bfloat16, metric: LL_redwt_max_abs_err}, column: value, fmt: '{:.4f}'}
+- {id: n_fp16_ll, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: EXPLORATORY_STRESS_float16, metric: LL_redwt_max_abs_err}, column: value, fmt: '{:.4f}'}
+- {id: n_cuda_ll_exact, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: autocast_cuda_float16_boundary, metric: LL_syn_equals_LL_t_exact}, column: value, fmt: '{:.0f}'}
+- {id: n_cuda_diff, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: autocast_cuda_float16_boundary, metric: x_hat_max_abs_diff_vs_cpu_fp32}, column: value, fmt: '{:.1e}'}
+- {id: n_cpu_bf16_bitwise, table: tables/T21_numerical_precision.csv, where: {source: train_live_backgrounds, precision: autocast_cpu_bfloat16_boundary, metric: x_hat_bitwise_equal_to_no_autocast}, column: value, fmt: '{:.0f}'}
+# ---------------------------------------------------------------- execution (audit/STAGE_TIMINGS.csv, from logs/stages/*.json)
+- {id: t_features, table: audit/STAGE_TIMINGS.csv, where: {stage: features}, column: wall_s, fmt: '{:.0f}'}
+- {id: t_freq, table: audit/STAGE_TIMINGS.csv, where: {stage: freq}, column: wall_s, fmt: '{:.0f}'}
+- {id: t_attack, table: audit/STAGE_TIMINGS.csv, where: {stage: attack}, column: wall_s, fmt: '{:.0f}'}
+- {id: t_probes, table: audit/STAGE_TIMINGS.csv, where: {stage: probes}, column: wall_s, fmt: '{:.0f}'}
+- {id: t_wavelets, table: audit/STAGE_TIMINGS.csv, where: {stage: wavelets}, column: wall_s, fmt: '{:.0f}'}
+- {id: t_approx, table: audit/STAGE_TIMINGS.csv, where: {stage: approx}, column: wall_s, fmt: '{:.0f}'}
+- {id: t_numerical, table: audit/STAGE_TIMINGS.csv, where: {stage: numerical}, column: wall_s, fmt: '{:.0f}'}
+- {id: t_math, table: audit/STAGE_TIMINGS.csv, where: {stage: math}, column: wall_s, fmt: '{:.1f}'}
+- {id: t_total, table: audit/STAGE_TIMINGS.csv, where: {status: COMPLETED}, column: wall_s, agg: sum, fmt: '{:,.0f}'}

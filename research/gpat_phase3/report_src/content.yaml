@@ -1,0 +1,152 @@
+# T24 research-question answers, T26 limitations, registry notes. Numbers are [[claim]] tokens (resolved from tables).
+registry_notes:
+  P3.05: {note: "Frozen circular-shift measurement contaminated by the wrap seam; complemented (not replaced) by the pre-registered crop test and a POST_HOC_DIAGNOSTIC_AFTER_RESULTS interior-only test (wavelet/POSTHOC_shift_interior_only.csv)."}
+  P3.06: {note: "Same shift caveat as P3.05 for levels 2-3."}
+  P3.08: {note: "Executed on a designed 37-residual library (coefficient domain + 96 TRAIN live backgrounds). The optional real paired-residual variant is NOT_APPLICABLE (no registered live/spoof pairs)."}
+  P3.10: {note: "One CUDA fp16 autocast-boundary check ran on the idle RTX 3090 (no other compute process present); all other numerical work on CPU."}
+rq:
+  - rq: RQ1
+    question: How much discriminative information exists in LL compared with the detail bands?
+    answer: "At least as much. Pooled LR probe AUC: LL [[p_ll]] vs HF [[p_hf]] (45 features) and [[p_hf_pca]] at matched dimension; MLP LL [[pm_ll]] vs HF [[pm_hf]]. HF exceeds LL only within CASIA-FASD ([[pw_casia_hf]] vs [[pw_casia_ll]])."
+    measured_evidence: "T10/T11: 5 group folds x 3 seeds; OOF group-bootstrap CI LL [[[p_ll_lo]], [[p_ll_hi]]] vs HF-PCA15 [[[p_hf_pca_lo]], [[p_hf_pca_hi]]]."
+    mathematical_derivation: "None required; LL = 2 x block mean, so LL statistics include brightness/contrast/colour."
+    exploratory_association: "LL contrast differs strongly in MSU-MFSD (delta [[d_msu_llstd]])."
+    plausible_explanation: "Recapture changes global tone and contrast (LL) as well as fine texture."
+    unverified_hypothesis: "Image-level CNNs would show the same LL/HF ordering."
+    research_limitation: "Probes use fixed band statistics, not full coefficients; TRAIN-only."
+    pointers: "Ch.8; T10; F11"
+  - rq: RQ2
+    question: Does the frequency distribution differ systematically between bona fide and spoof images?
+    answer: "Only weakly and not uniformly. [[n_p302_sig]]/[[n_p302]] dataset x feature comparisons are FDR-significant, but only [[n_sign_consistent]]/[[n_pooled_features]] features share a sign across all datasets; the most consistent is a lower diagonal HF share in spoofs (pooled delta [[pool_hhhf]])."
+    measured_evidence: "T23 F-P302; pooled_balanced_effects; T05, T08, T09."
+    mathematical_derivation: "DC removal is required: uncentred HF ratio correlates with luminance (rho [[rho_luma_hforig]] vs [[rho_luma_hfc]] centred)."
+    exploratory_association: "Spoofs carry slightly less, not more, relative HF energy (pooled HF-ratio delta [[pool_hfc]])."
+    plausible_explanation: "Printing/display and re-capture act as low-pass and resampling filters."
+    unverified_hypothesis: "Sensor-level diagonal texture is the shared cue."
+    research_limitation: "Associational; correlated features; convenience datasets."
+    pointers: "Ch.6; T04, T05, T23; F03, F04, F07-F10"
+  - rq: RQ3
+    question: How much do these differences depend on dataset and attack type?
+    answer: "Strongly. CASIA-FASD print vs replay move the HF ratio in opposite directions ([[a_casia_print_hfc]] vs [[a_casia_replay_hfc]]); MSU-MFSD replay raises LL contrast ([[a_msu_replay_llstd]]) while print lowers it ([[a_msu_print_llstd]]); SiW-Mv2 raw types range from [[r_siw_transp_hfc]] to [[r_siw_mouth_hfc]]."
+    measured_evidence: "T06/T07/T23: [[n_macro_sig]]/[[n_macro]] macro and [[n_raw_sig]]/[[n_raw]] raw comparisons FDR-significant."
+    mathematical_derivation: "n/a"
+    exploratory_association: "Pooling attack macros into 'spoof' cancels large opposite effects (CASIA-FASD pooled HF-ratio delta [[d_casia_hfc]])."
+    plausible_explanation: "Different recapture media impose different spectral transfer functions."
+    unverified_hypothesis: "Attack-specific frequency signatures would replicate on other capture setups."
+    research_limitation: "Attack, device and session are aliased; small cells (mask_2d [[a_siw_mask2d_n]] groups)."
+    pointers: "Ch.7; T06, T07; F05, F06"
+  - rq: RQ4
+    question: Are apparent frequency cues consistent across TRAIN domains, or do they suggest domain shortcuts?
+    answer: "They suggest domain shortcuts. HF statistics identify the dataset with macro AUC [[id_hf]] and an HF probe trained on two datasets inverts on MSU-MFSD (AUC [[x_lodo_msu_hf]]); within-bona-fide acquisition effects reach [[cf_msu_cam_hprms_live]]."
+    measured_evidence: "T12 LODO / single-source / dataset-identity; T23 F-CONFOUND ([[n_confound_sig]]/[[n_confound]] significant)."
+    mathematical_derivation: "n/a"
+    exploratory_association: "LL statistics transfer better to MSU-MFSD (LODO [[x_lodo_msu_ll]]) but not to SiW-Mv2 ([[x_lodo_siw_ll]])."
+    plausible_explanation: "Each dataset's capture pipeline sets its own HF texture baseline."
+    unverified_hypothesis: "A learned artifact encoder on HF input will encode dataset identity."
+    research_limitation: "Three TRAIN domains only; summary-statistic probes."
+    pointers: "Ch.8; T12; F12"
+  - rq: RQ5
+    question: What artifact-like residual structures cannot be represented under gamma = 0?
+    answer: "Everything with non-zero 2x2 block means: DC offsets, colour casts, gradients and low-frequency blobs (error 1.000), DoG/blur-like structure ([[e_dog_a15_m10]]), 1/f noise ([[e_pink_a15_m10]]), Gabor ([[e_gabor_a15_m10]]) and oscillations with period >= 4 ([[e_osc_a15_m10]]); the library mean loses [[lib_ll_mean]] of its energy."
+    measured_evidence: "T17-T18 coefficient-domain optimum over [[n_coef_rows]] cases; formula agreement [[f_max_formula]]."
+    mathematical_derivation: "Reachable-set closure is the coefficient box; E_min = sum of LL^2 + sum max(|XX| - alpha, 0)^2 at gamma = 0."
+    exploratory_association: "n/a"
+    plausible_explanation: "Real screen/print artefacts include tone, colour and moire components that would fall in LL."
+    unverified_hypothesis: "A large share of real attack residual energy lies in LL."
+    research_limitation: "Designed library, no registered real residuals."
+    pointers: "Ch.11; T17, T18; F16, F17"
+  - rq: RQ6
+    question: How restrictive is the HF residual scale of 0.15?
+    answer: "Barely restrictive up to residual RMS 0.10 (error [[e_g0_a15_m10]] vs [[e_a100_m10]] at alpha = 1.0); binding only for strong residuals (RMS 0.30: [[e_a15_m30]] vs [[e_a100_m30]]). Curriculum-start budgets 0.02/0.05 are binding ([[e_a02_m10]], [[e_a05_m10]])."
+    measured_evidence: "T20; HF-budget error [[hferr_a15_m10]] vs LL error [[llerr_a15_m10]] at RMS 0.10."
+    mathematical_derivation: "L-inf <= 1.5 alpha = 0.225; RMSE <= 0.1299 (attained under saturation: [[m09_linf_g0]], [[m09_rmse_g0]])."
+    exploratory_association: "alpha = 0.15 is below the natural live LH 99th percentile ([[live_LH_q99]]) and above the HH one ([[live_HH_q99]])."
+    plausible_explanation: "The budget was set near natural detail magnitudes."
+    unverified_hypothesis: "Learned generators would use the full budget."
+    research_limitation: "Parameterisation analysis, not trained generators."
+    pointers: "Ch.12; T20; F19, F20"
+  - rq: RQ7
+    question: Does the current gamma ablation provide a sufficiently meaningful range of representational variation?
+    answer: "Not as a capacity ablation: gamma = 0.10 moves block means by at most [[x_native_g10_lsb]] 8-bit levels (below one quantisation step) and changes the mean approximation error only from [[e_g0_m03]] to [[e_g10_m03]] at RMS 0.03. It is coherent as a minimal-perturbation sanity ablation."
+    measured_evidence: "T19; T22 native stage."
+    mathematical_derivation: "Block-mean drift <= gamma x 0.05 / 2."
+    exploratory_association: "Post-export mean drift at gamma = 0 ([[x_u8_mean_lsb]] levels) is of the same order as the gamma = 0.10 allowance."
+    plausible_explanation: "The ablation was designed to keep identity bands nearly fixed."
+    unverified_hypothesis: "Trained GPAT variants at gamma 0 vs 0.10 differ measurably downstream."
+    research_limitation: "No GPAT training in scope."
+    pointers: "Ch.12, Ch.13; T19; F18, F20"
+  - rq: RQ8
+    question: What mathematical advantages and disadvantages does Haar have compared with alternative wavelet bases?
+    answer: "Advantages: zero 2x2 block-mean drift from detail edits ([[bm_haar]] vs [[bm_db4]]-[[bm_sym4]]), lowest L-inf gain ([[g_haar]] vs [[g_db2]]-[[g_db4]]), exact energy under reflect ([[er_haar]]), smallest border share ([[bd_haar]]), lowest seam-free shift sensitivity ([[sh_crop_haar]]). Disadvantages: one vanishing moment and blocky atoms; no discriminative advantage (energy-probe AUC [[bp_haar]] vs [[bp_sym4]])."
+    measured_evidence: "T13-T16, T23 F-P305-BASIS ([[n_basis_sig]]/[[n_basis]])."
+    mathematical_derivation: "Synthesis abs-sum gains; zero-mean Haar atoms on 2x2 blocks."
+    exploratory_association: "Haar highest within CASIA-FASD ([[bp_haar_casia]])."
+    plausible_explanation: "Smooth bases spread detail edits across block boundaries."
+    unverified_hypothesis: "Smoother atoms would yield more natural-looking residuals."
+    research_limitation: "Frozen circular-shift test seam-contaminated (disclosed); level-1 orthogonal bases only."
+    pointers: "Ch.9; T13-T16; F13, F15"
+  - rq: RQ9
+    question: How does decomposition level affect the constrained residual subspace?
+    answer: "Deeper levels shrink the locked subspace (unreachable library fraction [[lv_unreach_1]] -> [[lv_unreach_2]] -> [[lv_unreach_3]]) and raise the editable live detail energy ([[lv_ed_1]] -> [[lv_ed_3]]), but give up local-mean preservation (drift gain [[bm_haar]] -> [[lv_bm_2]] -> [[lv_bm_3]]) and raise the L-inf gain ([[g_haar]] -> [[lv_g_3]])."
+    measured_evidence: "T15; nesting monotone in [[lv_mono]] rows."
+    mathematical_derivation: "Nested detail subspaces; atom abs-sums."
+    exploratory_association: "n/a"
+    plausible_explanation: "Level 1 is the only level where LL lock equals 2x2 neighbourhood-mean lock."
+    unverified_hypothesis: "Level-2 locking would preserve identity embeddings equally well."
+    research_limitation: "Identity/geometry effects of level not measured (Phase 3C)."
+    pointers: "Ch.10; T15; F14"
+  - rq: RQ10
+    question: How much LL preservation is lost through clipping and uint8 conversion?
+    answer: "Float output preserves LL exactly ([[x_native_g0]]); clipping to [-1, 1] produces up to [[x_clip_lsb]] levels of block-mean drift and [[x_clip_rel]] relative LL error; uint8 export [[x_u8_lsb]] levels and [[x_u8_rel]] ([[x_wc_u8_rel]] worst case). An exploratory block-mean-preserving projection limits drift to [[x_proj_u8_lsb]] levels."
+    measured_evidence: "T22 on [[x_n_bg]] TRAIN backgrounds; clipped pixel fraction [[x_wn_clipfrac]]-[[x_wc_clipfrac]]."
+    mathematical_derivation: "Uint8 rounding alone bounds block-mean drift by 0.5 levels; larger drift comes from clipping."
+    exploratory_association: "n/a"
+    plausible_explanation: "Bright/dark face regions near the range limits get clipped asymmetrically."
+    unverified_hypothesis: "Real generator outputs clip less than the saturated worst case."
+    research_limitation: "Assumes teacher_uint8 export; no GPAT exporter exists."
+    pointers: "Ch.13; T21, T22; F21, F22"
+  - rq: RQ11
+    question: Which findings support the existing GPAT design?
+    answer: "Exact algebra ([[n_math_pass]]/[[n_math_checks]] checks); Haar and level 1 are the unique choices that make the LL lock a local-mean lock; alpha = 0.15 near-non-binding and near natural detail scales; DWT outside autocast justified (bf16 LL error [[n_bf16_ll]] vs fp32 [[n_fp32_ll]])."
+    measured_evidence: "T03, T14, T15, T20, T21."
+    mathematical_derivation: "Ch.5 bounds attained."
+    exploratory_association: "n/a"
+    plausible_explanation: "n/a"
+    unverified_hypothesis: "n/a"
+    research_limitation: "Parameterisation-level support only."
+    pointers: "Ch.15"
+  - rq: RQ12
+    question: Which findings challenge its assumptions?
+    answer: "H1 (HF locality) is not supported: LL carries as much label information ([[p_ll]] vs [[p_hf_pca]]); HF cues are domain-specific (dataset-ID [[id_hf]], LODO [[x_lodo_msu_hf]]); the LL lock excludes [[lib_ll_mean]] of library residual energy; the gamma range is below quantisation; the LL guarantee does not survive export ([[x_clip_lsb]] levels)."
+    measured_evidence: "T10, T12, T19, T22."
+    mathematical_derivation: "Reachable-set analysis."
+    exploratory_association: "Acquisition confounds as large as live/spoof effects."
+    plausible_explanation: "n/a"
+    unverified_hypothesis: "These parameterisation limits translate into downstream generalisation limits."
+    research_limitation: "No GPAT downstream evidence."
+    pointers: "Ch.15, decision matrix"
+  - rq: RQ13
+    question: Which questions remain unanswerable without geometry evaluation, identity leakage probes, or actual GPAT training?
+    answer: "(a) whether gamma > 0 or deeper levels measurably change face geometry / identity embeddings; (b) whether the learned artifact code encodes dataset or identity; (c) whether learned generators use the HF budget or saturate; (d) whether the gamma ablations change downstream detector behaviour; (e) the real-artefact share in LL (needs registered pairs)."
+    measured_evidence: "n/a (scope boundary)"
+    mathematical_derivation: "n/a"
+    exploratory_association: "n/a"
+    plausible_explanation: "n/a"
+    unverified_hypothesis: "All of (a)-(e)."
+    research_limitation: "Phase 3C/3D and training out of scope by authority."
+    pointers: "Ch.17"
+limitations:
+  - {id: L01, category: authority, item: "Post-TEST exploratory status (M11 already evaluated TEST); TRAIN-only, never TEST/VAL", impact: "Findings are exploratory, not confirmatory", status: LIMITATION}
+  - {id: L02, category: data, item: "Dataset, device, resolution history and attack mix aliased", impact: "Within-bona-fide acquisition deltas up to [[cf_msu_cam_hprms_live]]", status: LIMITATION}
+  - {id: L03, category: data, item: "SiW-Mv2 groups are content groups, not subjects", impact: "SiW-Mv2 CV/bootstrap independence optimistic", status: LIMITATION}
+  - {id: L04, category: data, item: "CASIA-FASD faces upsampled from 112 px", impact: "Lower native HF (LH q99 [[casia_live_LH_q99]] vs pooled [[live_LH_q99]])", status: LIMITATION}
+  - {id: L05, category: statistics, item: "Correlated frames and features", impact: "Video means + group resampling; features partially redundant (rho [[rho_hfc_hpfrac]])", status: MITIGATED_PARTIALLY}
+  - {id: L06, category: ground_truth, item: "No registered real spoof residuals", impact: "Approximation uses designed library; real-residual P3.08 variant NOT_APPLICABLE", status: BLOCKER_FOR_OPTIONAL_VARIANT}
+  - {id: L07, category: probes, item: "Diagnostic probes on fixed summaries (LR/MLP)", impact: "AUCs are not detector performance", status: LIMITATION}
+  - {id: L08, category: protocol_deviation, item: "Frozen circular-shift test contaminated by wrap seam", impact: "Haar circular dxy shift [[sh_circ_haar]] vs seam-free [[sh_crop_haar]]; post-hoc diagnostic added and labelled", status: DISCLOSED_POST_HOC}
+  - {id: L09, category: wavelet, item: "Reflect padding non-orthogonal for long filters", impact: "db4 energy ratio [[er_db4]]", status: LIMITATION}
+  - {id: L10, category: scope, item: "No GPAT training, bank or downstream evaluation", impact: "Statements concern the parameterisation only", status: OUT_OF_SCOPE}
+  - {id: L11, category: export, item: "No GPAT exporter exists; teacher_uint8 assumed", impact: "Export findings conditional on that operator", status: ASSUMPTION}
+  - {id: L12, category: process, item: "Discovery-time listing of 2 file names per faces_256 dataset dir; git fetch --dry-run on host clone; unpinned venv installs", impact: "No image opened; versions recorded in ENVIRONMENT_LOCK", status: DISCLOSED}
+  - {id: L13, category: process, item: "Figure/table/report/audit code edited after protocol freeze", impact: "Presentation only; computed stages ran with frozen-time analysis code (ENVIRONMENT_LOCK lists changed files)", status: DISCLOSED}
+  - {id: L14, category: process, item: "Smoke attempts 0 and 1 failed before measurement (YAML quoting; split sha256 is frame hash, not face hash)", impact: "Fixed before any data outcome; logs preserved", status: DISCLOSED}

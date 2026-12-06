@@ -1,0 +1,130 @@
+{
+  "mode": "local",
+  "run_root": "outputs/research/GPAT_PHASE3/P3AB-20261206-r1",
+  "n_checks": 10,
+  "n_fail": 0,
+  "overall": "PASS",
+  "checks": [
+    {
+      "id": "L01",
+      "title": "Local workstation: protected production/frozen paths have no uncommitted modification",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "porcelain": ""
+      }
+    },
+    {
+      "id": "L02",
+      "title": "Local production GPAT modules equal the recorded boundary hashes",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "mismatch": {}
+      }
+    },
+    {
+      "id": "A07",
+      "title": "All 26 required tables present, non-empty, dictionary-consistent",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "problems": []
+      }
+    },
+    {
+      "id": "A08",
+      "title": "Required metrics finite or explicitly unavailable",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "t10_nonfinite_auc": 0,
+        "t23_nan_delta": 0,
+        "t23_insufficient_support_rows": 0,
+        "unexplained_nan_ci": 0
+      }
+    },
+    {
+      "id": "A10",
+      "title": "All 23 figures registered with PNG+PDF; plotting data hashes match; spot checks vs tables",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "problems": []
+      }
+    },
+    {
+      "id": "A11",
+      "title": "Bounds re-verified against assumptions: all T03 checks PASS, stress values within closed-form bounds; Haar bound (1.5 alpha) not transferred to other bases; nesting monotonicity",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "t03_failures": [],
+        "haar_linf_gain_is_1.5": "True",
+        "non_haar_gains_differ": true,
+        "level_monotone": true
+      }
+    },
+    {
+      "id": "A12",
+      "title": "Every mandatory experiment has an honest status backed by its outputs and stage records",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "problems": [],
+        "stages": {
+          "attack": "COMPLETED",
+          "freq": "COMPLETED",
+          "firewall": "COMPLETED",
+          "probes": "COMPLETED",
+          "wavelets": "COMPLETED",
+          "preflight": "COMPLETED",
+          "approx": "COMPLETED",
+          "numerical": "COMPLETED",
+          "math": "COMPLETED",
+          "posthoc_shift_seam": "COMPLETED",
+          "features": "COMPLETED",
+          "allowlist": "COMPLETED"
+        }
+      }
+    },
+    {
+      "id": "A13",
+      "title": "Every quantitative claim in the report re-derives from its source table",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "n_claims": 273,
+        "problems": []
+      }
+    },
+    {
+      "id": "A14",
+      "title": "Evidence hash manifest re-verifies (no post-hoc edits); results trace to run outputs",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "n_entries": 189,
+        "mismatch": [],
+        "restricted_not_synced_by_policy": 4
+      }
+    },
+    {
+      "id": "A15",
+      "title": "No exploratory finding presented as an approved frozen-design change; decision matrix uses only the allowed vocabulary",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "evidence": {
+        "forbidden_phrases": [],
+        "recommendation_values_used": [
+          "CANDIDATE_FOR_SEPARATE_EXTENSION",
+          "INSUFFICIENT_EVIDENCE",
+          "INVESTIGATE_FURTHER",
+          "KEEP_FOR_FROZEN_REFERENCE"
+        ]
+      }
+    }
+  ],
+  "auditor": "scripts/independent_audit.py (imports no research-package module)",
+  "auditor_sha256": "a113152eaf3b1a5ee3777bc73b6c3dceed497e966204768b497b3a60ce2da5fe"
+}

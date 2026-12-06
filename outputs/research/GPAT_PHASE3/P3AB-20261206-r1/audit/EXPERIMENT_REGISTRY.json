@@ -1,0 +1,238 @@
+{
+  "experiments": [
+    {
+      "id": "P3-A",
+      "mandatory": true,
+      "missing_outputs": [],
+      "outputs": [
+        "manifests/TRAIN_ALLOWLIST.parquet",
+        "audit/FIREWALL_VALIDATION.json"
+      ],
+      "protocol_sha256": {
+        "allowlist": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a",
+        "firewall": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a",
+        "preflight": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "allowlist": 0.3651205198839307,
+        "firewall": 0.09870951203629375,
+        "preflight": 1.6439141950104386
+      },
+      "stages": [
+        "preflight",
+        "allowlist",
+        "firewall"
+      ],
+      "status": "COMPLETED",
+      "title": "Data, environment and research preflight"
+    },
+    {
+      "id": "P3.01",
+      "mandatory": true,
+      "missing_outputs": [],
+      "outputs": [
+        "mathematical/P3_01_checks.csv"
+      ],
+      "protocol_sha256": {
+        "math": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "math": 3.6935503450222313
+      },
+      "stages": [
+        "math"
+      ],
+      "status": "COMPLETED",
+      "title": "Mathematical verification"
+    },
+    {
+      "id": "P3.02",
+      "mandatory": true,
+      "missing_outputs": [],
+      "outputs": [
+        "frequency/image_features.parquet",
+        "frequency/video_features.parquet",
+        "tables/T05_datasetwise_frequency_statistics.csv"
+      ],
+      "protocol_sha256": {
+        "features": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a",
+        "freq": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "features": 310.9042412999552,
+        "freq": 15.302241507917643
+      },
+      "stages": [
+        "features",
+        "freq"
+      ],
+      "status": "COMPLETED",
+      "title": "Frequency energy distribution"
+    },
+    {
+      "id": "P3.03",
+      "mandatory": true,
+      "missing_outputs": [],
+      "outputs": [
+        "frequency/effects_P303_macro_raw.csv",
+        "tables/T06_attackwise_frequency_statistics.csv"
+      ],
+      "protocol_sha256": {
+        "attack": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "attack": 15.471819859929383
+      },
+      "stages": [
+        "attack"
+      ],
+      "status": "COMPLETED",
+      "title": "Attack-wise frequency analysis"
+    },
+    {
+      "id": "P3.04",
+      "mandatory": true,
+      "missing_outputs": [],
+      "outputs": [
+        "probes/T10_subband_probe_results.csv",
+        "probes/fold_assignments.parquet"
+      ],
+      "protocol_sha256": {
+        "probes": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "probes": 294.21524415398017
+      },
+      "stages": [
+        "probes"
+      ],
+      "status": "COMPLETED",
+      "title": "Subband discriminability probes"
+    },
+    {
+      "id": "P3.05",
+      "mandatory": true,
+      "missing_outputs": [],
+      "note": "Frozen circular-shift measurement contaminated by the wrap seam; complemented (not replaced) by the pre-registered crop test and a POST_HOC_DIAGNOSTIC_AFTER_RESULTS interior-only test (wavelet/POSTHOC_shift_interior_only.csv).",
+      "outputs": [
+        "wavelet/T13_basis_properties.csv",
+        "tables/T14_wavelet_basis_comparison.csv"
+      ],
+      "protocol_sha256": {
+        "wavelets": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "wavelets": 26.695668566972017
+      },
+      "stages": [
+        "wavelets"
+      ],
+      "status": "COMPLETED",
+      "title": "Wavelet basis comparison"
+    },
+    {
+      "id": "P3.06",
+      "mandatory": true,
+      "missing_outputs": [],
+      "note": "Same shift caveat as P3.05 for levels 2-3.",
+      "outputs": [
+        "wavelet/projection_error_library.csv",
+        "tables/T15_decomposition_level_comparison.csv"
+      ],
+      "protocol_sha256": {
+        "wavelets": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "wavelets": 26.695668566972017
+      },
+      "stages": [
+        "wavelets"
+      ],
+      "status": "COMPLETED",
+      "title": "Decomposition level analysis"
+    },
+    {
+      "id": "P3.08",
+      "mandatory": true,
+      "missing_outputs": [],
+      "note": "Executed on a designed 37-residual library (coefficient domain + 96 TRAIN live backgrounds). The optional real paired-residual variant is NOT_APPLICABLE (no registered live/spoof pairs).",
+      "outputs": [
+        "approximation/coefficient_domain.parquet",
+        "tables/T18_artifact_approximation_error.csv"
+      ],
+      "protocol_sha256": {
+        "approx": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "approx": 1236.9073253648821
+      },
+      "stages": [
+        "approx"
+      ],
+      "status": "COMPLETED",
+      "title": "Artifact approximation error"
+    },
+    {
+      "id": "P3.09",
+      "mandatory": true,
+      "missing_outputs": [],
+      "outputs": [
+        "tables/T19_gamma_sensitivity.csv",
+        "tables/T20_residual_budget_sensitivity.csv"
+      ],
+      "protocol_sha256": {
+        "approx": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "approx": 1236.9073253648821
+      },
+      "stages": [
+        "approx"
+      ],
+      "status": "COMPLETED",
+      "title": "Gamma and residual budget sensitivity"
+    },
+    {
+      "id": "P3.10",
+      "mandatory": true,
+      "missing_outputs": [],
+      "note": "One CUDA fp16 autocast-boundary check ran on the idle RTX 3090 (no other compute process present); all other numerical work on CPU.",
+      "outputs": [
+        "numerical/export_stages.parquet",
+        "tables/T21_numerical_precision.csv",
+        "tables/T22_export_LL_drift.csv"
+      ],
+      "protocol_sha256": {
+        "numerical": "1e6c3b0be9c15c05624b91e55d07acacedacac9f7b5529d752e63c30975d6a8a"
+      },
+      "stage_wall_s": {
+        "numerical": 484.96266761398874
+      },
+      "stages": [
+        "numerical"
+      ],
+      "status": "COMPLETED",
+      "title": "Numerical precision and export audit"
+    },
+    {
+      "id": "P3.07",
+      "mandatory": false,
+      "outputs": [],
+      "reason": "The owner brief numbers experiments P3.01-P3.06 and P3.08-P3.10; there is no P3.07.",
+      "stages": [],
+      "status": "NOT_APPLICABLE",
+      "title": "(not defined in the Phase 3A/B brief; numbering gap kept as given)"
+    },
+    {
+      "id": "P3.08-REAL",
+      "mandatory": false,
+      "outputs": [],
+      "reason": "No verified pixel-aligned bona fide/spoof correspondence exists in TRAIN (spoof captures are re-acquisitions, not registered to a live frame); a real residual cannot be defined without fabricating alignment.",
+      "stages": [],
+      "status": "NOT_APPLICABLE",
+      "title": "Real paired spoof residual approximation (optional)"
+    }
+  ],
+  "generated_utc": "2026-12-06T15:19:12.118978Z",
+  "label": "POST_TEST_EXPLORATORY_TRAIN_ONLY"
+}

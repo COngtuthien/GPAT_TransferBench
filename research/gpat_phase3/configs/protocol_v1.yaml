@@ -1,0 +1,235 @@
+# GPAT Research Phase 3A + 3B diagnostic protocol, version 1.
+#
+# STATUS: POST_TEST_EXPLORATORY_TRAIN_ONLY.
+# This file is frozen and hashed (protocol/PROTOCOL_FREEZE.json) BEFORE any real-data outcome is measured.
+# It is a research-only protocol. It changes NOTHING in the frozen GPAT specification, amendments A1-A10,
+# M7B/M7C*/M7D1 resolutions, configs/frozen/*, configs/methods/gpat_b0.yaml or methods/gpat/*.
+# It does NOT activate configs/amendments/gpat_m12_design_freeze.DRAFT.yaml or
+# configs/amendments/gpat_future_evaluation_authority.DRAFT.yaml.
+# Every value below that is not copied from a frozen authority is labelled POST_TEST_EXPLORATORY_TRAIN_ONLY.
+protocol_id: GPAT-P3AB-PROTOCOL-v1
+label: POST_TEST_EXPLORATORY_TRAIN_ONLY
+repository_commit_at_freeze: c08a8ceb69d9dad84e5afd1d29b781d1eb534d14
+pre_test_design_boundary: 1af2c32368a8e2cec23bcf8bfe8bed104197525a
+
+# ----------------------------------------------------------------------------------------------------- firewall
+firewall:
+  allowed_partition: TRAIN
+  forbidden_partitions: [VAL, TEST]
+  split_manifest: manifests/split_v1.parquet          # read with an Arrow row filter split == 'TRAIN' only
+  accounting_manifest: manifests/m2_sample_accounting.parquet   # read with an Arrow row filter sample_id IN TRAIN allowlist
+  inventory_manifest: manifests/inventory.parquet               # same filter (subject_id_status only)
+  face_root_relative: data/processed/faces_256         # under the runtime root; path = <root>/<dataset>/<sample_id>.png
+  required_m2_status: COMPLETE
+  identity_checks: [allowlist_membership, constructed_path_only, realpath_inside_face_root, filename_equals_sample_id,
+                    directory_equals_dataset, file_sha256_equals_face_png_sha256, decoded_shape_256x256x3_uint8]
+  directory_enumeration_of_face_root: FORBIDDEN
+  forbidden_reads: ["outputs/audit/M11_TEST*", "outputs/audit/M12_ANALYSIS*", "/media/ext_data/student20261_gpat_m11_test_eval",
+                    "any VAL/TEST manifest row", "manifests/val_pairs_v1.parquet"]
+
+# ----------------------------------------------------------------------------------------------------- units & weighting
+statistical_units:
+  frame: descriptive feature unit only
+  video: primary descriptive unit (mean of its frames, equal frame weight inside a video)
+  group: allocation_group_id from split_v1 (CASIA/MSU = verified subject; SiW-Mv2 = exact-content group, NOT a subject)
+  dataset_summary: mean and median over videos (each video weight 1)
+  pooled_summary: [dataset_balanced (each dataset weight 1/3, mean of dataset-level statistics), video_weighted (each video weight 1)]
+  siwmv2_wording: "content-group-aware; never described as subject-disjoint"
+
+seeds: [42, 1337, 2026]
+primary_seed: 42
+
+# ----------------------------------------------------------------------------------------------------- representations
+image_decode: "PIL RGB 256x256 uint8 -> x = u8 / 127.5 - 1 (methods/gpat/runner_data.py contract), computed in float64 for statistics"
+representations:
+  ORIG: frozen normalized RGB x in [-1, 1]
+  CENTERED: x minus its per-channel spatial mean (DC removed)
+haar:
+  implementation: methods.gpat.wavelet.dwt (production ptwt haar level 1 reflect, fp32) for production-compatible features
+  band_names: production LL, LH, HL, HH (= ptwt cA, cH, cV, cD)
+  stats_per_band_pooled_over_channels: [energy_sum, mean, std, mean_abs, rms, median_abs, q01, q05, q25, q50, q75, q95, q99, q99_abs, excess_kurtosis]
+  stats_per_band_per_channel: [energy_sum, std, mean_abs, excess_kurtosis, q99_abs]
+  kurtosis_valid_if: "std > 1e-12, else NaN (recorded as invalid)"
+  derived: {E_HF: "E_LH + E_HL + E_HH", E_TOTAL: "E_LL + E_HF", HF_ratio: "E_HF / (E_TOTAL + 1e-12)",
+            LH_over_LHplusHL: "E_LH / (E_LH + E_HL + 1e-12)", HH_over_HF: "E_HH / (E_HF + 1e-12)",
+            LHHL_over_HF: "(E_LH + E_HL) / (E_HF + 1e-12)"}
+  note: "Haar detail bands annihilate constants, so ORIG and CENTERED have identical detail coefficients; only LL and HF_ratio differ."
+fourier:
+  input: CENTERED per channel
+  normalization: "P(k) = |FFT2(x_c)|^2 / (H*W), averaged over the 3 channels; sum_k P(k) = sum x_c^2 averaged over channels (Parseval)"
+  dc: excluded from every profile (DC = 0 after centering); reported only as ORIG mean
+  frequency_axis: "numpy fftfreq: f in [-0.5, 0.5) cycles/pixel; Nyquist (-0.5) kept as a regular bin"
+  radius: "r = sqrt(fx^2 + fy^2) cycles/pixel"
+  radial_bins: {count: 32, edges: "k/64 for k = 0..32", interval: "(lo, hi]", beyond_0.5: "corner, summarised as corner_power_frac"}
+  bands: {B1: "(0, 1/16]", B2: "(1/16, 1/8]", B3: "(1/8, 1/4]", B4: "(1/4, 1/2]", CORNER: "(1/2, sqrt(2)/2]"}
+  band_fraction_denominator: all non-DC power (B1..B4 + CORNER sum to 1)
+  centroid: "power-weighted mean radius over all non-DC bins"
+  rolloff: [0.85, 0.95]   # smallest radius at which the cumulative non-DC power fraction reaches the level
+  entropy: "Shannon entropy of the normalized non-DC power distribution / log(number of non-DC bins)"
+  slope: "OLS slope of log10(mean power per radial bin) on log10(bin centre radius), bins with centre in [1/32, 1/2]"
+  orientation: {bins: 8, angle: "theta = atan2(fy, fx) mod pi", support: "0 < r <= 0.5", bin0: "[0, pi/8)"}
+  anisotropy: "(max - min) / sum of the 8 orientation powers"
+  windowed_secondary: "separable symmetric Hann window on CENTERED, power divided by mean(w^2); reported separately"
+  production_summaries: "methods.gpat.spectral.s_radial / s_orient on ORIG (channel mean), stored for reference"
+highpass:
+  definition: "methods.gpat.highpass.highpass (x - GaussianBlur 9x9 sigma 1.5, reflect-101 torch padding, fp32)"
+  input: ORIG
+  stats_pooled: [energy_mean_square, std, mean_abs, rms, median_abs, q99_abs, excess_kurtosis]
+  stats_per_channel: [energy_mean_square, std, mean_abs, excess_kurtosis, q99_abs]
+  derived: {HP_energy_fraction: "mean(hp^2) / (mean(CENTERED^2) + 1e-12)"}
+  padding_check: "compare against cv2.GaussianBlur(ksize 9, sigma 1.5, BORDER_REFLECT_101) on synthetic tensors"
+wavelet_bases:
+  bases: [haar, db2, db4, sym4, coif1]
+  levels: [1, 2, 3]
+  controlled_mode: "pywt periodization, float64 (orthonormal for orthogonal bases, Parseval exact)"
+  production_compatible_mode: "ptwt reflect (production boundary handling), float32"
+  population_features: "per image CENTERED, periodization level-3 decomposition: energy fractions E_D1, E_D2, E_D3, E_A3 (and D1 by orientation)"
+  reflect_features: "per image CENTERED, ptwt reflect level 1: coefficient-energy / image-energy ratio, detail fraction"
+
+# ----------------------------------------------------------------------------------------------------- primary features (test families)
+primary_features:
+  - {name: HF_ratio_centered, desc: "Haar HF energy fraction of CENTERED image"}
+  - {name: HF_ratio_orig, desc: "Haar HF energy fraction of ORIG image (DC-confounded, reported for contrast)"}
+  - {name: log_E_HF, desc: "log10 Haar HF energy (sum over channels)"}
+  - {name: LH_over_LHplusHL, desc: "Haar directional balance"}
+  - {name: HH_over_HF, desc: "Haar diagonal share of detail energy"}
+  - {name: fft_centroid, desc: "spectral centroid (cycles/pixel)"}
+  - {name: fft_rolloff85, desc: "85% spectral roll-off radius"}
+  - {name: fft_B4_frac, desc: "power fraction in (1/4, 1/2] cycles/pixel"}
+  - {name: fft_slope, desc: "radial spectral slope"}
+  - {name: fft_entropy, desc: "normalized spectral entropy"}
+  - {name: hp_rms, desc: "high-pass RMS"}
+  - {name: hp_kurtosis, desc: "high-pass excess kurtosis"}
+  - {name: LL_std_centered, desc: "std of LL coefficients (global contrast proxy)"}
+
+# ----------------------------------------------------------------------------------------------------- statistics
+statistics:
+  effect_size_primary: "Cliff's delta, spoof (or attack) vs live, video level, within dataset"
+  effect_size_secondary: "Hedges' g on video-level values"
+  ci: {method: cluster_bootstrap, resample: allocation_group_id within dataset, stratify: "group class composition", B: 2000, level: 0.95, interval: percentile, seed: 42,
+       mc_stability_check: "seeds 1337 and 2026 on family F-P302; report max abs CI-endpoint difference"}
+  test: "aggregate to group level per class; if >= 80% of groups contain both classes -> Wilcoxon signed-rank on paired group means (two-sided); else Mann-Whitney U on group-level means (two-sided)"
+  multiple_comparison: {method: Benjamini-Hochberg FDR, q: 0.05, families: [F-P302, F-P303-MACRO, F-P303-RAW, F-P305-BASIS]}
+  insufficient_support: "fewer than 5 independent groups in either compared class -> INSUFFICIENT_SUPPORT (descriptives still reported, no test)"
+  pooled_effect: "dataset-balanced mean of per-dataset Cliff's deltas; CI by dataset-stratified cluster bootstrap"
+  sign_consistency: "number of datasets whose CI excludes 0 with the same sign"
+  no_significance_from_boxplots: true
+
+# ----------------------------------------------------------------------------------------------------- probes
+probes:
+  representations:
+    R0: {name: rgb_basic, def: "per channel of ORIG: mean, std, skewness, excess kurtosis, q99 - q01", dim: 15}
+    R1: {name: haar_LL, def: "per channel of production LL (ORIG): log10 energy, std, mean_abs, excess kurtosis, q99_abs", dim: 15}
+    R2: {name: haar_LH, def: "same 5 per-channel stats for LH", dim: 15}
+    R3: {name: haar_HL, def: "same 5 per-channel stats for HL", dim: 15}
+    R4: {name: haar_HH, def: "same 5 per-channel stats for HH", dim: 15}
+    R5: {name: haar_HF, def: "R2 + R3 + R4", dim: 45}
+    R6: {name: haar_all, def: "R1 + R5", dim: 60}
+    R7: {name: fourier_radial, def: "log10 of the 32 radial bin power fractions (CENTERED, unwindowed, eps 1e-12)", dim: 32}
+    R8: {name: highpass, def: "per channel of HP(ORIG): log10 energy, std, mean_abs, excess kurtosis, q99_abs", dim: 15}
+  energy_columns_log10: true
+  dimension_matched_variant: "for every representation with dim > 15: StandardScaler -> PCA(15, fitted on the fitting partition only) -> probe"
+  nan_policy: "NaN feature values (invalid kurtosis) are imputed with the fitting-partition median inside the fold; the count is reported"
+  linear_probe: {model: LogisticRegression, penalty: l2, C: 1.0, solver: lbfgs, max_iter: 5000, class_weight: balanced, scaler: StandardScaler}
+  nonlinear_probe: {model: MLPClassifier, hidden_layer_sizes: [32], activation: relu, solver: adam, alpha: 0.001, max_iter: 300, random_state: seed, scaler: StandardScaler}
+  hyperparameter_search: none
+  cv: {splitter: StratifiedGroupKFold, n_splits: 5, shuffle: true, seeds: [42, 1337, 2026], group: allocation_group_id, stratify: label_binary}
+  cv_fallback: "if any fold lacks either class: n_splits 4, then 3; recorded; decided before probe metrics are read"
+  scopes: [pooled_3_datasets, within_casia_fasd, within_msu_mfsd, within_siwmv2]
+  shortcut_scopes: {lodo: "train on TRAIN of two datasets, test on TRAIN of the third", single_source: "train on one dataset, test on each other",
+                    dataset_identity_probe: "3-class LR predicting dataset from each representation, same CV"}
+  threshold: "operating threshold = EER threshold of the fitting-partition scores (training-fold only), applied unchanged to the held-out fold"
+  metrics: [roc_auc, eer, apcer, bpcer, acer, balanced_accuracy, macro_f1, video_auc, video_eer]
+  label_convention: "positive class for scores = spoof (label_binary 1)"
+  auc_ci: "cluster bootstrap over allocation groups of the seed-42 out-of-fold scores, B 1000"
+  interpretation_rule: "diagnostic only; a high AUC never proves the representation contains only spoof information"
+
+# ----------------------------------------------------------------------------------------------------- deterministic samples
+samples:
+  backgrounds: {rule: "per dataset: live TRAIN videos sorted by sha256('GPAT-P3|bg|' + video_id); first 32 videos; in each the frame with the smallest sha256('GPAT-P3|bgframe|' + sample_id)", per_dataset: 32}
+  representatives: {rule: "per dataset and attack_macro (incl. live): the video with the smallest sha256('GPAT-P3|rep|' + video_id); its frame with the smallest sha256('GPAT-P3|repframe|' + sample_id)"}
+  shift_and_level_subset: backgrounds
+
+# ----------------------------------------------------------------------------------------------------- P3.01 math
+math_verification:
+  seeds: [42, 1337, 2026]
+  patterns: [constant, uniform_random, gaussian_random, horizontal_stripes, vertical_stripes, checkerboard, smooth_gradient, impulse, boundary_extremes]
+  shape: [4, 3, 256, 256]
+  d11_tolerance: 1.0e-5        # A10 D11 (frozen): max_abs over all values, uniform[-1,1] [100,3,256,256] seed 42
+  d11_reproduction: true
+  alpha_main: 0.15
+  ll_scale: 0.05
+  gammas: [0.0, 0.02, 0.05, 0.10]
+  bounds: {linf: "1.5 * alpha", rmse: "sqrt(3)/2 * alpha", block_mean_drift: "gamma * ll_scale / 2", linf_with_gamma: "(gamma * ll_scale + 3 * alpha) / 2"}
+  stress_logit: 20.0
+  autograd_fd_eps: 1.0e-3
+
+# ----------------------------------------------------------------------------------------------------- P3.08 / P3.09 residual library
+residual_library:
+  magnitudes_rms: [0.01, 0.03, 0.10, 0.30]   # normalized units; 1 unit = 127.5 8-bit levels
+  periods_px: [2, 4, 8, 16, 32]
+  noise_seeds: [42, 1337, 2026]
+  families:
+    constant_offset: "r = 1"
+    color_cast: "r_c = (1, -0.5, -0.5)[c]"
+    linear_gradient_h: "r = 2u - 1 along width"
+    linear_gradient_v: "r = 2v - 1 along height"
+    gaussian_blob_lowfreq: "r = exp(-d^2 / (2*64^2)) centred"
+    oscillation_h: "r = cos(2 pi y / P), P in periods (horizontal stripes)"
+    oscillation_v: "r = cos(2 pi x / P), P in periods (vertical stripes)"
+    oscillation_diag: "r = cos(2 pi (x + y) / P), P in periods"
+    checkerboard: "r = (-1)^(x + y)"
+    gabor_local: "r = exp(-d^2/(2*16^2)) cos(2 pi x / 4) centred, zero-meaned"
+    dog_local: "r = G(sigma 4) - G(sigma 8) centred (zero-mean)"
+    beat_pattern: "r = cos(2 pi x / 3.7) cos(2 pi y / 4.3)"
+    mixed_gradient_checker: "r = 0.5 * gradient_h + 0.5 * checkerboard (before RMS normalization each part has RMS 1)"
+    white_noise: "N(0, 1) iid, seeds"
+    lowpass_noise: "white noise Gaussian-filtered sigma 2 (wrap), seeds"
+    highpass_noise: "white noise minus its sigma-2 Gaussian-filtered version, seeds"
+    pink_noise: "1/f amplitude spectrum noise, seeds"
+  normalization: "each residual scaled to the target RMS per channel-stacked tensor; identical across RGB unless family is per-channel"
+  orientation_note: "x = width index, y = height index"
+approximation:
+  transform: "orthonormal Haar level 1 (production ptwt reflect is exactly orthonormal on even sizes; verified in P3.01)"
+  reachable_set_closure: "LL in [LL_t - gamma*0.05, LL_t + gamma*0.05], each detail coeff in [D_t - alpha, D_t + alpha] (tanh * sigmoid mask, open set; closure used)"
+  optimal_constrained: "per-coefficient clipping of the residual coefficients to the box (exact L2 projection for orthonormal transform)"
+  bound_check: "E_min = sum max(|r_LL| - gamma*0.05, 0)^2 + sum max(|r_D| - alpha, 0)^2"
+  stages: [coefficient, float_image, "clipped_[-1,1]", uint8_teacher_uint8_roundtrip]
+gamma_budget_grid:
+  gammas: [0.0, 0.02, 0.05, 0.10]
+  alphas: [0.02, 0.05, 0.10, 0.15]
+  ll_scale: 0.05
+  exploratory_extension: {label: EXPLORATORY_EXTENSION_NOT_A_PRODUCTION_VALUE, alphas: [0.25, 0.50, 1.00], gammas: [0.5, 1.0]}
+  backgrounds: samples.backgrounds
+level_analysis:
+  representation_error: "analysis-coefficient substitution: r_hat = IDWT(0 approx, box-clipped details of r); exact projection for orthonormal periodization, upper bound otherwise"
+  nesting_check: "Haar periodization: ||P_A1 P_A2 x - P_A2 x|| and monotone unreachable energy over levels for every library residual"
+shift_sensitivity:
+  controlled: "circular shift by (0,1), (1,0), (1,1) px, periodization; relative change |E_b(shift) - E_b(0)| / E_b(0) per detail level, mean over backgrounds"
+  production_compatible: "248x248 crop at offsets (0,0) vs (0,1)/(1,0)/(1,1), ptwt reflect"
+numerical:
+  precisions: [float64_reference, float32_production, autocast_boundary_cpu_bfloat16, autocast_boundary_cuda_float16_if_gpu_free]
+  exploratory_low_precision_stress: [float16, bfloat16]   # labelled EXPLORATORY_STRESS, not the production precision policy
+  repeat_runs: 2
+  export: {stages: [native_float, clipped, uint8_teacher_uint8, png_decoded_float], uint8_rule: "clip(round_half_even(255*(x+1)/2), 0, 255); decode u8/127.5 - 1"}
+  range_worst_case: "random sign saturated details (|delta| = alpha, M = 1), seeds 42/1337/2026"
+  projection_reference: "optional: exact per-2x2-block projection onto {block mean fixed} intersect [-1,1]^4 (bisection on the multiplier), synthetic + backgrounds; NOT a GPAT component"
+
+# ----------------------------------------------------------------------------------------------------- registry
+experiments:
+  P3-A: {title: "Data, environment and research preflight", mandatory: true}
+  P3.01: {title: "Mathematical verification", mandatory: true}
+  P3.02: {title: "Frequency energy distribution", mandatory: true}
+  P3.03: {title: "Attack-wise frequency analysis", mandatory: true}
+  P3.04: {title: "Subband discriminability probes", mandatory: true}
+  P3.05: {title: "Wavelet basis comparison", mandatory: true}
+  P3.06: {title: "Decomposition level analysis", mandatory: true}
+  P3.08: {title: "Artifact approximation error", mandatory: true, real_paired_residuals: "OPTIONAL; executed only if verified correspondence exists"}
+  P3.09: {title: "Gamma and residual budget sensitivity", mandatory: true}
+  P3.10: {title: "Numerical precision and export audit", mandatory: true}
+reporting:
+  language: English (Vietnamese owner summary separate)
+  status_values: [COMPLETED, PARTIAL, BLOCKED, NOT_APPLICABLE]
+  missing: "explicit NA or BLOCKED strings; never silently dropped"
+  design_status_values: [SUPPORTED_BY_CURRENT_EVIDENCE, PARTIALLY_SUPPORTED, CHALLENGED_BY_CURRENT_EVIDENCE, INCONCLUSIVE, REQUIRES_FURTHER_INVESTIGATION]
+  decision_values: [KEEP_FOR_FROZEN_REFERENCE, INVESTIGATE_FURTHER, CANDIDATE_FOR_SEPARATE_EXTENSION, INSUFFICIENT_EVIDENCE]

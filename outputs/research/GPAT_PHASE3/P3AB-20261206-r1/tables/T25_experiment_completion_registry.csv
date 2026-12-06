@@ -1,0 +1,13 @@
+experiment,title,mandatory,status,stages,wall_s_total,outputs,reason_or_note
+P3-A,"Data, environment and research preflight",True,COMPLETED,preflight;allowlist;firewall,2.107744226930663,manifests/TRAIN_ALLOWLIST.parquet;audit/FIREWALL_VALIDATION.json,
+P3.01,Mathematical verification,True,COMPLETED,math,3.6935503450222313,mathematical/P3_01_checks.csv,
+P3.02,Frequency energy distribution,True,COMPLETED,features;freq,326.2064828078728,frequency/image_features.parquet;frequency/video_features.parquet;tables/T05_datasetwise_frequency_statistics.csv,
+P3.03,Attack-wise frequency analysis,True,COMPLETED,attack,15.471819859929383,frequency/effects_P303_macro_raw.csv;tables/T06_attackwise_frequency_statistics.csv,
+P3.04,Subband discriminability probes,True,COMPLETED,probes,294.21524415398017,probes/T10_subband_probe_results.csv;probes/fold_assignments.parquet,
+P3.05,Wavelet basis comparison,True,COMPLETED,wavelets,26.695668566972017,wavelet/T13_basis_properties.csv;tables/T14_wavelet_basis_comparison.csv,Frozen circular-shift measurement contaminated by the wrap seam; complemented (not replaced) by the pre-registered crop test and a POST_HOC_DIAGNOSTIC_AFTER_RESULTS interior-only test (wavelet/POSTHOC_shift_interior_only.csv).
+P3.06,Decomposition level analysis,True,COMPLETED,wavelets,26.695668566972017,wavelet/projection_error_library.csv;tables/T15_decomposition_level_comparison.csv,Same shift caveat as P3.05 for levels 2-3.
+P3.08,Artifact approximation error,True,COMPLETED,approx,1236.9073253648821,approximation/coefficient_domain.parquet;tables/T18_artifact_approximation_error.csv,Executed on a designed 37-residual library (coefficient domain + 96 TRAIN live backgrounds). The optional real paired-residual variant is NOT_APPLICABLE (no registered live/spoof pairs).
+P3.09,Gamma and residual budget sensitivity,True,COMPLETED,approx,1236.9073253648821,tables/T19_gamma_sensitivity.csv;tables/T20_residual_budget_sensitivity.csv,
+P3.10,Numerical precision and export audit,True,COMPLETED,numerical,484.96266761398874,numerical/export_stages.parquet;tables/T21_numerical_precision.csv;tables/T22_export_LL_drift.csv,One CUDA fp16 autocast-boundary check ran on the idle RTX 3090 (no other compute process present); all other numerical work on CPU.
+P3.07,(not defined in the Phase 3A/B brief; numbering gap kept as given),False,NOT_APPLICABLE,,0.0,,The owner brief numbers experiments P3.01-P3.06 and P3.08-P3.10; there is no P3.07.
+P3.08-REAL,Real paired spoof residual approximation (optional),False,NOT_APPLICABLE,,0.0,,"No verified pixel-aligned bona fide/spoof correspondence exists in TRAIN (spoof captures are re-acquisitions, not registered to a live frame); a real residual cannot be defined without fabricating alignment."

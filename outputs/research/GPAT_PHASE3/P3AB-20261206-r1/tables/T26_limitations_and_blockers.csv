@@ -1,0 +1,15 @@
+id,category,item,impact,status
+L01,authority,"Post-TEST exploratory status (M11 already evaluated TEST); TRAIN-only, never TEST/VAL","Findings are exploratory, not confirmatory",LIMITATION
+L02,data,"Dataset, device, resolution history and attack mix aliased",Within-bona-fide acquisition deltas up to +1.00,LIMITATION
+L03,data,"SiW-Mv2 groups are content groups, not subjects",SiW-Mv2 CV/bootstrap independence optimistic,LIMITATION
+L04,data,CASIA-FASD faces upsampled from 112 px,Lower native HF (LH q99 0.148 vs pooled 0.243),LIMITATION
+L05,statistics,Correlated frames and features,Video means + group resampling; features partially redundant (rho 0.99),MITIGATED_PARTIALLY
+L06,ground_truth,No registered real spoof residuals,Approximation uses designed library; real-residual P3.08 variant NOT_APPLICABLE,BLOCKER_FOR_OPTIONAL_VARIANT
+L07,probes,Diagnostic probes on fixed summaries (LR/MLP),AUCs are not detector performance,LIMITATION
+L08,protocol_deviation,Frozen circular-shift test contaminated by wrap seam,Haar circular dxy shift 1.27 vs seam-free 0.042; post-hoc diagnostic added and labelled,DISCLOSED_POST_HOC
+L09,wavelet,Reflect padding non-orthogonal for long filters,db4 energy ratio 1.081,LIMITATION
+L10,scope,"No GPAT training, bank or downstream evaluation",Statements concern the parameterisation only,OUT_OF_SCOPE
+L11,export,No GPAT exporter exists; teacher_uint8 assumed,Export findings conditional on that operator,ASSUMPTION
+L12,process,Discovery-time listing of 2 file names per faces_256 dataset dir; git fetch --dry-run on host clone; unpinned venv installs,No image opened; versions recorded in ENVIRONMENT_LOCK,DISCLOSED
+L13,process,Figure/table/report/audit code edited after protocol freeze,Presentation only; computed stages ran with frozen-time analysis code (ENVIRONMENT_LOCK lists changed files),DISCLOSED
+L14,process,"Smoke attempts 0 and 1 failed before measurement (YAML quoting; split sha256 is frame hash, not face hash)",Fixed before any data outcome; logs preserved,DISCLOSED
